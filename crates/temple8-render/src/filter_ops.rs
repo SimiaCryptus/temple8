@@ -160,8 +160,279 @@ pub fn apply_filter(name: &str, input: &Value, args: &[Value]) -> Value {
         "json_pretty" => Value::String(
             serde_json::to_string_pretty(input).unwrap_or_else(|_| "null".into()),
         ),
+        "where" => filter_where(input, args),
+        "pluck" => {
+            let field = args.first().and_then(|v| v.as_str()).unwrap_or("");
+            match input {
+                Value::Array(a) => Value::Array(
+                    a.iter()
+                        .map(|item| item.get(field).cloned().unwrap_or(Value::Null))
+                        .collect(),
+                ),
+                other => other.clone(),
+            }
+        }
+        "pick" => {
+            let fields: Vec<&str> = args.iter().filter_map(|v| v.as_str()).collect();
+            match input {
+                Value::Object(m) => Value::Object(pick_fields(m, &fields)),
+                Value::Array(a) => Value::Array(
+                    a.iter()
+                        .map(|item| match item {
+                            Value::Object(m) => Value::Object(pick_fields(m, &fields)),
+                            other => other.clone(),
+                        })
+                        .collect(),
+                ),
+                other => other.clone(),
+            }
+        }
+        "omit" => {
+            let fields: Vec<&str> = args.iter().filter_map(|v| v.as_str()).collect();
+            match input {
+                Value::Object(m) => Value::Object(omit_fields(m, &fields)),
+                Value::Array(a) => Value::Array(
+                    a.iter()
+                        .map(|item| match item {
+                            Value::Object(m) => Value::Object(omit_fields(m, &fields)),
+                            other => other.clone(),
+                        })
+                        .collect(),
+                ),
+                other => other.clone(),
+            }
+        }
+        "group_by" => {
+            let field = args.first().and_then(|v| v.as_str()).unwrap_or("");
+            match input {
+                Value::Array(a) => {
+                    let mut keys: Vec<String> = Vec::new();
+                    let mut buckets: std::collections::HashMap<String, Vec<Value>> =
+                        std::collections::HashMap::new();
+                    for item in a {
+                        let key = item
+                            .get(field)
+                            .map(val_to_string)
+                            .unwrap_or_default();
+                        if !buckets.contains_key(&key) {
+                            keys.push(key.clone());
+                        }
+                        buckets.entry(key).or_default().push(item.clone());
+                    }
+                    let groups: Vec<Value> = keys
+                        .into_iter()
+                        .map(|k| {
+                            let items = buckets.remove(&k).unwrap_or_default();
+                            let count = items.len();
+                            let mut obj = serde_json::Map::new();
+                            obj.insert("key".to_string(), Value::String(k));
+                            obj.insert("count".to_string(), Value::from(count));
+                            obj.insert("items".to_string(), Value::Array(items));
+                            Value::Object(obj)
+                        })
+                        .collect();
+                    Value::Array(groups)
+                }
+                other => other.clone(),
+            }
+        }
+        "unique" => {
+            let field = args.first().and_then(|v| v.as_str());
+            match input {
+                Value::Array(a) => {
+                    let mut seen = std::collections::HashSet::new();
+                    let mut out = Vec::new();
+                    for item in a {
+                        let key = match field {
+                            Some(f) if !f.is_empty() => {
+                                serde_json::to_string(item.get(f).unwrap_or(&Value::Null))
+                                    .unwrap_or_default()
+                            }
+                            _ => serde_json::to_string(item).unwrap_or_default(),
+                        };
+                        if seen.insert(key) {
+                            out.push(item.clone());
+                        }
+                    }
+                    Value::Array(out)
+                }
+                other => other.clone(),
+            }
+        }
+        "flatten" => match input {
+            Value::Array(a) => {
+                let mut out = Vec::new();
+                for item in a {
+                    if let Value::Array(inner) = item {
+                        out.extend(inner.iter().cloned());
+                    } else {
+                        out.push(item.clone());
+                    }
+                }
+                Value::Array(out)
+            }
+            other => other.clone(),
+        },
+        "skip" => {
+            let n = args.first().and_then(|v| v.as_u64()).unwrap_or(0) as usize;
+            match input {
+                Value::Array(a) => Value::Array(a.iter().skip(n).cloned().collect()),
+                other => other.clone(),
+            }
+        }
+        "keys" => match input {
+            Value::Object(m) => Value::Array(m.keys().map(|k| Value::String(k.clone())).collect()),
+            _ => Value::Array(vec![]),
+        },
+        "values" => match input {
+            Value::Object(m) => Value::Array(m.values().cloned().collect()),
+            Value::Array(a) => Value::Array(a.clone()),
+            _ => Value::Array(vec![]),
+        },
+        "entries" => match input {
+            Value::Object(m) => Value::Array(
+                m.iter()
+                    .map(|(k, v)| {
+                        let mut e = serde_json::Map::new();
+                        e.insert("key".to_string(), Value::String(k.clone()));
+                        e.insert("value".to_string(), v.clone());
+                        Value::Object(e)
+                    })
+                    .collect(),
+            ),
+            _ => Value::Array(vec![]),
+        },
+        "merge" => match (input, args.first()) {
+            (Value::Object(base), Some(Value::Object(other))) => {
+                let mut merged = base.clone();
+                for (k, v) in other {
+                    merged.insert(k.clone(), v.clone());
+                }
+                Value::Object(merged)
+            }
+            _ => input.clone(),
+        },
+        "replace" => {
+            let from = args.first().map(val_to_string).unwrap_or_default();
+            let to = args.get(1).map(val_to_string).unwrap_or_default();
+            Value::String(val_to_string(input).replace(&from, &to))
+        }
+        "split" => {
+            let sep = args.first().and_then(|v| v.as_str()).unwrap_or(",");
+            Value::Array(
+                val_to_string(input)
+                    .split(sep)
+                    .map(|s| Value::String(s.to_string()))
+                    .collect(),
+            )
+        }
+        "to_number" => match val_to_f64(input) {
+            Some(f) => f64_to_value(f),
+            None => Value::Null,
+        },
+        "to_string" => Value::String(val_to_string(input)),
+        "to_bool" => {
+            let b = match input {
+                Value::Null => false,
+                Value::Bool(b) => *b,
+                Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0),
+                Value::String(s) => {
+                    let low = s.trim().to_ascii_lowercase();
+                    !low.is_empty() && low != "false" && low != "0" && low != "no"
+                }
+                Value::Array(a) => !a.is_empty(),
+                Value::Object(m) => !m.is_empty(),
+            };
+            Value::Bool(b)
+        }
         _ => input.clone(),
     }
+}
+
+fn filter_where(input: &Value, args: &[Value]) -> Value {
+    let Some(arr) = input.as_array() else {
+        return input.clone();
+    };
+    let Some(field) = args.first().and_then(|v| v.as_str()) else {
+        return input.clone();
+    };
+    let (op, target) = if args.len() >= 3 {
+        (args[1].as_str().unwrap_or("=="), &args[2])
+    } else if args.len() == 2 {
+        ("==", &args[1])
+    } else {
+        // Truthy check on field
+        return Value::Array(
+            arr.iter()
+                .filter(|item| {
+                    item.get(field).is_some_and(|v| match v {
+                        Value::Null => false,
+                        Value::Bool(b) => *b,
+                        Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0),
+                        Value::String(s) => !s.is_empty(),
+                        Value::Array(a) => !a.is_empty(),
+                        Value::Object(m) => !m.is_empty(),
+                    })
+                })
+                .cloned()
+                .collect(),
+        );
+    };
+
+    let matched: Vec<Value> = arr
+        .iter()
+        .filter(|item| {
+            let Some(v) = item.get(field) else {
+                return op == "!=" && !target.is_null();
+            };
+            match op {
+                "==" | "=" | "eq" => v == target || val_to_string(v) == val_to_string(target),
+                "!=" | "ne" => v != target && val_to_string(v) != val_to_string(target),
+                ">" | "gt" => compare_opt_values(Some(v), Some(target)).is_gt(),
+                ">=" | "gte" => !compare_opt_values(Some(v), Some(target)).is_lt(),
+                "<" | "lt" => compare_opt_values(Some(v), Some(target)).is_lt(),
+                "<=" | "lte" => !compare_opt_values(Some(v), Some(target)).is_gt(),
+                "contains" => val_to_string(v)
+                    .to_ascii_lowercase()
+                    .contains(&val_to_string(target).to_ascii_lowercase()),
+                "starts_with" => val_to_string(v)
+                    .to_ascii_lowercase()
+                    .starts_with(&val_to_string(target).to_ascii_lowercase()),
+                "ends_with" => val_to_string(v)
+                    .to_ascii_lowercase()
+                    .ends_with(&val_to_string(target).to_ascii_lowercase()),
+                _ => v == target,
+            }
+        })
+        .cloned()
+        .collect();
+    Value::Array(matched)
+}
+
+fn pick_fields(
+    m: &serde_json::Map<String, Value>,
+    fields: &[&str],
+) -> serde_json::Map<String, Value> {
+    let mut out = serde_json::Map::new();
+    for f in fields {
+        if let Some(v) = m.get(*f) {
+            out.insert((*f).to_string(), v.clone());
+        }
+    }
+    out
+}
+
+fn omit_fields(
+    m: &serde_json::Map<String, Value>,
+    fields: &[&str],
+) -> serde_json::Map<String, Value> {
+    let mut out = serde_json::Map::new();
+    for (k, v) in m {
+        if !fields.iter().any(|f| *f == k.as_str()) {
+            out.insert(k.clone(), v.clone());
+        }
+    }
+    out
 }
 
 pub fn val_to_string(v: &Value) -> String {

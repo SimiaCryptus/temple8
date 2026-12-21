@@ -1,16 +1,16 @@
 1
-00:00:03,266 --> 00:00:15,826
+00:00:03,260 --> 00:00:15,580
 Temple8 also runs 100 percent client-side as a standalone WebAssembly PWA. On launch, it loads a multi-source Q4 sales report combining CSV rows and YAML targets.
 
 2
-00:00:16,846 --> 00:00:26,446
+00:00:16,585 --> 00:00:26,425
 You can ingest additional data sources at any time—JSON, NDJSON, YAML, CSV, TOML, or even raw HTML tables.
 
 3
-00:00:26,913 --> 00:00:36,993
+00:00:26,889 --> 00:00:36,809
 Let's paste a small HTML table of regional notes and ingest it. Temple8 extracts the table headers and cells automatically and updates the Schema Explorer.
 
 4
-00:00:38,007 --> 00:00:48,007
+00:00:37,822 --> 00:00:47,742
 You can also switch between built-in presets like the Production Service SLO HTML Table or Release Changelog JSON to explore different report layouts.
 

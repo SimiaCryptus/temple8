@@ -16,35 +16,9 @@ pub fn render(template: &str, binding: &Value) -> Result<String, RenderError> {
     let mut env = Environment::new();
     env.set_auto_escape_callback(|_| minijinja::AutoEscape::None);
 
-    // Register Temple8 portable filter stdlib
-    for name in [
-        "upper",
-        "lower",
-        "title",
-        "trim",
-        "truncate",
-        "default",
-        "escape_md",
-        "escape_html",
-        "round",
-        "number",
-        "currency",
-        "percent",
-        "length",
-        "first",
-        "last",
-        "join",
-        "sort_by",
-        "reverse",
-        "take",
-        "sum",
-        "avg",
-        "min",
-        "max",
-        "json",
-        "json_pretty",
-    ] {
-        let fname = name;
+    // Register Temple8 portable filter stdlib dynamically from temple8-ir
+    for spec in temple8_ir::portable_filters() {
+        let fname = spec.name;
         env.add_filter(
             fname,
             move |val: MjValue, rest: minijinja::value::Rest<MjValue>| -> MjValue {

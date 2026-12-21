@@ -15,17 +15,18 @@ import { TemplateEditor } from "./components/TemplateEditor";
 import { LocalRustTemple8Client } from "./engine/localClient";
 import { SAMPLE_PRESETS } from "./engine/samples";
 import { WasmTemple8Client } from "./engine/wasmClient";
-import type {
-  Dataset,
-  Diagnostic,
-  Dialect,
-  FilterSpec,
-  OutputFormat,
-  ProjectBundle,
-  ProviderStatus,
-  RenderResult,
-  SchemaReport,
-  Temple8Engine,
+import {
+  isDataOutputFormat,
+  type Dataset,
+  type Diagnostic,
+  type Dialect,
+  type FilterSpec,
+  type OutputFormat,
+  type ProjectBundle,
+  type ProviderStatus,
+  type RenderResult,
+  type SchemaReport,
+  type Temple8Engine,
 } from "./types";
 
 const THEMES = ["dark", "light", "synthwave", "nordic", "solarized"] as const;
@@ -171,6 +172,39 @@ export function App() {
   const handleDialectSwap = async (nextDialect: Dialect) => {
     if (!engine || nextDialect === dialect) return;
     try {
+      // When switching between text template dialects and Data Transformation DSL,
+      // synthesize an idiomatic starter for the target mode + pick a matching output format.
+      if (nextDialect === "transform" && dialect !== "transform") {
+        const nextOut: OutputFormat = isDataOutputFormat(outputFormat) ? outputFormat : "json";
+        const synth = await engine.synthesize({ datasets, title }, "transform", nextOut);
+        setDialect("transform");
+        setOutputFormat(nextOut);
+        setTemplate(synth.template);
+        setPortabilityNotes([
+          {
+            code: "T8-PORT-TRANSFORM",
+            severity: "info",
+            message: `Switched to Data Transformation DSL (t8x) targeting ${nextOut.toUpperCase()} and synthesized a schema-driven starter.`,
+          },
+        ]);
+        return;
+      }
+      if (dialect === "transform" && nextDialect !== "transform") {
+        const nextOut: OutputFormat = isDataOutputFormat(outputFormat) ? "markdown2" : outputFormat;
+        const synth = await engine.synthesize({ datasets, title }, nextDialect, nextOut);
+        setDialect(nextDialect);
+        setOutputFormat(nextOut);
+        setTemplate(synth.template);
+        setPortabilityNotes([
+          {
+            code: "T8-PORT-TRANSFORM",
+            severity: "info",
+            message: `Switched to ${nextDialect} template targeting ${nextOut} and synthesized a schema-driven starter.`,
+          },
+        ]);
+        return;
+      }
+
       const res = await engine.transpile(template, dialect, nextDialect);
       setDialect(nextDialect);
       setTemplate(res.source);
@@ -193,8 +227,8 @@ export function App() {
     }
     setTitle(preset.title);
     setDatasets(loaded);
-    setDialect("jinja");
-    setOutputFormat("markdown2");
+    setDialect(preset.dialect ?? "jinja");
+    setOutputFormat(preset.outputFormat ?? "markdown2");
     setTemplate(preset.template);
     setPortabilityNotes([]);
   };
@@ -341,10 +375,15 @@ export function App() {
                 background: "var(--color-surface-2)",
               }}
             >
-              <option value="jinja">Jinja2 / MiniJinja</option>
-              <option value="handlebars">Handlebars</option>
-              <option value="liquid">Liquid</option>
-              <option value="mustache">Mustache</option>
+              <optgroup label="Document Templates">
+                <option value="jinja">Jinja2 / MiniJinja</option>
+                <option value="handlebars">Handlebars</option>
+                <option value="liquid">Liquid</option>
+                <option value="mustache">Mustache</option>
+              </optgroup>
+              <optgroup label="Data Transformation">
+                <option value="transform">Transform DSL (t8x)</option>
+              </optgroup>
             </select>
           </label>
 
@@ -359,9 +398,18 @@ export function App() {
               background: "var(--color-surface-2)",
             }}
           >
-            <option value="markdown2">Markdown2</option>
-            <option value="html">HTML</option>
-            <option value="text">Plain Text</option>
+            <optgroup label="Document Formats">
+              <option value="markdown2">Markdown2</option>
+              <option value="html">HTML</option>
+              <option value="text">Plain Text</option>
+            </optgroup>
+            <optgroup label="Data Formats">
+              <option value="json">JSON</option>
+              <option value="yaml">YAML</option>
+              <option value="csv">CSV</option>
+              <option value="ndjson">NDJSON</option>
+              <option value="toml">TOML</option>
+            </optgroup>
           </select>
 
           {/* Theme Switcher */}

@@ -66,8 +66,8 @@ async fn api_health() -> impl IntoResponse {
         "capabilities": {
             "sqlite_native": true,
             "genai_agent": true,
-            "dialects": ["jinja", "handlebars", "liquid", "mustache"],
-            "outputs": ["markdown2", "html", "text"]
+            "dialects": ["jinja", "handlebars", "liquid", "mustache", "transform"],
+            "outputs": ["markdown2", "html", "text", "json", "ndjson", "yaml", "csv", "toml"]
         }
     }))
 }

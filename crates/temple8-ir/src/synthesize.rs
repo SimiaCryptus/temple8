@@ -3,15 +3,24 @@ use temple8_core::{Dialect, OutputFormat};
 use temple8_schema::{SchemaNode, SchemaReport};
 
 /// Deterministic offline heuristic starter-template generator from an inferred `SchemaReport`.
-/// Synthesizes in Jinja2 IR first, then emits to the requested target dialect.
+/// Synthesizes in Transform DSL (`.t8x`) when `dialect == Dialect::Transform`, or in Jinja2 IR
+/// transpiled to the requested target dialect for text templates.
 pub fn synthesize_starter_template(
     schema: &SchemaReport,
     dialect: Dialect,
     output_format: OutputFormat,
 ) -> String {
+    if dialect == Dialect::Transform {
+        return synthesize_transform_dsl(schema, output_format);
+    }
+
     let jinja = match output_format {
         OutputFormat::Markdown2 | OutputFormat::Text => synthesize_markdown2_jinja(schema),
         OutputFormat::Html => synthesize_html_jinja(schema),
+        OutputFormat::Json | OutputFormat::Yaml | OutputFormat::Toml | OutputFormat::Ndjson => {
+            synthesize_json_jinja(schema)
+        }
+        OutputFormat::Csv => synthesize_csv_jinja(schema),
     };
     if dialect == Dialect::Jinja {
         return jinja;
@@ -19,6 +28,133 @@ pub fn synthesize_starter_template(
     let ir = parse_dialect(&jinja, Dialect::Jinja);
     let (emitted, _) = emit_dialect(&ir, dialect);
     emitted
+}
+
+fn synthesize_transform_dsl(schema: &SchemaReport, output_format: OutputFormat) -> String {
+    let primary_datasets: Vec<&(String, SchemaNode)> = schema
+        .root
+        .properties
+        .iter()
+        .filter(|(k, _)| k != "_meta" && k != "data" && k != "rows")
+        .collect();
+
+    // For flat tabular outputs (CSV / NDJSON), emit a clean flat array comprehension
+    if matches!(output_format, OutputFormat::Csv | OutputFormat::Ndjson) {
+        if let Some((name, node)) = primary_datasets.iter().find(|(_, n)| n.is_array()) {
+            if let Some(items) = &node.items {
+                if !items.properties.is_empty() {
+                    let mut out = format!(
+                        "// Temple8 Data Transformation DSL ({})\n[for row in {name} => {{\n",
+                        output_format.as_str()
+                    );
+                    let cols: Vec<&(String, SchemaNode)> = items.properties.iter().take(12).collect();
+                    for (idx, (col, col_node)) in cols.iter().enumerate() {
+                        let comma = if idx + 1 < cols.len() { "," } else { "" };
+                        if col_node.is_nullable() {
+                            out.push_str(&format!("  {col}: row.{col} ?? null{comma}\n"));
+                        } else {
+                            out.push_str(&format!("  {col}: row.{col}{comma}\n"));
+                        }
+                    }
+                    out.push_str("}]\n");
+                    return out;
+                }
+            }
+            return format!("[for row in {name} => row]\n");
+        }
+    }
+
+    // Structured object output (JSON / YAML / TOML / fallback)
+    let mut out = String::from("// Temple8 Data Transformation DSL (t8x)\n");
+    let mut summary_fields = Vec::new();
+    let mut body_sections = Vec::new();
+
+    for (name, node) in &primary_datasets {
+        if node.is_array() {
+            summary_fields.push(format!("    {name}_count: {name} | length"));
+            if let Some(items) = &node.items {
+                for (col, col_node) in items.properties.iter().filter(|(_, n)| n.is_numeric()).take(2) {
+                    let _ = col_node;
+                    summary_fields.push(format!(
+                        "    total_{col}: {name} | sum(\"{col}\") | round(2)"
+                    ));
+                }
+                if !items.properties.is_empty() {
+                    let cols: Vec<&(String, SchemaNode)> = items.properties.iter().take(8).collect();
+                    let mut rec = format!("  {name}: [for row in {name} => {{\n");
+                    for (idx, (col, _)) in cols.iter().enumerate() {
+                        let comma = if idx + 1 < cols.len() { "," } else { "" };
+                        rec.push_str(&format!("    {col}: row.{col}{comma}\n"));
+                    }
+                    rec.push_str("  }]");
+                    body_sections.push(rec);
+                } else {
+                    body_sections.push(format!("  {name}: {name}"));
+                }
+            } else {
+                body_sections.push(format!("  {name}: {name}"));
+            }
+        } else {
+            body_sections.push(format!("  {name}: {name}"));
+        }
+    }
+
+    out.push_str("{\n");
+    out.push_str("  title: _meta.title,\n");
+    out.push_str("  generated_at: _meta.generated_at,\n");
+    if !summary_fields.is_empty() {
+        out.push_str("  summary: {\n");
+        out.push_str(&summary_fields.join(",\n"));
+        out.push_str("\n  }");
+        if !body_sections.is_empty() {
+            out.push(',');
+        }
+        out.push('\n');
+    }
+    if !body_sections.is_empty() {
+        out.push_str(&body_sections.join(",\n"));
+        out.push('\n');
+    }
+    out.push_str("}\n");
+    out
+}
+
+fn synthesize_json_jinja(schema: &SchemaReport) -> String {
+    let primary = schema
+        .root
+        .properties
+        .iter()
+        .find(|(k, _)| k != "_meta" && k != "data" && k != "rows")
+        .map(|(k, _)| k.as_str())
+        .unwrap_or("data");
+    format!(
+        "{{\n  \"title\": {{{{ _meta.title | json }}}},\n  \"{primary}\": {{{{ {primary} | json_pretty }}}}\n}}\n"
+    )
+}
+
+fn synthesize_csv_jinja(schema: &SchemaReport) -> String {
+    if let Some((name, node)) = schema
+        .root
+        .properties
+        .iter()
+        .find(|(k, n)| k != "_meta" && k != "data" && k != "rows" && n.is_array())
+    {
+        if let Some(items) = &node.items {
+            if !items.properties.is_empty() {
+                let cols: Vec<&str> = items.properties.iter().take(8).map(|(k, _)| k.as_str()).collect();
+                let header = cols.join(",");
+                let row_cells: Vec<String> = cols
+                    .iter()
+                    .map(|c| format!("{{{{ row.{c} | default(\"\") }}}}"))
+                    .collect();
+                return format!(
+                    "{header}\n{{% for row in {name} %}}{}\n{{% endfor %}}",
+                    row_cells.join(",")
+                );
+            }
+        }
+    }
+    "{{ data | json }}\n".to_string()
 }
 
 fn synthesize_markdown2_jinja(schema: &SchemaReport) -> String {

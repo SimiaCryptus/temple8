@@ -3,8 +3,8 @@
   "slug": "02-data-ingestion-and-schema",
   "title": "Episode 2 — Pluggable Data Ingestion & Schema Explorer",
   "projectName": "Temple8",
-  "generatedAt": "2026-12-21T15:54:21.971Z",
-  "clockOriginEpochMs": 1797868404005,
+  "generatedAt": "2026-12-21T20:38:33.112Z",
+  "clockOriginEpochMs": 1797885455483,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 53280,
-    "rawVideoDurationMs": 52760
+    "durationMs": 53000,
+    "rawVideoDurationMs": 52480
   },
   "segments": {
     "introSplash": {
-      "startMs": 4,
-      "endMs": 2465,
-      "durationMs": 2461,
+      "startMs": 5,
+      "endMs": 2471,
+      "durationMs": 2466,
       "label": "Data Ingestion & Schema Explorer"
     },
     "gameplay": {
-      "startMs": 2465,
-      "endMs": 48976,
-      "durationMs": 46511,
+      "startMs": 2471,
+      "endMs": 48709,
+      "durationMs": 46238,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 48976,
-      "endMs": 52843,
-      "durationMs": 3867,
+      "startMs": 48709,
+      "endMs": 52572,
+      "durationMs": 3863,
       "label": "Explore Temple8 · Agentic Data Report Studio"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Multi-source ingestion, HTML table extraction, and Schema Explorer",
         "status": "passed",
         "startMs": 0,
-        "endMs": 52844,
-        "durationMs": 52901
+        "endMs": 52573,
+        "durationMs": 52630
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Data Ingestion & Schema Explorer",
-      "startMs": 4,
-      "endMs": 2465,
+      "startMs": 5,
+      "endMs": 2471,
       "box": {
         "x": 167.2,
         "y": 310.8,
@@ -65,18 +65,22 @@
         "badge": "Episode 2",
         "title": "Data Ingestion & Schema Explorer",
         "subtitle": "Combine CSV, YAML, JSON, TOML, and HTML tables into one unified schema-aware report context.",
-        "commands": ["Standalone WASM PWA", "HTML <table> Extractor", "JSON Schema Draft 2020-12"],
+        "commands": [
+          "Standalone WASM PWA",
+          "HTML <table> Extractor",
+          "JSON Schema Draft 2020-12"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2461
+      "durationMs": 2466
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3266,
-      "endMs": 15826,
-      "durationMs": 12560,
+      "startMs": 3260,
+      "endMs": 15580,
+      "durationMs": 12320,
       "data": {
         "cueIndex": 1,
         "text": "Temple8 also runs 100 percent client-side as a standalone WebAssembly PWA. On launch, it loads a multi-source Q4 sales report combining CSV rows and YAML targets.",
@@ -88,16 +92,16 @@
     {
       "kind": "marker",
       "label": "initial-studio",
-      "startMs": 16295,
-      "endMs": 16295,
+      "startMs": 16050,
+      "endMs": 16050,
       "id": 3,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "initial-studio",
-      "startMs": 16311,
-      "endMs": 16846,
+      "startMs": 16060,
+      "endMs": 16585,
       "data": {
         "slug": "initial-studio",
         "narrative": "Standalone WASM studio loaded with multi-source CSV + YAML datasets and live Markdown2 preview.",
@@ -105,14 +109,14 @@
         "index": 1
       },
       "id": 4,
-      "durationMs": 535
+      "durationMs": 525
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 16846,
-      "endMs": 26446,
-      "durationMs": 9600,
+      "startMs": 16585,
+      "endMs": 26425,
+      "durationMs": 9840,
       "data": {
         "cueIndex": 2,
         "text": "You can ingest additional data sources at any time—JSON, NDJSON, YAML, CSV, TOML, or even raw HTML tables.",
@@ -124,8 +128,8 @@
     {
       "kind": "click",
       "label": "Add",
-      "startMs": 17549,
-      "endMs": 17964,
+      "startMs": 17263,
+      "endMs": 17688,
       "point": {
         "x": 319.4,
         "y": 63,
@@ -149,17 +153,17 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 16846
+        "glideStartMs": 16586
       },
       "id": 6,
-      "durationMs": 415
+      "durationMs": 425
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 26913,
-      "endMs": 36993,
-      "durationMs": 10080,
+      "startMs": 26889,
+      "endMs": 36809,
+      "durationMs": 9920,
       "data": {
         "cueIndex": 3,
         "text": "Let's paste a small HTML table of regional notes and ingest it. Temple8 extracts the table headers and cells automatically and updates the Schema Explorer.",
@@ -171,8 +175,8 @@
     {
       "kind": "click",
       "label": "click",
-      "startMs": 27602,
-      "endMs": 27802,
+      "startMs": 27583,
+      "endMs": 27778,
       "point": {
         "x": 115,
         "y": 134.5,
@@ -195,16 +199,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26939
+        "glideStartMs": 26920
       },
       "id": 8,
-      "durationMs": 200
+      "durationMs": 195
     },
     {
       "kind": "type",
       "label": "fill",
-      "startMs": 27803,
-      "endMs": 28136,
+      "startMs": 27778,
+      "endMs": 28114,
       "point": {
         "x": 115,
         "y": 134.5,
@@ -229,13 +233,13 @@
         "text": "region_notes"
       },
       "id": 9,
-      "durationMs": 333
+      "durationMs": 336
     },
     {
       "kind": "select",
       "label": "select",
-      "startMs": 28136,
-      "endMs": 29244,
+      "startMs": 28114,
+      "endMs": 29222,
       "point": {
         "x": 289,
         "y": 134.5,
@@ -266,8 +270,8 @@
     {
       "kind": "click",
       "label": "click",
-      "startMs": 29933,
-      "endMs": 30128,
+      "startMs": 29927,
+      "endMs": 30121,
       "point": {
         "x": 179.5,
         "y": 193,
@@ -290,16 +294,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 29272
+        "glideStartMs": 29249
       },
       "id": 11,
-      "durationMs": 195
+      "durationMs": 194
     },
     {
       "kind": "type",
       "label": "fill",
-      "startMs": 30128,
-      "endMs": 30460,
+      "startMs": 30122,
+      "endMs": 30462,
       "point": {
         "x": 179.5,
         "y": 193,
@@ -324,13 +328,13 @@
         "text": "<table><tr><th>region</th><th>highlight</th></tr><tr><td>North America</td><td>Record renewal rate</td></tr></table>"
       },
       "id": 12,
-      "durationMs": 332
+      "durationMs": 340
     },
     {
       "kind": "click",
       "label": "Ingest",
-      "startMs": 31156,
-      "endMs": 31590,
+      "startMs": 31141,
+      "endMs": 31566,
       "point": {
         "x": 321.2,
         "y": 255,
@@ -354,24 +358,24 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 30460
+        "glideStartMs": 30463
       },
       "id": 13,
-      "durationMs": 434
+      "durationMs": 425
     },
     {
       "kind": "marker",
       "label": "html-table-ingested",
-      "startMs": 37457,
-      "endMs": 37457,
+      "startMs": 37276,
+      "endMs": 37276,
       "id": 14,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "html-table-ingested",
-      "startMs": 37471,
-      "endMs": 38007,
+      "startMs": 37286,
+      "endMs": 37822,
       "data": {
         "slug": "html-table-ingested",
         "narrative": "HTML table parsed into a third named dataset and added to the Inferred Schema Explorer.",
@@ -384,9 +388,9 @@
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 38007,
-      "endMs": 48007,
-      "durationMs": 10000,
+      "startMs": 37822,
+      "endMs": 47742,
+      "durationMs": 9920,
       "data": {
         "cueIndex": 4,
         "text": "You can also switch between built-in presets like the Production Service SLO HTML Table or Release Changelog JSON to explore different report layouts.",
@@ -398,22 +402,22 @@
     {
       "kind": "select",
       "label": "Load sample preset",
-      "startMs": 38007,
-      "endMs": 39116,
+      "startMs": 37822,
+      "endMs": 38926,
       "point": {
-        "x": 367.3,
+        "x": 396.3,
         "y": 21.5,
-        "normX": 0.2551,
+        "normX": 0.2752,
         "normY": 0.0215
       },
       "box": {
         "x": 228.8,
         "y": 8,
-        "width": 277,
+        "width": 335,
         "height": 27,
         "normX": 0.1589,
         "normY": 0.008,
-        "normWidth": 0.1924,
+        "normWidth": 0.2326,
         "normHeight": 0.027
       },
       "target": {
@@ -426,21 +430,21 @@
         "value": "service-slo"
       },
       "id": 17,
-      "durationMs": 1109
+      "durationMs": 1104
     },
     {
       "kind": "marker",
       "label": "service-slo-preset",
-      "startMs": 48471,
-      "endMs": 48471,
+      "startMs": 48208,
+      "endMs": 48208,
       "id": 18,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "service-slo-preset",
-      "startMs": 48481,
-      "endMs": 48970,
+      "startMs": 48223,
+      "endMs": 48704,
       "data": {
         "slug": "service-slo-preset",
         "narrative": "Production Service SLO HTML table preset rendered live in Markdown2.",
@@ -448,13 +452,13 @@
         "index": 3
       },
       "id": 19,
-      "durationMs": 489
+      "durationMs": 481
     },
     {
       "kind": "splash_outro",
       "label": "Explore Temple8 · Agentic Data Report Studio",
-      "startMs": 48976,
-      "endMs": 52843,
+      "startMs": 48709,
+      "endMs": 52572,
       "box": {
         "x": 168.4,
         "y": 203.7,
@@ -482,7 +486,7 @@
         }
       },
       "id": 20,
-      "durationMs": 3867
+      "durationMs": 3863
     }
   ]
 }

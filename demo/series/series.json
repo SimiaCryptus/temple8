@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "projectName": "Temple8",
-  "generatedAt": "2026-12-21T15:56:40.565Z",
+  "generatedAt": "2026-12-21T20:40:45.948Z",
   "episodes": [
     {
       "slug": "01-cli-and-launch",
@@ -20,8 +20,8 @@
     {
       "slug": "02-data-ingestion-and-schema",
       "title": "Episode 2 — Pluggable Data Ingestion & Schema Explorer",
-      "duration": "53.3s",
-      "durationSec": 53.28,
+      "duration": "53.0s",
+      "durationSec": 53,
       "provider": "elevenlabs",
       "cueCount": 4,
       "hasVideo": true,
@@ -48,8 +48,8 @@
     {
       "slug": "04-offline-synthesis-and-export",
       "title": "Episode 4 — Offline Auto-Starter, HTML Output & Diagnostics",
-      "duration": "47.0s",
-      "durationSec": 47,
+      "duration": "47.3s",
+      "durationSec": 47.28,
       "provider": "elevenlabs",
       "cueCount": 4,
       "hasVideo": true,

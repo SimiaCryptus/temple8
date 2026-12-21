@@ -1,6 +1,24 @@
-export type Dialect = "jinja" | "handlebars" | "liquid" | "mustache";
-export type OutputFormat = "markdown2" | "html" | "text";
+export type Dialect = "jinja" | "handlebars" | "liquid" | "mustache" | "transform";
+export type OutputFormat =
+  | "markdown2"
+  | "html"
+  | "text"
+  | "json"
+  | "ndjson"
+  | "yaml"
+  | "csv"
+  | "toml";
 export type Severity = "error" | "warning" | "info";
+
+export function isDataOutputFormat(fmt: OutputFormat): boolean {
+  return (
+    fmt === "json" ||
+    fmt === "ndjson" ||
+    fmt === "yaml" ||
+    fmt === "csv" ||
+    fmt === "toml"
+  );
+}
 
 export interface Span {
   start_line: number;
@@ -85,6 +103,7 @@ export interface RenderResult {
   output_format: OutputFormat;
   file_extension: string;
   mime_type: string;
+  output_value?: unknown;
   diagnostics: Diagnostic[];
 }
 

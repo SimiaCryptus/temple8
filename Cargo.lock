@@ -2795,13 +2795,16 @@ dependencies = [
 name = "temple8-render"
 version = "0.1.0"
 dependencies = [
+ "csv",
  "handlebars",
  "minijinja",
  "serde",
+ "serde-saphyr",
  "serde_json",
  "temple8-core",
  "temple8-ir",
  "thiserror",
+ "toml",
 ]
 
 [[package]]

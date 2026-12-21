@@ -62,6 +62,20 @@ enum Commands {
         #[arg(long, short)]
         out: Option<PathBuf>,
     },
+    /// Run a Data Transformation DSL (`.t8x`) script and emit data-formatted output (JSON/YAML/CSV/NDJSON/TOML)
+    Transform {
+        #[arg(long, short)]
+        script: PathBuf,
+        /// Data files (supports `name=path` or plain `path`)
+        #[arg(long = "data", short = 'd', required = true)]
+        data: Vec<String>,
+        #[arg(long, default_value = "json")]
+        output_format: String,
+        #[arg(long)]
+        strict: bool,
+        #[arg(long, short)]
+        out: Option<PathBuf>,
+    },
     /// Convert a template between dialects via Temple8 Portable IR (t8ir)
     Convert {
         input: PathBuf,
@@ -175,6 +189,51 @@ async fn main() -> Result<()> {
                     output_format,
                     generated_at: Some(chrono::Utc::now().to_rfc3339()),
                     wrap_standalone_html: standalone_html,
+                    title: None,
+                },
+            )?;
+            for d in &res.diagnostics {
+                eprintln!("[{:?}:{}] {}", d.severity, d.code, d.message);
+            }
+            write_or_print(out, &res.output_content)?;
+        }
+        Commands::Transform {
+            script,
+            data,
+            output_format,
+            strict,
+            out,
+        } => {
+            let output_format = OutputFormat::parse(&output_format)
+                .ok_or_else(|| anyhow::anyhow!("unknown output format: {output_format}"))?;
+            let script_src = fs::read_to_string(&script)
+                .with_context(|| format!("failed to read {}", script.display()))?;
+            let ctx = load_data_context(&data)?;
+
+            if strict {
+                let schema = infer_context_schema(&ctx);
+                let ir = parse_dialect(&script_src, Dialect::Transform);
+                let diags = validate_template_against_schema(&ir, &schema);
+                let errs: Vec<_> = diags
+                    .iter()
+                    .filter(|d| d.severity == Severity::Error)
+                    .collect();
+                if !errs.is_empty() {
+                    for e in errs {
+                        eprintln!("[{}] {}", e.code, e.message);
+                    }
+                    bail!("strict validation failed");
+                }
+            }
+
+            let res = render_report(
+                &script_src,
+                &ctx,
+                &RenderOptions {
+                    dialect: Dialect::Transform,
+                    output_format,
+                    generated_at: Some(chrono::Utc::now().to_rfc3339()),
+                    wrap_standalone_html: false,
                     title: None,
                 },
             )?;

@@ -99,33 +99,8 @@ pub fn render(template: &str, binding: &Value) -> Result<String, RenderError> {
     let mut reg = Handlebars::new();
     reg.register_escape_fn(handlebars::no_escape);
 
-    for name in [
-        "upper",
-        "lower",
-        "title",
-        "trim",
-        "truncate",
-        "default",
-        "escape_md",
-        "escape_html",
-        "round",
-        "number",
-        "currency",
-        "percent",
-        "length",
-        "first",
-        "last",
-        "join",
-        "sort_by",
-        "reverse",
-        "take",
-        "sum",
-        "avg",
-        "min",
-        "max",
-        "json",
-        "json_pretty",
-    ] {
+    for spec in temple8_ir::portable_filters() {
+        let name = spec.name;
         reg.register_helper(name, Box::new(PortableFilterHelper { name }));
     }
 

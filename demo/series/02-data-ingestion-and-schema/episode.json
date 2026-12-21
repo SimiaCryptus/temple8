@@ -3,7 +3,7 @@
   "slug": "02-data-ingestion-and-schema",
   "title": "Episode 2 — Pluggable Data Ingestion & Schema Explorer",
   "projectName": "Temple8",
-  "generatedAt": "2026-12-21T15:54:21.974Z",
+  "generatedAt": "2026-12-21T20:38:33.114Z",
   "theme": "dark",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 53.28,
+    "durationSec": 53,
     "cueCount": 4
   },
   "timelineRelPath": "timeline.json",
@@ -46,7 +46,7 @@
           "alt": "Production Service SLO HTML table preset rendered live in Markdown2."
         }
       ],
-      "durationMs": 52901
+      "durationMs": 52630
     }
   ]
 }

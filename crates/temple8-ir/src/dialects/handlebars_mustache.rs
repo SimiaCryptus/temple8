@@ -570,5 +570,20 @@ fn emit_hbs_expr(expr: &Expr, subexpr: bool) -> String {
                 call
             }
         }
+        Expr::Member { target, field } => {
+            format!("{}.{field}", emit_hbs_expr(target, false))
+        }
+        Expr::Index { target, index } => {
+            format!(
+                "{}.{}",
+                emit_hbs_expr(target, false),
+                emit_hbs_expr(index, false)
+            )
+        }
+        Expr::Object { .. }
+        | Expr::Array { .. }
+        | Expr::ForComp { .. }
+        | Expr::IfExpr { .. }
+        | Expr::Block { .. } => "json_pretty data".to_string(),
     }
 }

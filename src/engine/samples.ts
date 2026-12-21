@@ -1,7 +1,11 @@
+import type { Dialect, OutputFormat } from "../types";
+
 export interface SamplePreset {
   id: string;
   label: string;
   title: string;
+  dialect?: Dialect;
+  outputFormat?: OutputFormat;
   sources: { name: string; label: string; format: string; content: string }[];
   template: string;
 }
@@ -138,6 +142,101 @@ Monitoring **{{ services | length }}** production services with an average P95 l
 | --- | ---: | ---: | ---: |
 {% for c in release.checks %}| {{ c.suite }} | {{ c.passed }} | {{ c.failed }} | {{ c.duration_s | number(1) }} |
 {% endfor %}
+`,
+  },
+  {
+    id: "sales-etl-json",
+    label: "Sales ETL Transform (DSL → JSON/YAML)",
+    title: "Q4 Sales Rollup (Structured Data)",
+    dialect: "transform",
+    outputFormat: "json",
+    sources: [
+      {
+        name: "sales",
+        label: "q4_sales.csv",
+        format: "csv",
+        content: `region,rep,deals,revenue,margin,closed_date,notes
+North America,Elena Vance,18,142500.00,0.34,2026-10-18,Enterprise renewal
+Europe,Marcus Chen,14,118200.50,0.31,2026-10-29,Strong DACH pipeline
+Asia Pacific,Sora Takahashi,12,96400.00,0.29,2026-11-05,New partner channel
+North America,Devon Brooks,11,88750.25,0.36,2026-11-19,
+Europe,Claire Moreau,9,74300.00,0.28,2026-11-28,Mid-market expansion
+Latin America,Mateo Silva,8,61900.75,0.33,2026-12-06,First annual contract
+Asia Pacific,Priya Nair,10,84150.00,0.32,2026-12-14,Multi-year upsell`,
+      },
+      {
+        name: "targets",
+        label: "targets.yaml",
+        format: "yaml",
+        content: `quarter: Q4 2026
+revenue_goal: 650000
+owner: Revenue Operations
+status: On Track`,
+      },
+    ],
+    template: `// Temple8 Data Transformation DSL (t8x)
+// Switch Output Format (JSON / YAML / TOML) to serialize without changing code!
+let total_rev = sales | sum("revenue") | round(2);
+let by_region = sales | group_by("region");
+let ranked = sales | sort_by("revenue") | reverse;
+
+{
+  quarter: targets.quarter,
+  owner: targets.owner,
+  summary: {
+    total_deals: sales | sum("deals"),
+    total_revenue: total_rev,
+    goal: targets.revenue_goal,
+    goal_met: total_rev >= targets.revenue_goal,
+    avg_margin_pct: (sales | avg("margin") * 100) | round(1)
+  },
+  regions: [for g in by_region => {
+    region: g.key,
+    rep_count: g.count,
+    deals: g.items | sum("deals"),
+    revenue: g.items | sum("revenue") | round(2)
+  }] | sort_by("revenue") | reverse,
+  top_reps: [for r, idx in ranked if r.revenue >= 85000 => {
+    rank: idx + 1,
+    rep: r.rep,
+    region: r.region,
+    revenue: r.revenue,
+    tier: if r.revenue >= 110000 then "platinum" else "gold",
+    notes: r.notes ?? "none"
+  }]
+}
+`,
+  },
+  {
+    id: "sales-csv-export",
+    label: "Sales Flat Projection (DSL → CSV/NDJSON)",
+    title: "Normalized Sales Export",
+    dialect: "transform",
+    outputFormat: "csv",
+    sources: [
+      {
+        name: "sales",
+        label: "q4_sales.csv",
+        format: "csv",
+        content: `region,rep,deals,revenue,margin,closed_date,notes
+North America,Elena Vance,18,142500.00,0.34,2026-10-18,Enterprise renewal
+Europe,Marcus Chen,14,118200.50,0.31,2026-10-29,Strong DACH pipeline
+Asia Pacific,Sora Takahashi,12,96400.00,0.29,2026-11-05,New partner channel
+North America,Devon Brooks,11,88750.25,0.36,2026-11-19,
+Europe,Claire Moreau,9,74300.00,0.28,2026-11-28,Mid-market expansion
+Latin America,Mateo Silva,8,61900.75,0.33,2026-12-06,First annual contract
+Asia Pacific,Priya Nair,10,84150.00,0.32,2026-12-14,Multi-year upsell`,
+      },
+    ],
+    template: `// Return a flat array of objects for clean CSV or NDJSON output
+[for r, i in sales | sort_by("revenue") | reverse => {
+  rank: i + 1,
+  ...r | pick("rep", "region", "deals", "revenue"),
+  margin_pct: (r.margin * 100) | round(1),
+  avg_deal_size: (r.revenue / r.deals) | round(2),
+  tier: if r.revenue >= 110000 then "platinum" else if r.revenue >= 85000 then "gold" else "standard",
+  notes: r.notes ?? ""
+}]
 `,
   },
 ];

@@ -3,8 +3,8 @@
   "slug": "03-portable-dialects-and-markdown2",
   "title": "Episode 3 — Portable Template Dialects & Live Outputs",
   "projectName": "Temple8",
-  "generatedAt": "2026-12-21T15:55:36.317Z",
-  "clockOriginEpochMs": 1797868478053,
+  "generatedAt": "2026-12-21T20:39:44.163Z",
+  "clockOriginEpochMs": 1797885525974,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -19,20 +19,20 @@
   "segments": {
     "introSplash": {
       "startMs": 3,
-      "endMs": 2473,
-      "durationMs": 2470,
+      "endMs": 2470,
+      "durationMs": 2467,
       "label": "Portable Template IR & Outputs"
     },
     "gameplay": {
-      "startMs": 2473,
-      "endMs": 49240,
+      "startMs": 2470,
+      "endMs": 49237,
       "durationMs": 46767,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 49240,
-      "endMs": 53106,
-      "durationMs": 3866,
+      "startMs": 49237,
+      "endMs": 53102,
+      "durationMs": 3865,
       "label": "Explore Temple8 · Agentic Data Report Studio"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: Live Jinja2 -> Handlebars -> Liquid -> Mustache swapping and output modes",
         "status": "passed",
         "startMs": 0,
-        "endMs": 53108,
-        "durationMs": 53163
+        "endMs": 53103,
+        "durationMs": 53161
       }
     ]
   },
@@ -50,33 +50,37 @@
       "kind": "splash_intro",
       "label": "Portable Template IR & Outputs",
       "startMs": 3,
-      "endMs": 2473,
+      "endMs": 2470,
       "box": {
-        "x": 167.2,
-        "y": 310.8,
-        "width": 1105.6,
-        "height": 409.4,
-        "normX": 0.1161,
-        "normY": 0.3108,
-        "normWidth": 0.7678,
-        "normHeight": 0.4094
+        "x": 168.4,
+        "y": 313.7,
+        "width": 1103.2,
+        "height": 408.5,
+        "normX": 0.1169,
+        "normY": 0.3137,
+        "normWidth": 0.7661,
+        "normHeight": 0.4085
       },
       "data": {
         "badge": "Episode 3",
         "title": "Portable Template IR & Outputs",
         "subtitle": "Swap between Jinja2, Handlebars, Liquid, and Mustache at will with live Markdown2 and HTML previews.",
-        "commands": ["Jinja2 ⇄ Handlebars ⇄ Liquid", "Portability Warnings", "Markdown2 & HTML"],
+        "commands": [
+          "Jinja2 ⇄ Handlebars ⇄ Liquid",
+          "Portability Warnings",
+          "Markdown2 & HTML"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2470
+      "durationMs": 2467
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3349,
-      "endMs": 11429,
-      "durationMs": 8080,
+      "startMs": 3343,
+      "endMs": 11263,
+      "durationMs": 7920,
       "data": {
         "cueIndex": 1,
         "text": "Temple8 decouples your report from any single template language using its portable intermediate representation, t8ir.",
@@ -88,8 +92,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 11898,
-      "endMs": 21898,
+      "startMs": 11737,
+      "endMs": 21737,
       "durationMs": 10000,
       "data": {
         "cueIndex": 2,
@@ -102,49 +106,49 @@
     {
       "kind": "select",
       "label": "Template dialect",
-      "startMs": 11898,
-      "endMs": 13002,
+      "startMs": 11737,
+      "endMs": 12829,
       "point": {
-        "x": 924,
+        "x": 896,
         "y": 21.5,
-        "normX": 0.6416,
+        "normX": 0.6222,
         "normY": 0.0215
       },
       "box": {
-        "x": 856.5,
+        "x": 812.5,
         "y": 8,
-        "width": 135,
+        "width": 167,
         "height": 27,
-        "normX": 0.5948,
+        "normX": 0.5642,
         "normY": 0.008,
-        "normWidth": 0.0938,
+        "normWidth": 0.116,
         "normHeight": 0.027
       },
       "target": {
         "tag": "select",
         "className": "px-2 py-1 rounded border font-medium",
         "ariaLabel": "Template dialect",
-        "text": "Jinja2 / MiniJinja Handlebars Liquid Mustache"
+        "text": "Jinja2 / MiniJinja Handlebars Liquid Mustache Transform DSL (t8x)"
       },
       "data": {
         "value": "handlebars"
       },
       "id": 4,
-      "durationMs": 1104
+      "durationMs": 1092
     },
     {
       "kind": "marker",
       "label": "dialect-handlebars",
-      "startMs": 22359,
-      "endMs": 22359,
+      "startMs": 22199,
+      "endMs": 22199,
       "id": 5,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "dialect-handlebars",
-      "startMs": 22369,
-      "endMs": 22900,
+      "startMs": 22209,
+      "endMs": 22728,
       "data": {
         "slug": "dialect-handlebars",
         "narrative": "Live Jinja2-to-Handlebars transpilation with identical Markdown2 output.",
@@ -152,14 +156,14 @@
         "index": 1
       },
       "id": 6,
-      "durationMs": 531
+      "durationMs": 519
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 22901,
-      "endMs": 28741,
-      "durationMs": 5840,
+      "startMs": 22728,
+      "endMs": 28488,
+      "durationMs": 5760,
       "data": {
         "cueIndex": 3,
         "text": "Switching to Liquid updates filters and loops automatically while preserving identical output.",
@@ -171,49 +175,49 @@
     {
       "kind": "select",
       "label": "Template dialect",
-      "startMs": 22901,
-      "endMs": 23971,
+      "startMs": 22728,
+      "endMs": 23800,
       "point": {
-        "x": 924,
+        "x": 896,
         "y": 21.5,
-        "normX": 0.6416,
+        "normX": 0.6222,
         "normY": 0.0215
       },
       "box": {
-        "x": 856.5,
+        "x": 812.5,
         "y": 8,
-        "width": 135,
+        "width": 167,
         "height": 27,
-        "normX": 0.5948,
+        "normX": 0.5642,
         "normY": 0.008,
-        "normWidth": 0.0938,
+        "normWidth": 0.116,
         "normHeight": 0.027
       },
       "target": {
         "tag": "select",
         "className": "px-2 py-1 rounded border font-medium",
         "ariaLabel": "Template dialect",
-        "text": "Jinja2 / MiniJinja Handlebars Liquid Mustache"
+        "text": "Jinja2 / MiniJinja Handlebars Liquid Mustache Transform DSL (t8x)"
       },
       "data": {
         "value": "liquid"
       },
       "id": 8,
-      "durationMs": 1070
+      "durationMs": 1072
     },
     {
       "kind": "marker",
       "label": "dialect-liquid",
-      "startMs": 29205,
-      "endMs": 29205,
+      "startMs": 28953,
+      "endMs": 28953,
       "id": 9,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "dialect-liquid",
-      "startMs": 29214,
-      "endMs": 29742,
+      "startMs": 28962,
+      "endMs": 29499,
       "data": {
         "slug": "dialect-liquid",
         "narrative": "Transpiled to Liquid syntax while preserving all portable filter outputs.",
@@ -221,14 +225,14 @@
         "index": 2
       },
       "id": 10,
-      "durationMs": 528
+      "durationMs": 537
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 29742,
-      "endMs": 39022,
-      "durationMs": 9280,
+      "startMs": 29499,
+      "endMs": 38939,
+      "durationMs": 9440,
       "data": {
         "cueIndex": 4,
         "text": "If a target dialect like Mustache does not support filters, Temple8 surfaces an explicit portability warning instead of silently dropping logic.",
@@ -240,49 +244,49 @@
     {
       "kind": "select",
       "label": "Template dialect",
-      "startMs": 29742,
-      "endMs": 30818,
+      "startMs": 29499,
+      "endMs": 30576,
       "point": {
-        "x": 924,
+        "x": 896,
         "y": 21.5,
-        "normX": 0.6416,
+        "normX": 0.6222,
         "normY": 0.0215
       },
       "box": {
-        "x": 856.5,
+        "x": 812.5,
         "y": 8,
-        "width": 135,
+        "width": 167,
         "height": 27,
-        "normX": 0.5948,
+        "normX": 0.5642,
         "normY": 0.008,
-        "normWidth": 0.0938,
+        "normWidth": 0.116,
         "normHeight": 0.027
       },
       "target": {
         "tag": "select",
         "className": "px-2 py-1 rounded border font-medium",
         "ariaLabel": "Template dialect",
-        "text": "Jinja2 / MiniJinja Handlebars Liquid Mustache"
+        "text": "Jinja2 / MiniJinja Handlebars Liquid Mustache Transform DSL (t8x)"
       },
       "data": {
         "value": "mustache"
       },
       "id": 12,
-      "durationMs": 1076
+      "durationMs": 1077
     },
     {
       "kind": "marker",
       "label": "dialect-mustache-warning",
-      "startMs": 39491,
-      "endMs": 39491,
+      "startMs": 39408,
+      "endMs": 39408,
       "id": 13,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "dialect-mustache-warning",
-      "startMs": 39498,
-      "endMs": 40029,
+      "startMs": 39416,
+      "endMs": 39949,
       "data": {
         "slug": "dialect-mustache-warning",
         "narrative": "Explicit Portability Report banner flagging Mustache filter limitations.",
@@ -290,14 +294,14 @@
         "index": 3
       },
       "id": 14,
-      "durationMs": 531
+      "durationMs": 533
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 40029,
+      "startMs": 39949,
       "endMs": 48269,
-      "durationMs": 8240,
+      "durationMs": 8320,
       "data": {
         "cueIndex": 5,
         "text": "Finally, switch between rendered Markdown2, Raw Source, standalone HTML preview, and color themes at any time.",
@@ -309,41 +313,41 @@
     {
       "kind": "select",
       "label": "Template dialect",
-      "startMs": 40030,
-      "endMs": 41091,
+      "startMs": 39949,
+      "endMs": 41026,
       "point": {
-        "x": 924,
+        "x": 896,
         "y": 21.5,
-        "normX": 0.6416,
+        "normX": 0.6222,
         "normY": 0.0215
       },
       "box": {
-        "x": 856.5,
+        "x": 812.5,
         "y": 8,
-        "width": 135,
+        "width": 167,
         "height": 27,
-        "normX": 0.5948,
+        "normX": 0.5642,
         "normY": 0.008,
-        "normWidth": 0.0938,
+        "normWidth": 0.116,
         "normHeight": 0.027
       },
       "target": {
         "tag": "select",
         "className": "px-2 py-1 rounded border font-medium",
         "ariaLabel": "Template dialect",
-        "text": "Jinja2 / MiniJinja Handlebars Liquid Mustache"
+        "text": "Jinja2 / MiniJinja Handlebars Liquid Mustache Transform DSL (t8x)"
       },
       "data": {
         "value": "jinja"
       },
       "id": 16,
-      "durationMs": 1061
+      "durationMs": 1077
     },
     {
       "kind": "click",
       "label": "Raw Source",
-      "startMs": 41752,
-      "endMs": 42166,
+      "startMs": 41688,
+      "endMs": 42098,
       "point": {
         "x": 1200.5,
         "y": 65,
@@ -367,16 +371,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 41091
+        "glideStartMs": 41027
       },
       "id": 17,
-      "durationMs": 414
+      "durationMs": 410
     },
     {
       "kind": "select",
       "label": "Color theme",
-      "startMs": 42166,
-      "endMs": 43257,
+      "startMs": 42098,
+      "endMs": 43187,
       "point": {
         "x": 1187.5,
         "y": 21.5,
@@ -403,21 +407,21 @@
         "value": "synthwave"
       },
       "id": 18,
-      "durationMs": 1091
+      "durationMs": 1089
     },
     {
       "kind": "marker",
       "label": "raw-source-synthwave",
-      "startMs": 48729,
-      "endMs": 48729,
+      "startMs": 48732,
+      "endMs": 48732,
       "id": 19,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "raw-source-synthwave",
-      "startMs": 48746,
-      "endMs": 49234,
+      "startMs": 48740,
+      "endMs": 49231,
       "data": {
         "slug": "raw-source-synthwave",
         "narrative": "Raw Markdown2 source view with Synthwave ThemeCAD palette.",
@@ -425,13 +429,13 @@
         "index": 4
       },
       "id": 20,
-      "durationMs": 488
+      "durationMs": 491
     },
     {
       "kind": "splash_outro",
       "label": "Explore Temple8 · Agentic Data Report Studio",
-      "startMs": 49240,
-      "endMs": 53106,
+      "startMs": 49237,
+      "endMs": 53102,
       "box": {
         "x": 168.4,
         "y": 203.7,
@@ -459,7 +463,7 @@
         }
       },
       "id": 21,
-      "durationMs": 3866
+      "durationMs": 3865
     }
   ]
 }

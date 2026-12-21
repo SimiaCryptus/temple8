@@ -1,8 +1,8 @@
-use crate::ast::{Expr, Node, PathSegment, TemplateIr};
+use crate::ast::{ArrayItem, Expr, Node, ObjectEntry, PathSegment, TemplateIr};
 use crate::filters::find_filter;
 use std::collections::HashMap;
 use temple8_core::{Diagnostic, Span};
-use temple8_schema::{SchemaNode, SchemaReport};
+use temple8_schema::{SchemaNode, SchemaReport, SchemaType};
 
 /// Statically validate a parsed `TemplateIr` against the inferred `SchemaReport`.
 pub fn validate_template_against_schema(ir: &TemplateIr, schema: &SchemaReport) -> Vec<Diagnostic> {
@@ -14,7 +14,8 @@ pub fn validate_template_against_schema(ir: &TemplateIr, schema: &SchemaReport) 
     }
     scopes.push(root_scope);
 
-    validate_nodes(&ir.nodes, &mut scopes, &mut diags);
+    let warn_nullable = !ir.source_dialect.is_data_dsl();
+    validate_nodes(&ir.nodes, &mut scopes, &mut diags, warn_nullable);
     diags
 }
 
@@ -22,12 +23,13 @@ fn validate_nodes(
     nodes: &[Node],
     scopes: &mut Vec<HashMap<String, SchemaNode>>,
     diags: &mut Vec<Diagnostic>,
+    warn_nullable: bool,
 ) {
     for node in nodes {
         match node {
             Node::Print { expr, span } => {
                 if let Some(resolved) = check_expr(expr, scopes, *span, diags) {
-                    if resolved.is_nullable() && !expr_handles_null(expr) {
+                    if warn_nullable && resolved.is_nullable() && !expr_handles_null(expr) {
                         diags.push(
                             Diagnostic::warning(
                                 "T8-SCHEMA-NULLABLE",
@@ -46,10 +48,10 @@ fn validate_nodes(
             } => {
                 for (cond, body) in branches {
                     let _ = check_expr(cond, scopes, *span, diags);
-                    validate_nodes(body, scopes, diags);
+                    validate_nodes(body, scopes, diags, warn_nullable);
                 }
                 if let Some(eb) = else_body {
-                    validate_nodes(eb, scopes, diags);
+                    validate_nodes(eb, scopes, diags, warn_nullable);
                 }
             }
             Node::For {
@@ -84,11 +86,11 @@ fn validate_nodes(
                 loop_scope.insert("loop".to_string(), SchemaNode::default());
                 loop_scope.insert("forloop".to_string(), SchemaNode::default());
                 scopes.push(loop_scope);
-                validate_nodes(body, scopes, diags);
+                validate_nodes(body, scopes, diags, warn_nullable);
                 scopes.pop();
 
                 if let Some(eb) = empty_body {
-                    validate_nodes(eb, scopes, diags);
+                    validate_nodes(eb, scopes, diags, warn_nullable);
                 }
             }
             Node::Let { name, expr, span } => {
@@ -104,7 +106,7 @@ fn validate_nodes(
 
 fn check_expr(
     expr: &Expr,
-    scopes: &[HashMap<String, SchemaNode>],
+    scopes: &mut Vec<HashMap<String, SchemaNode>>,
     span: Span,
     diags: &mut Vec<Diagnostic>,
 ) -> Option<SchemaNode> {
@@ -115,6 +117,163 @@ fn check_expr(
             let _ = check_expr(left, scopes, span, diags);
             let _ = check_expr(right, scopes, span, diags);
             None
+        }
+        Expr::Member { target, field } => {
+            let base = check_expr(target, scopes, span, diags)?;
+            if base.properties.is_empty() {
+                return None;
+            }
+            if let Some(next) = base.property(field) {
+                Some(next.clone())
+            } else {
+                let names = base.property_names();
+                let mut d = Diagnostic::error(
+                    "T8-SCHEMA-UNDEF-FIELD",
+                    format!("unknown field '{field}'"),
+                    Some(span),
+                );
+                if let Some(best) = nearest_match(field, &names) {
+                    d = d.with_suggestion(format!("did you mean `{best}`?"));
+                }
+                diags.push(d);
+                None
+            }
+        }
+        Expr::Index { target, index } => {
+            let base = check_expr(target, scopes, span, diags);
+            let _ = check_expr(index, scopes, span, diags);
+            base.and_then(|b| b.items.map(|i| *i))
+        }
+        Expr::Object { entries } => {
+            let mut props = Vec::new();
+            for entry in entries {
+                match entry {
+                    ObjectEntry::Field {
+                        key,
+                        value,
+                        span: sp,
+                    } => {
+                        let s = check_expr(value, scopes, *sp, diags).unwrap_or_default();
+                        props.push((key.clone(), s));
+                    }
+                    ObjectEntry::DynamicField {
+                        key,
+                        value,
+                        span: sp,
+                    } => {
+                        let _ = check_expr(key, scopes, *sp, diags);
+                        let _ = check_expr(value, scopes, *sp, diags);
+                    }
+                    ObjectEntry::Spread { expr, span: sp } => {
+                        if let Some(s) = check_expr(expr, scopes, *sp, diags) {
+                            for (k, v) in s.properties {
+                                props.push((k, v));
+                            }
+                        }
+                    }
+                }
+            }
+            Some(SchemaNode {
+                types: vec![SchemaType::Object],
+                properties: props,
+                ..Default::default()
+            })
+        }
+        Expr::Array { items } => {
+            let mut item_schema = None;
+            for item in items {
+                match item {
+                    ArrayItem::Expr { expr } => {
+                        let s = check_expr(expr, scopes, span, diags);
+                        if item_schema.is_none() {
+                            item_schema = s;
+                        }
+                    }
+                    ArrayItem::Spread { expr, span: sp } => {
+                        let s = check_expr(expr, scopes, *sp, diags);
+                        if item_schema.is_none() {
+                            item_schema = s.and_then(|n| n.items.map(|i| *i));
+                        }
+                    }
+                }
+            }
+            Some(SchemaNode {
+                types: vec![SchemaType::Array],
+                items: item_schema.map(Box::new),
+                ..Default::default()
+            })
+        }
+        Expr::ForComp {
+            item,
+            index,
+            iter,
+            filter,
+            body,
+            span: sp,
+        } => {
+            let iter_schema = check_expr(iter, scopes, *sp, diags);
+            let mut loop_scope = HashMap::new();
+            if let Some(s) = iter_schema {
+                if !s.types.is_empty() && !s.is_array() && !s.is_object() {
+                    diags.push(Diagnostic::error(
+                        "T8-SCHEMA-NOT-ITERABLE",
+                        format!(
+                            "cannot iterate over non-collection value (inferred types: {:?})",
+                            s.types
+                        ),
+                        Some(*sp),
+                    ));
+                } else if let Some(item_node) = s.items {
+                    loop_scope.insert(item.clone(), *item_node);
+                } else {
+                    loop_scope.insert(item.clone(), SchemaNode::default());
+                }
+            } else {
+                loop_scope.insert(item.clone(), SchemaNode::default());
+            }
+            if let Some(idx_name) = index {
+                loop_scope.insert(
+                    idx_name.clone(),
+                    SchemaNode {
+                        types: vec![SchemaType::Integer],
+                        ..Default::default()
+                    },
+                );
+            }
+            scopes.push(loop_scope);
+            if let Some(f) = filter {
+                let _ = check_expr(f, scopes, *sp, diags);
+            }
+            let body_schema = check_expr(body, scopes, *sp, diags);
+            scopes.pop();
+            Some(SchemaNode {
+                types: vec![SchemaType::Array],
+                items: body_schema.map(Box::new),
+                ..Default::default()
+            })
+        }
+        Expr::IfExpr {
+            cond,
+            then_branch,
+            else_branch,
+            span: sp,
+        } => {
+            let _ = check_expr(cond, scopes, *sp, diags);
+            let t = check_expr(then_branch, scopes, *sp, diags);
+            let e = check_expr(else_branch, scopes, *sp, diags);
+            t.or(e)
+        }
+        Expr::Block { lets, body } => {
+            scopes.push(HashMap::new());
+            for lb in lets {
+                let s = check_expr(&lb.expr, scopes, lb.span, diags).unwrap_or_default();
+                if let Some(top) = scopes.last_mut() {
+                    top.insert(lb.name.clone(), s);
+                }
+            }
+            let res = check_expr(body, scopes, span, diags);
+            scopes.pop();
+            res
         }
         Expr::Filter { input, filter } => {
             let inner = check_expr(input, scopes, span, diags);
@@ -154,8 +313,12 @@ fn check_expr(
                     Some(span),
                 ));
             }
-            // Output type of a filter may differ from input; return None for conservative checking
-            None
+            // Preserve array item schema through array-preserving filters so downstream `for` loops
+            // still get field autocomplete & static validation!
+            match filter.name.as_str() {
+                "where" | "sort_by" | "reverse" | "take" | "skip" | "unique" => inner,
+                _ => None,
+            }
         }
         Expr::Path { root, segments } => {
             if root == "this" || root == "loop" || root == "forloop" {

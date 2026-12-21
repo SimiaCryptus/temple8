@@ -1,20 +1,20 @@
 1
-00:00:03,092 --> 00:00:13,972
+00:00:03,105 --> 00:00:13,985
 Temple8 ships as a single native Rust binary. Let's inspect the available subcommands for schema inference, synthesis, rendering, dialect conversion, and local serving.
 
 2
-00:00:14,845 --> 00:00:26,685
+00:00:14,877 --> 00:00:26,557
 Running temple8 infer on a CSV file produces a Draft 2020-12 JSON Schema along with numeric statistics, top categorical values, and compact summaries.
 
 3
-00:00:27,616 --> 00:00:37,936
+00:00:27,509 --> 00:00:37,989
 Next, we synthesize a starter Jinja2 template offline, render it with strict schema validation, and convert it cleanly to Handlebars via Temple8's portable IR.
 
 4
-00:00:38,876 --> 00:00:45,836
+00:00:38,925 --> 00:00:45,965
 Now let's launch temple8 serve to start the local Rust host with its embedded Monaco and Markdown2 web studio.
 
 5
-00:00:47,696 --> 00:00:56,976
+00:00:47,811 --> 00:00:57,171
 Opening the local URL connects straight to the Local Rust Host, unlocking native SQLite queries and multi-provider genai agentic co-authoring.
 

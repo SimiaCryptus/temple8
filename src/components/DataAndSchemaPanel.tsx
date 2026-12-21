@@ -77,6 +77,8 @@ export function DataAndSchemaPanel({
         return `{{{${path}}}}`;
       case "mustache":
         return `{{${path}}}`;
+      case "transform":
+        return path;
     }
   };
 

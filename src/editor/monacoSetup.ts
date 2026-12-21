@@ -26,6 +26,8 @@ export function dialectToMonacoLanguage(dialect: Dialect): string {
       return "temple8-handlebars";
     case "mustache":
       return "temple8-mustache";
+    case "transform":
+      return "temple8-transform";
   }
 }
 
@@ -41,78 +43,106 @@ export function ensureMonacoSetup() {
     },
   };
 
-  const languages: { id: string; jinjaLike: boolean }[] = [
-    { id: "temple8-jinja", jinjaLike: true },
-    { id: "temple8-liquid", jinjaLike: true },
-    { id: "temple8-handlebars", jinjaLike: false },
-    { id: "temple8-mustache", jinjaLike: false },
+  const languages: { id: string; mode: "jinja" | "hbs" | "transform" }[] = [
+    { id: "temple8-jinja", mode: "jinja" },
+    { id: "temple8-liquid", mode: "jinja" },
+    { id: "temple8-handlebars", mode: "hbs" },
+    { id: "temple8-mustache", mode: "hbs" },
+    { id: "temple8-transform", mode: "transform" },
   ];
 
   for (const lang of languages) {
     monaco.languages.register({ id: lang.id });
 
-    const rootRules: monaco.languages.IMonarchLanguageRule[] = [
-      // Markdown2 opaque resource block fence
-      [/^<<<[A-Z0-9_-]+.*$/, "annotation"],
-      // Markdown headings
-      [/^#{1,6}\s+.*$/, "keyword"],
-      // Template comments
-      lang.jinjaLike
-        ? [/\{#[\s\S]*?#\}/, "comment"]
-        : [/\{\{!--[\s\S]*?--\}\}/, "comment"],
-    ];
-    if (lang.jinjaLike) {
-      rootRules.push(
-        [/\{\%-?/, { token: "delimiter.curly", next: "@tag" }],
-        [/\{\{-?/, { token: "delimiter.curly", next: "@expr" }],
-      );
-    } else {
-      rootRules.push(
-        [/\{\{\{/, { token: "delimiter.curly", next: "@hbsTriple" }],
-        [/\{\{/, { token: "delimiter.curly", next: "@hbs" }],
-      );
-    }
-    rootRules.push([/`[^`]+`/, "string"]);
-
-    monaco.languages.setMonarchTokensProvider(lang.id, {
-      tokenizer: {
-        root: rootRules,
-        tag: [
-          [/-?%\}/, { token: "delimiter.curly", next: "@pop" }],
-          [
-            /\b(if|elif|elsif|else|endif|for|in|endfor|set|assign|raw|endraw|comment|endcomment|and|or|not)\b/,
-            "keyword",
+    if (lang.mode === "transform") {
+      monaco.languages.setMonarchTokensProvider(lang.id, {
+        tokenizer: {
+          root: [
+            [/\/\/.*$/, "comment"],
+            [/#.*$/, "comment"],
+            [/\/\*/, "comment", "@blockComment"],
+            [
+              /\b(let|for|in|if|then|else|and|or|not|true|false|null)\b/,
+              "keyword",
+            ],
+            [/"([^"\\]|\\.)*"/, "string"],
+            [/'([^'\\]|\\.)*'/, "string"],
+            [/\b\d+(\.\d+)?\b/, "number"],
+            [/=>|\.\.\.|\?\?|==|!=|<=|>=|&&|\|\||\|/, "operator"],
+            [/[{}()[\],;:]/, "delimiter"],
+            [/[a-zA-Z_][\w]*/, "variable"],
           ],
-          [/"([^"\\]|\\.)*"/, "string"],
-          [/'([^'\\]|\\.)*'/, "string"],
-          [/\b\d+(\.\d+)?\b/, "number"],
-          [/\|/, "operator"],
-          [/[a-zA-Z_][\w.]*/, "variable"],
-        ],
-        expr: [
-          [/-?\}\}/, { token: "delimiter.curly", next: "@pop" }],
-          [/"([^"\\]|\\.)*"/, "string"],
-          [/'([^'\\]|\\.)*'/, "string"],
-          [/\b\d+(\.\d+)?\b/, "number"],
-          [/\|/, "operator"],
-          [/[a-zA-Z_][\w.]*/, "variable"],
-        ],
-        hbsTriple: [
-          [/\}\}\}/, { token: "delimiter.curly", next: "@pop" }],
-          [/"([^"\\]|\\.)*"/, "string"],
-          [/\b\d+(\.\d+)?\b/, "number"],
-          [/[a-zA-Z_][\w.]*/, "variable"],
-        ],
-        hbs: [
-          [/\}\}/, { token: "delimiter.curly", next: "@pop" }],
-          [/[#/^][a-zA-Z_][\w]*/, "keyword"],
-          [/\b(else|as)\b/, "keyword"],
-          [/"([^"\\]|\\.)*"/, "string"],
-          [/\b\d+(\.\d+)?\b/, "number"],
-          [/[a-zA-Z_][\w.]*/, "variable"],
-        ],
-      },
-    });
+          blockComment: [
+            [/\*\//, "comment", "@pop"],
+            [/./, "comment"],
+          ],
+        },
+      });
+    } else {
+      const jinjaLike = lang.mode === "jinja";
+      const rootRules: monaco.languages.IMonarchLanguageRule[] = [
+        // Markdown2 opaque resource block fence
+        [/^<<<[A-Z0-9_-]+.*$/, "annotation"],
+        // Markdown headings
+        [/^#{1,6}\s+.*$/, "keyword"],
+        // Template comments
+        jinjaLike
+          ? [/\{#[\s\S]*?#\}/, "comment"]
+          : [/\{\{!--[\s\S]*?--\}\}/, "comment"],
+      ];
+      if (jinjaLike) {
+        rootRules.push(
+          [/\{\%-?/, { token: "delimiter.curly", next: "@tag" }],
+          [/\{\{-?/, { token: "delimiter.curly", next: "@expr" }],
+        );
+      } else {
+        rootRules.push(
+          [/\{\{\{/, { token: "delimiter.curly", next: "@hbsTriple" }],
+          [/\{\{/, { token: "delimiter.curly", next: "@hbs" }],
+        );
+      }
+      rootRules.push([/`[^`]+`/, "string"]);
+
+      monaco.languages.setMonarchTokensProvider(lang.id, {
+        tokenizer: {
+          root: rootRules,
+          tag: [
+            [/-?%\}/, { token: "delimiter.curly", next: "@pop" }],
+            [
+              /\b(if|elif|elsif|else|endif|for|in|endfor|set|assign|raw|endraw|comment|endcomment|and|or|not)\b/,
+              "keyword",
+            ],
+            [/"([^"\\]|\\.)*"/, "string"],
+            [/'([^'\\]|\\.)*'/, "string"],
+            [/\b\d+(\.\d+)?\b/, "number"],
+            [/\|/, "operator"],
+            [/[a-zA-Z_][\w.]*/, "variable"],
+          ],
+          expr: [
+            [/-?\}\}/, { token: "delimiter.curly", next: "@pop" }],
+            [/"([^"\\]|\\.)*"/, "string"],
+            [/'([^'\\]|\\.)*'/, "string"],
+            [/\b\d+(\.\d+)?\b/, "number"],
+            [/\|/, "operator"],
+            [/[a-zA-Z_][\w.]*/, "variable"],
+          ],
+          hbsTriple: [
+            [/\}\}\}/, { token: "delimiter.curly", next: "@pop" }],
+            [/"([^"\\]|\\.)*"/, "string"],
+            [/\b\d+(\.\d+)?\b/, "number"],
+            [/[a-zA-Z_][\w.]*/, "variable"],
+          ],
+          hbs: [
+            [/\}\}/, { token: "delimiter.curly", next: "@pop" }],
+            [/[#/^][a-zA-Z_][\w]*/, "keyword"],
+            [/\b(else|as)\b/, "keyword"],
+            [/"([^"\\]|\\.)*"/, "string"],
+            [/\b\d+(\.\d+)?\b/, "number"],
+            [/[a-zA-Z_][\w.]*/, "variable"],
+          ],
+        },
+      });
+    }
 
     monaco.languages.registerCompletionItemProvider(lang.id, {
       triggerCharacters: [".", "|", "{", " "],

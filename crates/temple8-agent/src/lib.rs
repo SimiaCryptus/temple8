@@ -103,22 +103,47 @@ where
         .collect::<Vec<_>>()
         .join("\n");
 
+    let dsl_guidance = if req.dialect == Dialect::Transform {
+        r#"
+You are authoring a **Temple8 Data Transformation DSL (`.t8x`)** program that evaluates directly to a typed JSON value and is serialized cleanly into the target data format (`json`, `ndjson`, `yaml`, `csv`, or `toml`).
+
+Transform DSL syntax:
+- Comments: `// line comment` or `/* block comment */`
+- Local bindings: `let total = sales | sum("revenue");` (end each `let` with `;`)
+- Objects: `{ key: expr, "quoted": expr, [dynamic_key]: expr, ...spread_obj, shorthand_ident }`
+- Arrays: `[a, b, ...rest]`
+- List comprehensions: `[for row in sales if row.revenue > 1000 => { rep: row.rep, rev: row.revenue }]` (optional index: `for row, idx in sales`)
+- Conditionals: `if cond then expr1 else expr2`
+- Null coalescing: `row.notes ?? "none"`
+- Pipes: `sales | where("region", "==", "Europe") | sort_by("revenue") | reverse | take(5)`
+- Output format tips:
+  - For `csv` or `ndjson`, return a flat array of objects `[for row in ... => { ... }]`.
+  - For `toml`, return a top-level object `{ ... }` (avoid `null` values).
+  - For `json` or `yaml`, return any structured object or array."#
+    } else if req.output_format.is_data_format() {
+        r#"
+The target output format is a structured data format (`json`, `ndjson`, `yaml`, `csv`, or `toml`). Ensure the rendered output is strictly valid in that format (e.g., use `| json` for JSON string escaping and avoid trailing commas)."#
+    } else {
+        r#"
+When output format is `markdown2`, you may use CommonMark, GFM tables, and Markdown2 opaque blocks like:
+   <<<CHART type="application/vnd.vegalite.v5+json" title="..."
+   { ... }
+   CHART
+   Ensure every `<<<TOKEN` block is closed with a matching `TOKEN` line on its own line."#
+    };
+
     let system_prompt = format!(
-        r#"You are Temple8's expert data-report template author.
-Your job is to author a clean, portable {dialect} template that produces a {output_format} report from the user's inferred data schema.
+        r#"You are Temple8's expert data-report and data-transformation author.
+Your job is to author a clean, portable {dialect} script/template that produces {output_format} output from the user's inferred data schema.
 
 Rules:
 1. Only use field paths that exist in the provided Schema Report.
-2. Prefer Temple8's portable filters so the template can be swapped cleanly across dialects:
+2. Prefer Temple8's portable filters so logic stays concise and portable:
 {filter_list}
-3. When output format is `markdown2`, you may use CommonMark, GFM tables, and Markdown2 opaque blocks like:
-   <<<CHART type="application/vnd.vegalite.v5+json" title="..."
-   {{ ... }}
-   CHART
-   Ensure every `<<<TOKEN` block is closed with a matching `TOKEN` line on its own line.
+3. {dsl_guidance}
 4. ALWAYS call `validate_template` and `test_render` before calling `propose_template`.
    If validation or rendering returns errors, fix them and re-validate.
-5. Finish by calling `propose_template` with the verified template source and a concise summary."#,
+5. Finish by calling `propose_template` with the verified source and a concise summary."#,
         dialect = req.dialect.display_name(),
         output_format = req.output_format.as_str(),
     );

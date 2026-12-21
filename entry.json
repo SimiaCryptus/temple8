@@ -1,7 +1,7 @@
 {
   "id": "Temple8",
   "title": "Temple8",
-  "description": "Local-first, agent-assisted data report studio: pluggable ingestion (CSV, YAML, JSON, HTML tables, SQLite), JSON Schema inference, portable template IR (Jinja2, Handlebars, Liquid, Mustache), optional genai co-authoring, and live Markdown2/HTML rendering.",
+  "description": "Local-first, agent-assisted data report and transformation studio: pluggable ingestion (CSV, YAML, JSON, HTML tables, SQLite), JSON Schema inference, portable template IR (Jinja2, Handlebars, Liquid, Mustache), typed Data Transformation DSL (t8x), optional genai co-authoring, and live Markdown2/HTML/JSON/YAML/CSV/NDJSON/TOML rendering.",
   "tags": [
     "reports",
     "templates",

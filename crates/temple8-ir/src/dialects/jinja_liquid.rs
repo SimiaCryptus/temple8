@@ -558,5 +558,20 @@ pub fn emit_expr(expr: &Expr, is_liquid: bool) -> String {
                 }
             }
         }
+        Expr::Member { target, field } => {
+            format!("({}).{field}", emit_expr(target, is_liquid))
+        }
+        Expr::Index { target, index } => {
+            format!(
+                "{}[{}]",
+                emit_expr(target, is_liquid),
+                emit_expr(index, is_liquid)
+            )
+        }
+        Expr::Object { .. }
+        | Expr::Array { .. }
+        | Expr::ForComp { .. }
+        | Expr::IfExpr { .. }
+        | Expr::Block { .. } => "data | json_pretty".to_string(),
     }
 }

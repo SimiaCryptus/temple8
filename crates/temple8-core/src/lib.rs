@@ -102,7 +102,7 @@ impl Diagnostic {
     }
 }
 
-/// Supported template dialects.
+/// Supported template & data-transformation dialects.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[serde(rename_all = "lowercase")]
 pub enum Dialect {
@@ -111,6 +111,8 @@ pub enum Dialect {
     Handlebars,
     Liquid,
     Mustache,
+    /// Structured Data Transformation DSL (`.t8x`) evaluating to typed JSON values.
+    Transform,
 }
 
 impl Dialect {
@@ -120,6 +122,7 @@ impl Dialect {
             Dialect::Handlebars => "handlebars",
             Dialect::Liquid => "liquid",
             Dialect::Mustache => "mustache",
+            Dialect::Transform => "transform",
         }
     }
 
@@ -129,6 +132,7 @@ impl Dialect {
             Dialect::Handlebars => "Handlebars",
             Dialect::Liquid => "Liquid",
             Dialect::Mustache => "Mustache",
+            Dialect::Transform => "Transform DSL (t8x)",
         }
     }
 
@@ -138,7 +142,12 @@ impl Dialect {
             Dialect::Handlebars => "hbs",
             Dialect::Liquid => "liquid",
             Dialect::Mustache => "mustache",
+            Dialect::Transform => "t8x",
         }
+    }
+
+    pub fn is_data_dsl(&self) -> bool {
+        matches!(self, Dialect::Transform)
     }
 
     pub fn parse(s: &str) -> Option<Self> {
@@ -147,6 +156,7 @@ impl Dialect {
             "handlebars" | "hbs" => Some(Dialect::Handlebars),
             "liquid" => Some(Dialect::Liquid),
             "mustache" => Some(Dialect::Mustache),
+            "transform" | "t8x" | "dsl" | "data" => Some(Dialect::Transform),
             _ => None,
         }
     }
@@ -158,7 +168,7 @@ impl fmt::Display for Dialect {
     }
 }
 
-/// Supported output formats.
+/// Supported output formats (document formats + structured data formats).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[serde(rename_all = "lowercase")]
 pub enum OutputFormat {
@@ -166,6 +176,11 @@ pub enum OutputFormat {
     Markdown2,
     Html,
     Text,
+    Json,
+    Ndjson,
+    Yaml,
+    Csv,
+    Toml,
 }
 
 impl OutputFormat {
@@ -174,6 +189,11 @@ impl OutputFormat {
             OutputFormat::Markdown2 => "markdown2",
             OutputFormat::Html => "html",
             OutputFormat::Text => "text",
+            OutputFormat::Json => "json",
+            OutputFormat::Ndjson => "ndjson",
+            OutputFormat::Yaml => "yaml",
+            OutputFormat::Csv => "csv",
+            OutputFormat::Toml => "toml",
         }
     }
 
@@ -182,6 +202,11 @@ impl OutputFormat {
             OutputFormat::Markdown2 => "md",
             OutputFormat::Html => "html",
             OutputFormat::Text => "txt",
+            OutputFormat::Json => "json",
+            OutputFormat::Ndjson => "ndjson",
+            OutputFormat::Yaml => "yaml",
+            OutputFormat::Csv => "csv",
+            OutputFormat::Toml => "toml",
         }
     }
 
@@ -190,7 +215,23 @@ impl OutputFormat {
             OutputFormat::Markdown2 => "text/markdown; charset=utf-8",
             OutputFormat::Html => "text/html; charset=utf-8",
             OutputFormat::Text => "text/plain; charset=utf-8",
+            OutputFormat::Json => "application/json; charset=utf-8",
+            OutputFormat::Ndjson => "application/x-ndjson; charset=utf-8",
+            OutputFormat::Yaml => "application/yaml; charset=utf-8",
+            OutputFormat::Csv => "text/csv; charset=utf-8",
+            OutputFormat::Toml => "application/toml; charset=utf-8",
         }
+    }
+
+    pub fn is_data_format(&self) -> bool {
+        matches!(
+            self,
+            OutputFormat::Json
+                | OutputFormat::Ndjson
+                | OutputFormat::Yaml
+                | OutputFormat::Csv
+                | OutputFormat::Toml
+        )
     }
 
     pub fn parse(s: &str) -> Option<Self> {
@@ -198,6 +239,11 @@ impl OutputFormat {
             "markdown2" | "md2" | "markdown" | "md" => Some(OutputFormat::Markdown2),
             "html" | "htm" => Some(OutputFormat::Html),
             "text" | "txt" | "plain" => Some(OutputFormat::Text),
+            "json" => Some(OutputFormat::Json),
+            "ndjson" | "jsonl" => Some(OutputFormat::Ndjson),
+            "yaml" | "yml" => Some(OutputFormat::Yaml),
+            "csv" => Some(OutputFormat::Csv),
+            "toml" => Some(OutputFormat::Toml),
             _ => None,
         }
     }

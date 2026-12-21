@@ -6,10 +6,13 @@ license.workspace = true
 description = "Multi-engine template execution (MiniJinja, Handlebars, Liquid/Mustache via t8ir) and extensible output renderers (Markdown2, HTML, Text)"
 
 [dependencies]
+csv.workspace = true
 handlebars.workspace = true
 minijinja.workspace = true
 serde.workspace = true
+serde-saphyr.workspace = true
 serde_json.workspace = true
 temple8-core = { path = "../temple8-core" }
 temple8-ir = { path = "../temple8-ir" }
 thiserror.workspace = true
+toml.workspace = true
