@@ -1,0 +1,21 @@
+[package]
+name = "temple8-ingest"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pluggable data ingestion adapters for Temple8 (JSON, NDJSON, YAML, CSV/TSV, HTML tables, TOML, SQL)"
+
+[features]
+default = []
+sql-sqlite = ["dep:rusqlite"]
+
+[dependencies]
+csv.workspace = true
+rusqlite = { workspace = true, optional = true }
+scraper.workspace = true
+serde.workspace = true
+serde-saphyr.workspace = true
+serde_json.workspace = true
+temple8-core = { path = "../temple8-core" }
+thiserror.workspace = true
+toml.workspace = true

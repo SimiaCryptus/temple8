@@ -1,0 +1,12 @@
+[package]
+name = "temple8-schema"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pure-Rust, WASM-safe JSON Schema Draft 2020-12 inference and statistical profiler for Temple8"
+
+[dependencies]
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+temple8-core = { path = "../temple8-core" }

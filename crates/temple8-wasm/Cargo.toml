@@ -1,0 +1,18 @@
+[package]
+name = "temple8-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Zero-dependency WebAssembly ABI bindings for Temple8 (ingest, schema, IR, render)"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+temple8-core = { path = "../temple8-core" }
+temple8-ingest = { path = "../temple8-ingest" }
+temple8-ir = { path = "../temple8-ir" }
+temple8-render = { path = "../temple8-render" }
+temple8-schema = { path = "../temple8-schema" }

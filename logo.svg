@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <!-- Temple pediment -->
+  <polygon points="256,74 426,156 86,156" fill="none" stroke="url(#accent)" stroke-width="20" stroke-linejoin="round"/>
+  <line x1="72" y1="184" x2="440" y2="184" stroke="#e2e8f0" stroke-width="16" stroke-linecap="round"/>
+  <!-- 4 Temple pillars stylized as template braces and data bars -->
+  <rect x="116" y="208" width="32" height="176" rx="8" fill="#38bdf8"/>
+  <rect x="196" y="208" width="32" height="176" rx="8" fill="#818cf8"/>
+  <rect x="284" y="208" width="32" height="176" rx="8" fill="#818cf8"/>
+  <rect x="364" y="208" width="32" height="176" rx="8" fill="#38bdf8"/>
+  <!-- Infinity / 8 emblem across center -->
+  <circle cx="256" cy="264" r="36" fill="#0f172a" stroke="#f59e0b" stroke-width="14"/>
+  <circle cx="256" cy="336" r="42" fill="#0f172a" stroke="#f59e0b" stroke-width="14"/>
+  <!-- Temple base -->
+  <line x1="72" y1="408" x2="440" y2="408" stroke="#e2e8f0" stroke-width="18" stroke-linecap="round"/>
+  <line x1="56" y1="440" x2="456" y2="440" stroke="#64748b" stroke-width="14" stroke-linecap="round"/>
+</svg>

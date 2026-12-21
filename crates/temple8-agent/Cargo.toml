@@ -1,0 +1,18 @@
+[package]
+name = "temple8-agent"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Optional native agentic report co-author powered by the genai Rust crate"
+
+[dependencies]
+anyhow.workspace = true
+genai.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+temple8-core = { path = "../temple8-core" }
+temple8-ir = { path = "../temple8-ir" }
+temple8-render = { path = "../temple8-render" }
+temple8-schema = { path = "../temple8-schema" }
+tokio.workspace = true
+tracing.workspace = true

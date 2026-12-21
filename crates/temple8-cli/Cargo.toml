@@ -1,0 +1,30 @@
+[package]
+name = "temple8-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Temple8 CLI and local Axum web studio with embedded UI, native SQL, and genai agent"
+
+[[bin]]
+name = "temple8"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+chrono.workspace = true
+clap.workspace = true
+futures.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+temple8-agent = { path = "../temple8-agent" }
+temple8-core = { path = "../temple8-core" }
+temple8-ingest = { path = "../temple8-ingest", features = ["sql-sqlite"] }
+temple8-ir = { path = "../temple8-ir" }
+temple8-render = { path = "../temple8-render" }
+temple8-schema = { path = "../temple8-schema" }
+tokio.workspace = true
+tokio-stream.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

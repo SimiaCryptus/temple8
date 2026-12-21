@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-portable-dialects-and-markdown2",
+  "title": "Episode 3 — Portable Template Dialects & Live Outputs",
+  "projectName": "Temple8",
+  "generatedAt": "2026-12-21T15:55:36.319Z",
+  "theme": "dark",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 53.56,
+    "cueCount": 5
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 3: Live Jinja2 -> Handlebars -> Liquid -> Mustache swapping and output modes",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Live Jinja2-to-Handlebars transpilation with identical Markdown2 output.",
+          "imageRelPath": "screenshots/01-dialect-handlebars.webp",
+          "alt": "Live Jinja2-to-Handlebars transpilation with identical Markdown2 output."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Transpiled to Liquid syntax while preserving all portable filter outputs.",
+          "imageRelPath": "screenshots/02-dialect-liquid.webp",
+          "alt": "Transpiled to Liquid syntax while preserving all portable filter outputs."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Explicit Portability Report banner flagging Mustache filter limitations.",
+          "imageRelPath": "screenshots/03-dialect-mustache-warning.webp",
+          "alt": "Explicit Portability Report banner flagging Mustache filter limitations."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Raw Markdown2 source view with Synthwave ThemeCAD palette.",
+          "imageRelPath": "screenshots/04-raw-source-synthwave.webp",
+          "alt": "Raw Markdown2 source view with Synthwave ThemeCAD palette."
+        }
+      ],
+      "durationMs": 53163
+    }
+  ]
+}

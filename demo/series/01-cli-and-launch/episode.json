@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-cli-and-launch",
+  "title": "Episode 1 — CLI Pipeline & Local Studio Launch",
+  "projectName": "Temple8",
+  "generatedAt": "2026-12-21T15:53:07.378Z",
+  "theme": "dark",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 62.6,
+    "cueCount": 5
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 1: CLI infer, synthesize, render, convert, and local serve handoff",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "command",
+          "text": "temple8 --version && temple8 --help"
+        },
+        {
+          "kind": "screenshot",
+          "text": "Temple8 CLI version and subcommands.",
+          "imageRelPath": "screenshots/01-cli-help.webp",
+          "alt": "Temple8 CLI version and subcommands."
+        },
+        {
+          "kind": "command",
+          "text": "temple8 infer sales.csv --format report-md"
+        },
+        {
+          "kind": "screenshot",
+          "text": "Inferred JSON Schema and statistical profile rendered in the terminal.",
+          "imageRelPath": "screenshots/02-cli-infer.webp",
+          "alt": "Inferred JSON Schema and statistical profile rendered in the terminal."
+        },
+        {
+          "kind": "command",
+          "text": "temple8 synthesize -d sales.csv -o report.j2 && temple8 convert report.j2 --from jinja --to handlebars"
+        },
+        {
+          "kind": "screenshot",
+          "text": "Offline starter template synthesis and Jinja2-to-Handlebars conversion via t8ir.",
+          "imageRelPath": "screenshots/03-cli-convert.webp",
+          "alt": "Offline starter template synthesis and Jinja2-to-Handlebars conversion via t8ir."
+        },
+        {
+          "kind": "command",
+          "text": "temple8 serve --port 34737"
+        },
+        {
+          "kind": "screenshot",
+          "text": "Starting the local Temple8 Rust server with embedded Web UI.",
+          "imageRelPath": "screenshots/04-cli-serve.webp",
+          "alt": "Starting the local Temple8 Rust server with embedded Web UI."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Embedded Temple8 Web Studio running directly from the local Rust binary.",
+          "imageRelPath": "screenshots/05-studio-handoff.webp",
+          "alt": "Embedded Temple8 Web Studio running directly from the local Rust binary."
+        }
+      ],
+      "durationMs": 62247
+    }
+  ]
+}

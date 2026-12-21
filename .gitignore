@@ -1,0 +1,10 @@
+/target
+/node_modules
+/dist
+/dist-server
+/public/temple8.wasm
+/e2e/node_modules
+/e2e/.tts-cache
+/e2e/test-results
+*.log
+.DS_Store

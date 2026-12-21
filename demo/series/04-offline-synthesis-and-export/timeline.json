@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-offline-synthesis-and-export",
+  "title": "Episode 4 — Offline Auto-Starter, HTML Output & Diagnostics",
+  "projectName": "Temple8",
+  "generatedAt": "2026-12-21T15:56:40.352Z",
+  "clockOriginEpochMs": 1797868549159,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 47000,
+    "rawVideoDurationMs": 46480
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 4,
+      "endMs": 2467,
+      "durationMs": 2463,
+      "label": "Offline Synthesis & HTML Export"
+    },
+    "gameplay": {
+      "startMs": 2467,
+      "endMs": 42706,
+      "durationMs": 40239,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 42706,
+      "endMs": 46574,
+      "durationMs": 3868,
+      "label": "Explore Temple8 · Agentic Data Report Studio"
+    },
+    "sections": [
+      {
+        "title": "Episode 4: Offline template synthesis, HTML preview, and About diagnostics",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 46575,
+        "durationMs": 46630
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Offline Synthesis & HTML Export",
+      "startMs": 4,
+      "endMs": 2467,
+      "box": {
+        "x": 168.4,
+        "y": 313.7,
+        "width": 1103.2,
+        "height": 408.5,
+        "normX": 0.1169,
+        "normY": 0.3137,
+        "normWidth": 0.7661,
+        "normHeight": 0.4085
+      },
+      "data": {
+        "badge": "Episode 4",
+        "title": "Offline Synthesis & HTML Export",
+        "subtitle": "Generate verified starter templates with zero API keys, preview sandboxed HTML, and inspect diagnostics.",
+        "commands": ["Auto-Starter (Offline)", "Sandboxed HTML Preview", "Save .t8proj.json"],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2463
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3224,
+      "endMs": 13624,
+      "durationMs": 10400,
+      "data": {
+        "cueIndex": 1,
+        "text": "Agents are central to Temple8 when you want them, but never required. Let's switch to HTML output and synthesize a complete starter report completely offline.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "select",
+      "label": "Output format",
+      "startMs": 3224,
+      "endMs": 4400,
+      "point": {
+        "x": 1053,
+        "y": 21.5,
+        "normX": 0.7312,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 999.5,
+        "y": 8,
+        "width": 107,
+        "height": 27,
+        "normX": 0.6941,
+        "normY": 0.008,
+        "normWidth": 0.0743,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "select",
+        "className": "px-2 py-1 rounded border font-medium",
+        "ariaLabel": "Output format",
+        "text": "Markdown2 HTML Plain Text"
+      },
+      "data": {
+        "value": "html"
+      },
+      "id": 3,
+      "durationMs": 1176
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 14088,
+      "endMs": 23528,
+      "durationMs": 9440,
+      "data": {
+        "cueIndex": 2,
+        "text": "Clicking Auto-Starter analyzes the inferred schema and proposes a verified template with zero API calls. One click applies it straight into Monaco.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "Auto-Starter (Offline)",
+      "startMs": 14766,
+      "endMs": 15186,
+      "point": {
+        "x": 872.1,
+        "y": 939,
+        "normX": 0.6056,
+        "normY": 0.939
+      },
+      "box": {
+        "x": 795.2,
+        "y": 926,
+        "width": 153.8,
+        "height": 26,
+        "normX": 0.5522,
+        "normY": 0.926,
+        "normWidth": 0.1068,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "className": "flex items-center gap-1 px-2 py-1 rounded border cursor-pointer disabled:opacity",
+        "text": "Auto-Starter (Offline)"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 14088
+      },
+      "id": 5,
+      "durationMs": 420
+    },
+    {
+      "kind": "screenshot",
+      "label": "offline-proposal",
+      "startMs": 15215,
+      "endMs": 15732,
+      "data": {
+        "slug": "offline-proposal",
+        "narrative": "Offline Auto-Starter proposal ready to apply into Monaco.",
+        "imageRelPath": "screenshots/01-offline-proposal.webp",
+        "index": 1
+      },
+      "id": 6,
+      "durationMs": 517
+    },
+    {
+      "kind": "click",
+      "label": "Apply Template",
+      "startMs": 16447,
+      "endMs": 16892,
+      "point": {
+        "x": 847.3,
+        "y": 969,
+        "normX": 0.5884,
+        "normY": 0.969
+      },
+      "box": {
+        "x": 784.6,
+        "y": 957,
+        "width": 125.4,
+        "height": 24,
+        "normX": 0.5448,
+        "normY": 0.957,
+        "normWidth": 0.0871,
+        "normHeight": 0.024
+      },
+      "target": {
+        "tag": "button",
+        "className": "flex items-center gap-1 px-2.5 py-1 rounded font-medium cursor-pointer",
+        "text": "Apply Template"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 15732
+      },
+      "id": 7,
+      "durationMs": 445
+    },
+    {
+      "kind": "marker",
+      "label": "html-synthesized",
+      "startMs": 24000,
+      "endMs": 24000,
+      "id": 8,
+      "durationMs": 0
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 24000,
+      "endMs": 32320,
+      "durationMs": 8320,
+      "data": {
+        "cueIndex": 3,
+        "text": "The sandboxed HTML preview renders the generated table immediately, ready for export as a standalone file or print-ready report.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 9
+    },
+    {
+      "kind": "screenshot",
+      "label": "html-preview",
+      "startMs": 32821,
+      "endMs": 33324,
+      "data": {
+        "slug": "html-preview",
+        "narrative": "Synthesized HTML report rendered inside the sandboxed preview iframe.",
+        "imageRelPath": "screenshots/02-html-preview.webp",
+        "index": 2
+      },
+      "id": 10,
+      "durationMs": 503
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 33324,
+      "endMs": 40604,
+      "durationMs": 7280,
+      "data": {
+        "cueIndex": 4,
+        "text": "Finally, open the About dialog to inspect the active engine mode, privacy guarantee, and copy diagnostics.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 11
+    },
+    {
+      "kind": "click",
+      "label": "About Temple8",
+      "startMs": 33984,
+      "endMs": 34408,
+      "point": {
+        "x": 1415,
+        "y": 21.5,
+        "normX": 0.9826,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 1402,
+        "y": 8.5,
+        "width": 26,
+        "height": 26,
+        "normX": 0.9736,
+        "normY": 0.0085,
+        "normWidth": 0.0181,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "className": "p-1 rounded border cursor-pointer",
+        "ariaLabel": "About Temple8"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 33324
+      },
+      "id": 12,
+      "durationMs": 424
+    },
+    {
+      "kind": "marker",
+      "label": "about-modal",
+      "startMs": 41070,
+      "endMs": 41070,
+      "id": 13,
+      "durationMs": 0
+    },
+    {
+      "kind": "screenshot",
+      "label": "about-modal",
+      "startMs": 41080,
+      "endMs": 41579,
+      "data": {
+        "slug": "about-modal",
+        "narrative": "Standard Cognotik About dialog with privacy notice and Copy Diagnostics.",
+        "imageRelPath": "screenshots/03-about-modal.webp",
+        "index": 3
+      },
+      "id": 14,
+      "durationMs": 499
+    },
+    {
+      "kind": "click",
+      "label": "Close About dialog",
+      "startMs": 42280,
+      "endMs": 42696,
+      "point": {
+        "x": 911,
+        "y": 386.5,
+        "normX": 0.6326,
+        "normY": 0.3865
+      },
+      "box": {
+        "x": 899,
+        "y": 374.5,
+        "width": 24,
+        "height": 24,
+        "normX": 0.6243,
+        "normY": 0.3745,
+        "normWidth": 0.0167,
+        "normHeight": 0.024
+      },
+      "target": {
+        "tag": "button",
+        "className": "p-1 rounded hover:bg-white/10 cursor-pointer",
+        "ariaLabel": "Close About dialog"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 41579
+      },
+      "id": 15,
+      "durationMs": 416
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Temple8 · Agentic Data Report Studio",
+      "startMs": 42706,
+      "endMs": 46574,
+      "box": {
+        "x": 168.4,
+        "y": 203.7,
+        "width": 1103.2,
+        "height": 628.6,
+        "normX": 0.1169,
+        "normY": 0.2037,
+        "normWidth": 0.7661,
+        "normHeight": 0.6286
+      },
+      "data": {
+        "heading": "Explore Temple8 · Agentic Data Report Studio",
+        "repoUrl": "https://temple8.cognotik.com/",
+        "installCmd": "cargo build --release -p temple8-cli && temple8 serve --port 7890",
+        "theme": "dark",
+        "qrBox": {
+          "x": 945.6,
+          "y": 377.6,
+          "width": 254.1,
+          "height": 280.7,
+          "normX": 0.6566,
+          "normY": 0.3776,
+          "normWidth": 0.1765,
+          "normHeight": 0.2807
+        }
+      },
+      "id": 16,
+      "durationMs": 3868
+    }
+  ]
+}

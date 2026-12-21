@@ -1,0 +1,34 @@
+{
+  "name": "temple8",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5179",
+    "dev:server": "vite --mode server --host 127.0.0.1 --port 5179",
+    "build:wasm": "cargo build --target wasm32-unknown-unknown --release -p temple8-wasm && cp target/wasm32-unknown-unknown/release/temple8_wasm.wasm public/temple8.wasm",
+    "build": "tsc --noEmit && vite build",
+    "build:server": "tsc --noEmit && vite build --mode server",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "monaco-editor": "^0.52.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vite-plugin-pwa": "^0.21.1",
+    "vitest": "^3.0.8"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "key": "0f55e2349b9eaf506ce4349896e46166c2d651e394864a9fb8cd509035697fb6",
+  "at": "2026-12-21T17:21:40.268Z",
+  "report": {
+    "ok": true,
+    "strict": false,
+    "browserSkipped": false,
+    "lint": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "filesScanned": 8
+    },
+    "runtime": { "ok": true, "errorCount": 0, "warningCount": 0, "infoCount": 0, "findings": [] },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "duration": 64.5,
+      "samples": [3.583, 10.75, 17.917, 25.083, 32.25, 39.417, 46.583, 53.75, 60.917],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 0,
+      "truncated": false,
+      "faceCheck": { "ran": true, "candidates": 0, "faces": 0 }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": false,
+      "samples": 0
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [3.583, 17.917, 32.25, 46.583, 60.917],
+      "checked": 4,
+      "passed": 4
+    },
+    "craft": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "step": 0.125,
+      "samples": 516
+    },
+    "audio": { "ok": true, "errorCount": 0, "warningCount": 0, "infoCount": 0, "findings": [] },
+    "hdr": { "autoPromotion": null, "inspection": "available" },
+    "snapshots": { "enabled": false, "files": [], "times": [], "findingFiles": [] }
+  }
+}

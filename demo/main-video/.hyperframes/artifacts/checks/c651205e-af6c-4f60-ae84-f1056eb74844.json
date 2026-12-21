@@ -1,0 +1,244 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 5,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_id_mismatch",
+        "severity": "error",
+        "message": "Timeline registered as \"chapter-banner\" but no element has data-composition-id=\"chapter-banner\". The runtime cannot auto-nest this timeline.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/andrew/code/cognotik-sites/Tools/tools/Temple8/demo/main-video/compositions/generated/banner-1.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Change window.__timelines[\"chapter-banner\"] to match the data-composition-id attribute, or vice versa."
+      },
+      {
+        "code": "timeline_id_mismatch",
+        "severity": "error",
+        "message": "Timeline registered as \"chapter-banner\" but no element has data-composition-id=\"chapter-banner\". The runtime cannot auto-nest this timeline.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/andrew/code/cognotik-sites/Tools/tools/Temple8/demo/main-video/compositions/generated/banner-2.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Change window.__timelines[\"chapter-banner\"] to match the data-composition-id attribute, or vice versa."
+      },
+      {
+        "code": "timeline_id_mismatch",
+        "severity": "error",
+        "message": "Timeline registered as \"chapter-banner\" but no element has data-composition-id=\"chapter-banner\". The runtime cannot auto-nest this timeline.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/andrew/code/cognotik-sites/Tools/tools/Temple8/demo/main-video/compositions/generated/banner-3.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Change window.__timelines[\"chapter-banner\"] to match the data-composition-id attribute, or vice versa."
+      },
+      {
+        "code": "timeline_id_mismatch",
+        "severity": "error",
+        "message": "Timeline registered as \"chapter-banner\" but no element has data-composition-id=\"chapter-banner\". The runtime cannot auto-nest this timeline.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/andrew/code/cognotik-sites/Tools/tools/Temple8/demo/main-video/compositions/generated/banner-4.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Change window.__timelines[\"chapter-banner\"] to match the data-composition-id attribute, or vice versa."
+      },
+      {
+        "code": "timeline_id_mismatch",
+        "severity": "error",
+        "message": "Timeline registered as \"fx-overlay\" but no element has data-composition-id=\"fx-overlay\". The runtime cannot auto-nest this timeline.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/andrew/code/cognotik-sites/Tools/tools/Temple8/demo/main-video/compositions/generated/fx-4-1.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Change window.__timelines[\"fx-overlay\"] to match the data-composition-id attribute, or vice versa."
+      }
+    ],
+    "filesScanned": 8
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 63.8,
+    "samples": [3.544, 10.633, 17.722, 24.811, 31.9, 38.989, 46.078, 53.167, 60.256],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [3.544, 17.722, 31.9, 46.078, 60.256],
+    "checked": 2,
+    "passed": 2
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"Author schema-aware reports in your browser via WASM or l...\" (19 words) is on screen 3.66 s (±0.01 s), under the 4.65 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "Author schema-aware reports in your browser via WASM or launch `temple8 serve` for native SQLite & genai co-authoring.",
+        "selector": "#outro-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/outro.html",
+        "bbox": {
+          "x": 491.53,
+          "y": 509.68,
+          "width": 936.94,
+          "height": 77.07
+        },
+        "time": 60.14,
+        "words": 19,
+        "seconds": 3.664,
+        "floorSeconds": 4.65,
+        "measured": [
+          {
+            "time": 59.805,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 59.93,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 60.054,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 60.179,
+            "opacity": 0.7,
+            "heightPx": 77
+          },
+          {
+            "time": 60.304,
+            "opacity": 0.96,
+            "heightPx": 78
+          },
+          {
+            "time": 60.429,
+            "opacity": 1,
+            "heightPx": 78
+          },
+          {
+            "time": 60.554,
+            "opacity": 1,
+            "heightPx": 78
+          },
+          {
+            "time": 63.301,
+            "opacity": 1,
+            "heightPx": 78
+          },
+          {
+            "time": 63.425,
+            "opacity": 1,
+            "heightPx": 78
+          },
+          {
+            "time": 63.55,
+            "opacity": 1,
+            "heightPx": 78
+          },
+          {
+            "time": 63.675,
+            "opacity": 1,
+            "heightPx": 78
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 511
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "projectName": "Temple8",
+  "tagline": "Local-first, agent-assisted data report studio: pluggable ingestion, schema inference, portable template IR, and live Markdown2/HTML rendering.",
+  "repoUrl": "temple8.cognotik.com",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#0a0d14",
+    "surface": "#111827",
+    "brand": "#38bdf8",
+    "accent": "#818cf8",
+    "text": "#f1f5f9",
+    "textMuted": "#94a3b8"
+  },
+  "intro": {
+    "durationSec": 3.5,
+    "eyebrow": "Cognotik Tools",
+    "title": "Temple8",
+    "subtitle": "Data → Schema → Portable Template IR → Live Markdown2 & HTML Reports.",
+    "badges": ["Rust + WASM", "Jinja2 · Handlebars · Liquid", "Offline PWA"]
+  },
+  "outro": {
+    "durationSec": 4.5,
+    "heading": "Try Temple8",
+    "subtitle": "Schema-aware reports in your browser or local Rust binary.",
+    "url": "temple8.cognotik.com",
+    "cta": "Open Temple8"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 14,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-cli-and-launch",
+      "label": "CLI Pipeline & Embedded Rust Studio",
+      "maxDurationSec": 14.5
+    },
+    {
+      "slug": "02-data-ingestion-and-schema",
+      "label": "Pluggable Data Ingestion & Schema Explorer",
+      "maxDurationSec": 14.0
+    },
+    {
+      "slug": "03-portable-dialects-and-markdown2",
+      "label": "Portable Template IR & Live Dialect Swap",
+      "maxDurationSec": 14.5
+    },
+    {
+      "slug": "04-offline-synthesis-and-export",
+      "label": "Offline Auto-Starter & HTML Preview",
+      "maxDurationSec": 13.5
+    }
+  ]
+}

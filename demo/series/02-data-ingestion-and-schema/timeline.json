@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-data-ingestion-and-schema",
+  "title": "Episode 2 — Pluggable Data Ingestion & Schema Explorer",
+  "projectName": "Temple8",
+  "generatedAt": "2026-12-21T15:54:21.971Z",
+  "clockOriginEpochMs": 1797868404005,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 53280,
+    "rawVideoDurationMs": 52760
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 4,
+      "endMs": 2465,
+      "durationMs": 2461,
+      "label": "Data Ingestion & Schema Explorer"
+    },
+    "gameplay": {
+      "startMs": 2465,
+      "endMs": 48976,
+      "durationMs": 46511,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 48976,
+      "endMs": 52843,
+      "durationMs": 3867,
+      "label": "Explore Temple8 · Agentic Data Report Studio"
+    },
+    "sections": [
+      {
+        "title": "Episode 2: Multi-source ingestion, HTML table extraction, and Schema Explorer",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 52844,
+        "durationMs": 52901
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Data Ingestion & Schema Explorer",
+      "startMs": 4,
+      "endMs": 2465,
+      "box": {
+        "x": 167.2,
+        "y": 310.8,
+        "width": 1105.6,
+        "height": 409.4,
+        "normX": 0.1161,
+        "normY": 0.3108,
+        "normWidth": 0.7678,
+        "normHeight": 0.4094
+      },
+      "data": {
+        "badge": "Episode 2",
+        "title": "Data Ingestion & Schema Explorer",
+        "subtitle": "Combine CSV, YAML, JSON, TOML, and HTML tables into one unified schema-aware report context.",
+        "commands": ["Standalone WASM PWA", "HTML <table> Extractor", "JSON Schema Draft 2020-12"],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2461
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3266,
+      "endMs": 15826,
+      "durationMs": 12560,
+      "data": {
+        "cueIndex": 1,
+        "text": "Temple8 also runs 100 percent client-side as a standalone WebAssembly PWA. On launch, it loads a multi-source Q4 sales report combining CSV rows and YAML targets.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "marker",
+      "label": "initial-studio",
+      "startMs": 16295,
+      "endMs": 16295,
+      "id": 3,
+      "durationMs": 0
+    },
+    {
+      "kind": "screenshot",
+      "label": "initial-studio",
+      "startMs": 16311,
+      "endMs": 16846,
+      "data": {
+        "slug": "initial-studio",
+        "narrative": "Standalone WASM studio loaded with multi-source CSV + YAML datasets and live Markdown2 preview.",
+        "imageRelPath": "screenshots/01-initial-studio.webp",
+        "index": 1
+      },
+      "id": 4,
+      "durationMs": 535
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 16846,
+      "endMs": 26446,
+      "durationMs": 9600,
+      "data": {
+        "cueIndex": 2,
+        "text": "You can ingest additional data sources at any time—JSON, NDJSON, YAML, CSV, TOML, or even raw HTML tables.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 5
+    },
+    {
+      "kind": "click",
+      "label": "Add",
+      "startMs": 17549,
+      "endMs": 17964,
+      "point": {
+        "x": 319.4,
+        "y": 63,
+        "normX": 0.2218,
+        "normY": 0.063
+      },
+      "box": {
+        "x": 291.8,
+        "y": 53,
+        "width": 55.3,
+        "height": 20,
+        "normX": 0.2026,
+        "normY": 0.053,
+        "normWidth": 0.0384,
+        "normHeight": 0.02
+      },
+      "target": {
+        "tag": "button",
+        "className": "flex items-center gap-1 px-2 py-0.5 rounded cursor-pointer font-medium",
+        "text": "Add"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 16846
+      },
+      "id": 6,
+      "durationMs": 415
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 26913,
+      "endMs": 36993,
+      "durationMs": 10080,
+      "data": {
+        "cueIndex": 3,
+        "text": "Let's paste a small HTML table of regional notes and ingest it. Temple8 extracts the table headers and cells automatically and updates the Schema Explorer.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
+    },
+    {
+      "kind": "click",
+      "label": "click",
+      "startMs": 27602,
+      "endMs": 27802,
+      "point": {
+        "x": 115,
+        "y": 134.5,
+        "normX": 0.0799,
+        "normY": 0.1345
+      },
+      "box": {
+        "x": 10,
+        "y": 121,
+        "width": 210,
+        "height": 27,
+        "normX": 0.0069,
+        "normY": 0.121,
+        "normWidth": 0.1458,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "input",
+        "className": "flex-1 px-2 py-1 rounded border bg-transparent"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 26939
+      },
+      "id": 8,
+      "durationMs": 200
+    },
+    {
+      "kind": "type",
+      "label": "fill",
+      "startMs": 27803,
+      "endMs": 28136,
+      "point": {
+        "x": 115,
+        "y": 134.5,
+        "normX": 0.0799,
+        "normY": 0.1345
+      },
+      "box": {
+        "x": 10,
+        "y": 121,
+        "width": 210,
+        "height": 27,
+        "normX": 0.0069,
+        "normY": 0.121,
+        "normWidth": 0.1458,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "input",
+        "className": "flex-1 px-2 py-1 rounded border bg-transparent"
+      },
+      "data": {
+        "text": "region_notes"
+      },
+      "id": 9,
+      "durationMs": 333
+    },
+    {
+      "kind": "select",
+      "label": "select",
+      "startMs": 28136,
+      "endMs": 29244,
+      "point": {
+        "x": 289,
+        "y": 134.5,
+        "normX": 0.2007,
+        "normY": 0.1345
+      },
+      "box": {
+        "x": 226,
+        "y": 121,
+        "width": 126,
+        "height": 27,
+        "normX": 0.1569,
+        "normY": 0.121,
+        "normWidth": 0.0875,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "select",
+        "className": "px-2 py-1 rounded border",
+        "text": "CSV/TSV JSON/NDJSON YAML HTML Table TOML"
+      },
+      "data": {
+        "value": "html-table"
+      },
+      "id": 10,
+      "durationMs": 1108
+    },
+    {
+      "kind": "click",
+      "label": "click",
+      "startMs": 29933,
+      "endMs": 30128,
+      "point": {
+        "x": 179.5,
+        "y": 193,
+        "normX": 0.1247,
+        "normY": 0.193
+      },
+      "box": {
+        "x": 10,
+        "y": 156,
+        "width": 339,
+        "height": 74,
+        "normX": 0.0069,
+        "normY": 0.156,
+        "normWidth": 0.2354,
+        "normHeight": 0.074
+      },
+      "target": {
+        "tag": "textarea",
+        "className": "w-full px-2 py-1 rounded border bg-transparent font-mono"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 29272
+      },
+      "id": 11,
+      "durationMs": 195
+    },
+    {
+      "kind": "type",
+      "label": "fill",
+      "startMs": 30128,
+      "endMs": 30460,
+      "point": {
+        "x": 179.5,
+        "y": 193,
+        "normX": 0.1247,
+        "normY": 0.193
+      },
+      "box": {
+        "x": 10,
+        "y": 156,
+        "width": 339,
+        "height": 74,
+        "normX": 0.0069,
+        "normY": 0.156,
+        "normWidth": 0.2354,
+        "normHeight": 0.074
+      },
+      "target": {
+        "tag": "textarea",
+        "className": "w-full px-2 py-1 rounded border bg-transparent font-mono"
+      },
+      "data": {
+        "text": "<table><tr><th>region</th><th>highlight</th></tr><tr><td>North America</td><td>Record renewal rate</td></tr></table>"
+      },
+      "id": 12,
+      "durationMs": 332
+    },
+    {
+      "kind": "click",
+      "label": "Ingest",
+      "startMs": 31156,
+      "endMs": 31590,
+      "point": {
+        "x": 321.2,
+        "y": 255,
+        "normX": 0.2231,
+        "normY": 0.255
+      },
+      "box": {
+        "x": 293.5,
+        "y": 242,
+        "width": 55.5,
+        "height": 26,
+        "normX": 0.2038,
+        "normY": 0.242,
+        "normWidth": 0.0386,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "className": "px-2.5 py-1 rounded cursor-pointer font-medium",
+        "text": "Ingest"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 30460
+      },
+      "id": 13,
+      "durationMs": 434
+    },
+    {
+      "kind": "marker",
+      "label": "html-table-ingested",
+      "startMs": 37457,
+      "endMs": 37457,
+      "id": 14,
+      "durationMs": 0
+    },
+    {
+      "kind": "screenshot",
+      "label": "html-table-ingested",
+      "startMs": 37471,
+      "endMs": 38007,
+      "data": {
+        "slug": "html-table-ingested",
+        "narrative": "HTML table parsed into a third named dataset and added to the Inferred Schema Explorer.",
+        "imageRelPath": "screenshots/02-html-table-ingested.webp",
+        "index": 2
+      },
+      "id": 15,
+      "durationMs": 536
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 38007,
+      "endMs": 48007,
+      "durationMs": 10000,
+      "data": {
+        "cueIndex": 4,
+        "text": "You can also switch between built-in presets like the Production Service SLO HTML Table or Release Changelog JSON to explore different report layouts.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 16
+    },
+    {
+      "kind": "select",
+      "label": "Load sample preset",
+      "startMs": 38007,
+      "endMs": 39116,
+      "point": {
+        "x": 367.3,
+        "y": 21.5,
+        "normX": 0.2551,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 228.8,
+        "y": 8,
+        "width": 277,
+        "height": 27,
+        "normX": 0.1589,
+        "normY": 0.008,
+        "normWidth": 0.1924,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "select",
+        "className": "px-2 py-1 rounded border",
+        "ariaLabel": "Load sample preset",
+        "text": "Sample: Q4 Regional Sales (CSV + YAML) Sample: Service SLO Matrix (HTML Table) S"
+      },
+      "data": {
+        "value": "service-slo"
+      },
+      "id": 17,
+      "durationMs": 1109
+    },
+    {
+      "kind": "marker",
+      "label": "service-slo-preset",
+      "startMs": 48471,
+      "endMs": 48471,
+      "id": 18,
+      "durationMs": 0
+    },
+    {
+      "kind": "screenshot",
+      "label": "service-slo-preset",
+      "startMs": 48481,
+      "endMs": 48970,
+      "data": {
+        "slug": "service-slo-preset",
+        "narrative": "Production Service SLO HTML table preset rendered live in Markdown2.",
+        "imageRelPath": "screenshots/03-service-slo-preset.webp",
+        "index": 3
+      },
+      "id": 19,
+      "durationMs": 489
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Temple8 · Agentic Data Report Studio",
+      "startMs": 48976,
+      "endMs": 52843,
+      "box": {
+        "x": 168.4,
+        "y": 203.7,
+        "width": 1103.2,
+        "height": 628.6,
+        "normX": 0.1169,
+        "normY": 0.2037,
+        "normWidth": 0.7661,
+        "normHeight": 0.6286
+      },
+      "data": {
+        "heading": "Explore Temple8 · Agentic Data Report Studio",
+        "repoUrl": "https://temple8.cognotik.com/",
+        "installCmd": "cargo build --release -p temple8-cli && temple8 serve --port 7890",
+        "theme": "dark",
+        "qrBox": {
+          "x": 945.6,
+          "y": 377.6,
+          "width": 254.1,
+          "height": 280.7,
+          "normX": 0.6566,
+          "normY": 0.3776,
+          "normWidth": 0.1765,
+          "normHeight": 0.2807
+        }
+      },
+      "id": 20,
+      "durationMs": 3867
+    }
+  ]
+}

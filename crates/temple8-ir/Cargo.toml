@@ -1,0 +1,12 @@
+[package]
+name = "temple8-ir"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Portable Template IR (t8ir), multi-dialect transpiler, static schema validator, and offline template synthesizer"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+temple8-core = { path = "../temple8-core" }
+temple8-schema = { path = "../temple8-schema" }

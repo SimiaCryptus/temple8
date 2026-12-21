@@ -1,0 +1,46 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/temple8-core",
+    "crates/temple8-ingest",
+    "crates/temple8-schema",
+    "crates/temple8-ir",
+    "crates/temple8-render",
+    "crates/temple8-agent",
+    "crates/temple8-wasm",
+    "crates/temple8-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+anyhow = "1.0"
+axum = "0.8"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.5", features = ["derive"] }
+csv = "1.3"
+futures = "0.3"
+genai = "0.7"
+handlebars = "6.3"
+minijinja = { version = "2.9", features = ["builtins", "json", "loop_controls", "speedups"] }
+regex = "1.11"
+rusqlite = { version = "0.32", features = ["bundled"] }
+scraper = "0.22"
+serde = { version = "1.0", features = ["derive"] }
+serde-saphyr = "0.0.10"
+serde_json = { version = "1.0", features = ["preserve_order"] }
+thiserror = "2.0"
+tokio = { version = "1.43", features = ["full"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+toml = "0.8"
+tower-http = { version = "0.6", features = ["cors", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3

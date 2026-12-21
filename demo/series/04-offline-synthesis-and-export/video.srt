@@ -1,0 +1,16 @@
+1
+00:00:03,224 --> 00:00:13,624
+Agents are central to Temple8 when you want them, but never required. Let's switch to HTML output and synthesize a complete starter report completely offline.
+
+2
+00:00:14,088 --> 00:00:23,528
+Clicking Auto-Starter analyzes the inferred schema and proposes a verified template with zero API calls. One click applies it straight into Monaco.
+
+3
+00:00:24,000 --> 00:00:32,320
+The sandboxed HTML preview renders the generated table immediately, ready for export as a standalone file or print-ready report.
+
+4
+00:00:33,324 --> 00:00:40,604
+Finally, open the About dialog to inspect the active engine mode, privacy guarantee, and copy diagnostics.
+
