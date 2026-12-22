@@ -65,11 +65,7 @@
         "badge": "Episode 2",
         "title": "Data Ingestion & Schema Explorer",
         "subtitle": "Combine CSV, YAML, JSON, TOML, and HTML tables into one unified schema-aware report context.",
-        "commands": [
-          "Standalone WASM PWA",
-          "HTML <table> Extractor",
-          "JSON Schema Draft 2020-12"
-        ],
+        "commands": ["Standalone WASM PWA", "HTML <table> Extractor", "JSON Schema Draft 2020-12"],
         "theme": "system"
       },
       "id": 1,

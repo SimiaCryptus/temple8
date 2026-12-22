@@ -65,11 +65,7 @@
         "badge": "Episode 3",
         "title": "Portable Template IR & Outputs",
         "subtitle": "Swap between Jinja2, Handlebars, Liquid, and Mustache at will with live Markdown2 and HTML previews.",
-        "commands": [
-          "Jinja2 ⇄ Handlebars ⇄ Liquid",
-          "Portability Warnings",
-          "Markdown2 & HTML"
-        ],
+        "commands": ["Jinja2 ⇄ Handlebars ⇄ Liquid", "Portability Warnings", "Markdown2 & HTML"],
         "theme": "system"
       },
       "id": 1,

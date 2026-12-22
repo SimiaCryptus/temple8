@@ -1,0 +1,3 @@
+# robots.txt for Temple8 (https://temple8.cognotik.com)
+User-agent: *
+Allow: /
