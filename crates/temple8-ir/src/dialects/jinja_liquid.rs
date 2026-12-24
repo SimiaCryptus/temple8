@@ -1,6 +1,6 @@
 use crate::ast::{Expr, Literal, Node, PathSegment, TemplateIr, UnaryOp};
 use crate::expr::parse_expr;
-use temple8_core::{Dialect, Diagnostic, Span};
+use temple8_core::{Diagnostic, Dialect, Span};
 
 #[derive(Debug)]
 enum TagKind {
@@ -197,10 +197,7 @@ fn parse_nodes(
                                         ChunkKind::Tag(TagKind::Block(b)) => b.as_str(),
                                         _ => "",
                                     };
-                                    let c_str = b
-                                        .strip_prefix(next_kw)
-                                        .unwrap_or("")
-                                        .trim();
+                                    let c_str = b.strip_prefix(next_kw).unwrap_or("").trim();
                                     let c = parse_expr(c_str).unwrap_or(Expr::Literal {
                                         value: Literal::Bool(false),
                                     });
@@ -250,13 +247,8 @@ fn parse_nodes(
                                 }
                             });
                             *idx += 1;
-                            let loop_body = parse_nodes(
-                                chunks,
-                                idx,
-                                dialect,
-                                &["else", "endfor"],
-                                diagnostics,
-                            );
+                            let loop_body =
+                                parse_nodes(chunks, idx, dialect, &["else", "endfor"], diagnostics);
                             let mut empty_body = None;
                             if *idx < chunks.len() {
                                 if let ChunkKind::Tag(TagKind::Block(b)) = &chunks[*idx].kind {

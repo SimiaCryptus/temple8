@@ -76,7 +76,11 @@ impl Diagnostic {
         }
     }
 
-    pub fn warning(code: impl Into<String>, message: impl Into<String>, span: Option<Span>) -> Self {
+    pub fn warning(
+        code: impl Into<String>,
+        message: impl Into<String>,
+        span: Option<Span>,
+    ) -> Self {
         Self {
             code: code.into(),
             severity: Severity::Warning,
@@ -322,11 +326,7 @@ impl DataContext {
         );
         meta.insert(
             "generated_at".to_string(),
-            Value::String(
-                generated_at
-                    .unwrap_or("1970-01-01T00:00:00Z")
-                    .to_string(),
-            ),
+            Value::String(generated_at.unwrap_or("1970-01-01T00:00:00Z").to_string()),
         );
         let sources: Vec<Value> = self
             .datasets

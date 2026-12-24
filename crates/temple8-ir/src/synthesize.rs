@@ -47,7 +47,8 @@ fn synthesize_transform_dsl(schema: &SchemaReport, output_format: OutputFormat) 
                         "// Temple8 Data Transformation DSL ({})\n[for row in {name} => {{\n",
                         output_format.as_str()
                     );
-                    let cols: Vec<&(String, SchemaNode)> = items.properties.iter().take(12).collect();
+                    let cols: Vec<&(String, SchemaNode)> =
+                        items.properties.iter().take(12).collect();
                     for (idx, (col, col_node)) in cols.iter().enumerate() {
                         let comma = if idx + 1 < cols.len() { "," } else { "" };
                         if col_node.is_nullable() {
@@ -73,14 +74,20 @@ fn synthesize_transform_dsl(schema: &SchemaReport, output_format: OutputFormat) 
         if node.is_array() {
             summary_fields.push(format!("    {name}_count: {name} | length"));
             if let Some(items) = &node.items {
-                for (col, col_node) in items.properties.iter().filter(|(_, n)| n.is_numeric()).take(2) {
+                for (col, col_node) in items
+                    .properties
+                    .iter()
+                    .filter(|(_, n)| n.is_numeric())
+                    .take(2)
+                {
                     let _ = col_node;
                     summary_fields.push(format!(
                         "    total_{col}: {name} | sum(\"{col}\") | round(2)"
                     ));
                 }
                 if !items.properties.is_empty() {
-                    let cols: Vec<&(String, SchemaNode)> = items.properties.iter().take(8).collect();
+                    let cols: Vec<&(String, SchemaNode)> =
+                        items.properties.iter().take(8).collect();
                     let mut rec = format!("  {name}: [for row in {name} => {{\n");
                     for (idx, (col, _)) in cols.iter().enumerate() {
                         let comma = if idx + 1 < cols.len() { "," } else { "" };
@@ -141,7 +148,12 @@ fn synthesize_csv_jinja(schema: &SchemaReport) -> String {
     {
         if let Some(items) = &node.items {
             if !items.properties.is_empty() {
-                let cols: Vec<&str> = items.properties.iter().take(8).map(|(k, _)| k.as_str()).collect();
+                let cols: Vec<&str> = items
+                    .properties
+                    .iter()
+                    .take(8)
+                    .map(|(k, _)| k.as_str())
+                    .collect();
                 let header = cols.join(",");
                 let row_cells: Vec<String> = cols
                     .iter()
@@ -160,7 +172,9 @@ fn synthesize_csv_jinja(schema: &SchemaReport) -> String {
 fn synthesize_markdown2_jinja(schema: &SchemaReport) -> String {
     let mut out = String::new();
     out.push_str("# {{ _meta.title }}\n\n");
-    out.push_str("_Generated with Temple8 (`{{ _meta.dialect }}`) on {{ _meta.generated_at }}_\n\n");
+    out.push_str(
+        "_Generated with Temple8 (`{{ _meta.dialect }}`) on {{ _meta.generated_at }}_\n\n",
+    );
 
     let primary_datasets: Vec<&(String, SchemaNode)> = schema
         .root
@@ -200,11 +214,17 @@ fn synthesize_markdown2_jinja(schema: &SchemaReport) -> String {
                     out.push_str("<<<CHART type=\"application/vnd.vegalite.v5+json\" title=\"");
                     out.push_str(&format!("{num} by {cat}\"\n"));
                     out.push_str("{\n");
-                    out.push_str("  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n");
-                    out.push_str(&format!("  \"data\": {{ \"values\": {{{{ {name} | json }}}} }},\n"));
+                    out.push_str(
+                        "  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n",
+                    );
+                    out.push_str(&format!(
+                        "  \"data\": {{ \"values\": {{{{ {name} | json }}}} }},\n"
+                    ));
                     out.push_str("  \"mark\": { \"type\": \"bar\", \"cornerRadiusTopLeft\": 4, \"cornerRadiusTopRight\": 4 },\n");
                     out.push_str("  \"encoding\": {\n");
-                    out.push_str(&format!("    \"x\": {{ \"field\": \"{cat}\", \"type\": \"nominal\" }},\n"));
+                    out.push_str(&format!(
+                        "    \"x\": {{ \"field\": \"{cat}\", \"type\": \"nominal\" }},\n"
+                    ));
                     out.push_str(&format!("    \"y\": {{ \"aggregate\": \"sum\", \"field\": \"{num}\", \"type\": \"quantitative\" }}\n"));
                     out.push_str("  }\n");
                     out.push_str("}\nCHART\n\n");
@@ -212,7 +232,8 @@ fn synthesize_markdown2_jinja(schema: &SchemaReport) -> String {
 
                 // Markdown table of records
                 if !items.properties.is_empty() {
-                    let cols: Vec<&(String, SchemaNode)> = items.properties.iter().take(8).collect();
+                    let cols: Vec<&(String, SchemaNode)> =
+                        items.properties.iter().take(8).collect();
                     out.push_str("### Records\n\n");
                     out.push('|');
                     for (col, _) in &cols {
@@ -231,9 +252,13 @@ fn synthesize_markdown2_jinja(schema: &SchemaReport) -> String {
                     out.push_str(&format!("{{% for row in {name} | take(50) %}}\n|"));
                     for (col, col_node) in &cols {
                         if col_node.is_numeric() {
-                            out.push_str(&format!(" {{{{ row.{col} | default(0) | number(2) }}}} |"));
+                            out.push_str(&format!(
+                                " {{{{ row.{col} | default(0) | number(2) }}}} |"
+                            ));
                         } else {
-                            out.push_str(&format!(" {{{{ row.{col} | default(\"—\") | escape_md }}}} |"));
+                            out.push_str(&format!(
+                                " {{{{ row.{col} | default(\"—\") | escape_md }}}} |"
+                            ));
                         }
                     }
                     out.push_str("\n{% else %}\n_No rows available._\n{% endfor %}\n\n");
@@ -241,7 +266,9 @@ fn synthesize_markdown2_jinja(schema: &SchemaReport) -> String {
             }
         } else if node.is_object() {
             for (k, _) in node.properties.iter().take(12) {
-                out.push_str(&format!("- **{k}:** {{{{ {name}.{k} | default(\"—\") }}}}\n"));
+                out.push_str(&format!(
+                    "- **{k}:** {{{{ {name}.{k} | default(\"—\") }}}}\n"
+                ));
             }
             out.push('\n');
         } else {
@@ -275,13 +302,16 @@ fn synthesize_html_jinja(schema: &SchemaReport) -> String {
                     "    <p><strong>Rows:</strong> {{{{ {name} | length }}}}</p>\n"
                 ));
                 if !items.properties.is_empty() {
-                    let cols: Vec<&(String, SchemaNode)> = items.properties.iter().take(8).collect();
+                    let cols: Vec<&(String, SchemaNode)> =
+                        items.properties.iter().take(8).collect();
                     out.push_str("    <table>\n      <thead>\n        <tr>\n");
                     for (col, _) in &cols {
                         out.push_str(&format!("          <th>{col}</th>\n"));
                     }
                     out.push_str("        </tr>\n      </thead>\n      <tbody>\n");
-                    out.push_str(&format!("        {{% for row in {name} | take(50) %}}\n        <tr>\n"));
+                    out.push_str(&format!(
+                        "        {{% for row in {name} | take(50) %}}\n        <tr>\n"
+                    ));
                     for (col, col_node) in &cols {
                         if col_node.is_numeric() {
                             out.push_str(&format!(
@@ -293,7 +323,9 @@ fn synthesize_html_jinja(schema: &SchemaReport) -> String {
                             ));
                         }
                     }
-                    out.push_str("        </tr>\n        {% endfor %}\n      </tbody>\n    </table>\n");
+                    out.push_str(
+                        "        </tr>\n        {% endfor %}\n      </tbody>\n    </table>\n",
+                    );
                 }
             }
         } else if node.is_object() {

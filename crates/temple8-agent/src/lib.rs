@@ -148,10 +148,7 @@ Rules:
         output_format = req.output_format.as_str(),
     );
 
-    let mut user_msg = format!(
-        "## User Requirements\n{}\n\n{}",
-        req.prompt, schema_md
-    );
+    let mut user_msg = format!("## User Requirements\n{}\n\n{}", req.prompt, schema_md);
     if let Some(cur) = &req.current_template {
         if !cur.trim().is_empty() {
             user_msg.push_str("\n## Current Template\n```\n");
@@ -187,8 +184,14 @@ Rules:
                 let extracted = extract_code_block(text).unwrap_or_else(|| text.to_string());
                 let ir = parse_dialect(&extracted, req.dialect);
                 let diags = validate_template_against_schema(&ir, &schema_report);
-                let errors = diags.iter().filter(|d| d.severity == Severity::Error).count();
-                let warnings = diags.iter().filter(|d| d.severity == Severity::Warning).count();
+                let errors = diags
+                    .iter()
+                    .filter(|d| d.severity == Severity::Error)
+                    .count();
+                let warnings = diags
+                    .iter()
+                    .filter(|d| d.severity == Severity::Warning)
+                    .count();
                 on_event(AgentEvent::Proposal {
                     template: extracted.clone(),
                     summary: "Generated template from model response.".into(),
@@ -277,23 +280,28 @@ fn build_tools() -> Vec<Tool> {
     ]
 }
 
+type ToolProposal = (String, String, usize, usize);
+
 fn execute_tool(
     name: &str,
     args: &Value,
     req: &AgentRequest,
     schema_report: &temple8_schema::SchemaReport,
-) -> (Value, String, Option<(String, String, usize, usize)>) {
-    let source = args
-        .get("source")
-        .and_then(|v| v.as_str())
-        .unwrap_or("");
+) -> (Value, String, Option<ToolProposal>) {
+    let source = args.get("source").and_then(|v| v.as_str()).unwrap_or("");
 
     match name {
         "validate_template" => {
             let ir = parse_dialect(source, req.dialect);
             let diags = validate_template_against_schema(&ir, schema_report);
-            let errs = diags.iter().filter(|d| d.severity == Severity::Error).count();
-            let warns = diags.iter().filter(|d| d.severity == Severity::Warning).count();
+            let errs = diags
+                .iter()
+                .filter(|d| d.severity == Severity::Error)
+                .count();
+            let warns = diags
+                .iter()
+                .filter(|d| d.severity == Severity::Warning)
+                .count();
             (
                 json!({ "errors": errs, "warnings": warns, "diagnostics": diags }),
                 format!("validate_template: {errs} errors, {warns} warnings"),
@@ -339,8 +347,14 @@ fn execute_tool(
                 .to_string();
             let ir = parse_dialect(source, req.dialect);
             let diags = validate_template_against_schema(&ir, schema_report);
-            let errs = diags.iter().filter(|d| d.severity == Severity::Error).count();
-            let warns = diags.iter().filter(|d| d.severity == Severity::Warning).count();
+            let errs = diags
+                .iter()
+                .filter(|d| d.severity == Severity::Error)
+                .count();
+            let warns = diags
+                .iter()
+                .filter(|d| d.severity == Severity::Warning)
+                .count();
             (
                 json!({ "accepted": true }),
                 format!("Proposed template ({errs} errors, {warns} warnings)"),

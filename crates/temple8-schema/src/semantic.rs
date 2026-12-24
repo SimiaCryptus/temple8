@@ -59,8 +59,10 @@ pub fn detect_semantic_format(s: &str) -> Option<SemanticFormat> {
     }
     if RE_UUID
         .get_or_init(|| {
-            Regex::new(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
-                .unwrap()
+            Regex::new(
+                r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+            )
+            .unwrap()
         })
         .is_match(trimmed)
     {

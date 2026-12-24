@@ -363,8 +363,7 @@ fn load_data_context(specs: &[String]) -> Result<DataContext> {
 
 fn write_or_print(out: Option<PathBuf>, content: &str) -> Result<()> {
     if let Some(path) = out {
-        fs::write(&path, content)
-            .with_context(|| format!("failed to write {}", path.display()))?;
+        fs::write(&path, content).with_context(|| format!("failed to write {}", path.display()))?;
         eprintln!("Wrote {} ({} bytes)", path.display(), content.len());
     } else {
         print!("{content}");

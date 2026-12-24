@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5179",
     "dev:server": "vite --mode server --host 127.0.0.1 --port 5179",
-    "build:wasm": "cargo build --target wasm32-unknown-unknown --release -p temple8-wasm && cp target/wasm32-unknown-unknown/release/temple8_wasm.wasm public/temple8.wasm",
+    "build:wasm": "node scripts/build-wasm.mjs",
     "build": "tsc --noEmit && vite build",
     "build:server": "tsc --noEmit && vite build --mode server",
     "typecheck": "tsc --noEmit",

@@ -41,7 +41,10 @@ impl DataSourcePlugin for HtmlTablePlugin {
         let idx = options.table_index.unwrap_or(0);
         let table = tables.get(idx).ok_or_else(|| IngestError::Parse {
             format: "html-table".into(),
-            message: format!("table index {idx} out of range (found {} tables)", tables.len()),
+            message: format!(
+                "table index {idx} out of range (found {} tables)",
+                tables.len()
+            ),
         })?;
 
         let caption = table

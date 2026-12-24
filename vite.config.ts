@@ -1,8 +1,37 @@
 import path from "node:path";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwind from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
+import { getAllDocAssets, getDocAsset } from "./scripts/docs-render.mjs";
+
+function temple8DocsPlugin(): Plugin {
+  return {
+    name: "temple8-docs",
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const cleanUrl = (req.url ?? "").split("?")[0].replace(/^\/+/, "");
+        const asset = getDocAsset(cleanUrl);
+        if (asset) {
+          res.statusCode = 200;
+          res.setHeader("Content-Type", asset.contentType);
+          res.end(asset.source);
+          return;
+        }
+        next();
+      });
+    },
+    generateBundle() {
+      for (const asset of getAllDocAssets()) {
+        this.emitFile({
+          type: "asset",
+          fileName: asset.fileName,
+          source: asset.source,
+        });
+      }
+    },
+  };
+}
 
 export default defineConfig(({ mode }) => {
   const isServerMode =
@@ -35,6 +64,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       tailwind(),
+      temple8DocsPlugin(),
       ...(!isServerMode
         ? [
             VitePWA({
@@ -45,7 +75,7 @@ export default defineConfig(({ mode }) => {
                 name: "Temple8 — Agentic Data Report Studio",
                 short_name: "Temple8",
                 description:
-                  "Local-first data report studio: pluggable ingestion, schema inference, portable template IR (Jinja2/Handlebars/Liquid/Mustache), optional AI co-author, and live Markdown2/HTML preview.",
+                  "Local-first data report studio: pluggable ingestion, schema inference, portable template IR (Jinja2/Handlebars/Liquid/Mustache), Transform DSL (t8x), optional AI co-author, and live Markdown2/HTML/data rendering.",
                 start_url: base,
                 scope: base,
                 theme_color: "#0a0d14",
@@ -63,9 +93,9 @@ export default defineConfig(({ mode }) => {
               },
               workbox: {
                 maximumFileSizeToCacheInBytes: 16 * 1024 * 1024,
-                globPatterns: ["**/*.{js,css,html,svg,png,wasm}"],
+                globPatterns: ["**/*.{js,css,html,svg,png,wasm,md}"],
                 globIgnores: ["demos/**"],
-                navigateFallbackDenylist: [/^\/demos\//],
+                navigateFallbackDenylist: [/^\/demos\//, /^\/api\//, /\.md$/, /\.sh$/],
               },
             }),
           ]

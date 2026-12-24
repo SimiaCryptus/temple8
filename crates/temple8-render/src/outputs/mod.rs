@@ -62,7 +62,8 @@ pub fn finalize_value(
             let pretty = serde_json::to_string_pretty(value)
                 .map_err(|e| RenderError::Output(format!("JSON serialization failed: {e}")))?;
             let body = format!("<pre><code>{}</code></pre>", escape_html(&pretty));
-            let (out, _, diags) = finalize_output(&body, OutputFormat::Html, title, wrap_standalone_html)?;
+            let (out, _, diags) =
+                finalize_output(&body, OutputFormat::Html, title, wrap_standalone_html)?;
             Ok((out, diags))
         }
         OutputFormat::Text => {
@@ -108,9 +109,8 @@ fn serialize_value_csv(value: &Value) -> Result<(String, Vec<Diagnostic>), Rende
                             Some(Value::String(s)) => s.clone(),
                             Some(Value::Bool(b)) => b.to_string(),
                             Some(Value::Number(n)) => n.to_string(),
-                            Some(nested) => {
-                                serde_json::to_string(nested).unwrap_or_else(|_| val_to_string(nested))
-                            }
+                            Some(nested) => serde_json::to_string(nested)
+                                .unwrap_or_else(|_| val_to_string(nested)),
                         })
                         .collect();
                     wtr.write_record(&row)
@@ -239,7 +239,12 @@ pub fn finalize_output(
             Ok((rendered_body.to_string(), None, diags))
         }
         OutputFormat::Html => {
-            if wrap_standalone_html && !rendered_body.trim_start().to_ascii_lowercase().starts_with("<!doctype") {
+            if wrap_standalone_html
+                && !rendered_body
+                    .trim_start()
+                    .to_ascii_lowercase()
+                    .starts_with("<!doctype")
+            {
                 let wrapped = format!(
                     r#"<!doctype html>
 <html lang="en">
@@ -274,7 +279,8 @@ pub fn finalize_output(
         OutputFormat::Text => Ok((rendered_body.to_string(), None, vec![])),
         OutputFormat::Json => match serde_json::from_str::<Value>(rendered_body) {
             Ok(v) => {
-                let pretty = serde_json::to_string_pretty(&v).unwrap_or_else(|_| rendered_body.to_string());
+                let pretty =
+                    serde_json::to_string_pretty(&v).unwrap_or_else(|_| rendered_body.to_string());
                 Ok((format!("{pretty}\n"), Some(v), vec![]))
             }
             Err(e) => Ok((
@@ -515,7 +521,8 @@ let by_region = sales | group_by("region");
             },
         )
         .expect("json transform");
-        let v: serde_json::Value = serde_json::from_str(&r_json.output_content).expect("valid json");
+        let v: serde_json::Value =
+            serde_json::from_str(&r_json.output_content).expect("valid json");
         assert_eq!(v["total_revenue"], 340);
         assert_eq!(v["high_earners"], serde_json::json!(["Elena", "Marcus"]));
         assert_eq!(v["regions"].as_array().unwrap().len(), 2);

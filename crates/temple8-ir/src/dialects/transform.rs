@@ -2,7 +2,7 @@ use crate::ast::{
     ArrayItem, BinaryOp, Expr, FilterCall, LetBinding, Literal, Node, ObjectEntry, PathSegment,
     TemplateIr, UnaryOp,
 };
-use temple8_core::{Dialect, Diagnostic, Span};
+use temple8_core::{Diagnostic, Dialect, Span};
 
 /// Parse a Temple8 Data Transformation DSL (`.t8x`) program into a `TemplateIr`.
 ///
@@ -206,9 +206,9 @@ fn tokenize(source: &str) -> Result<Vec<SpannedTok>, (String, Span)> {
         }
 
         // Block comments: /* ... */
-        if rest.starts_with("/*") {
+        if let Some(after_open) = rest.strip_prefix("/*") {
             let start = i;
-            if let Some(end_rel) = rest[2..].find("*/") {
+            if let Some(end_rel) = after_open.find("*/") {
                 i += 2 + end_rel + 2;
                 continue;
             } else {
@@ -473,7 +473,10 @@ impl<'a> Parser<'a> {
                 format!("expected keyword `{kw}`, found `{}`", tok.kind.describe()),
                 tok.span,
             )),
-            None => Err((format!("expected keyword `{kw}`, found end of input"), self.eof_span())),
+            None => Err((
+                format!("expected keyword `{kw}`, found end of input"),
+                self.eof_span(),
+            )),
         }
     }
 
@@ -484,7 +487,10 @@ impl<'a> Parser<'a> {
                 format!("expected {label}, found `{}`", tok.kind.describe()),
                 tok.span,
             )),
-            None => Err((format!("expected {label}, found end of input"), self.eof_span())),
+            None => Err((
+                format!("expected {label}, found end of input"),
+                self.eof_span(),
+            )),
         }
     }
 
@@ -504,15 +510,15 @@ impl<'a> Parser<'a> {
                     }) => s,
                     Some(tok) => {
                         return Err((
-                            format!("expected variable name after `let`, found `{}`", tok.kind.describe()),
+                            format!(
+                                "expected variable name after `let`, found `{}`",
+                                tok.kind.describe()
+                            ),
                             tok.span,
                         ))
                     }
                     None => {
-                        return Err((
-                            "expected variable name after `let`".into(),
-                            self.eof_span(),
-                        ))
+                        return Err(("expected variable name after `let`".into(), self.eof_span()))
                     }
                 };
                 self.expect_kind(TokKind::Assign, "'='")?;
@@ -564,7 +570,10 @@ impl<'a> Parser<'a> {
                 }) => s,
                 Some(tok) => {
                     return Err((
-                        format!("expected filter name after '|', found `{}`", tok.kind.describe()),
+                        format!(
+                            "expected filter name after '|', found `{}`",
+                            tok.kind.describe()
+                        ),
                         tok.span,
                     ))
                 }
@@ -756,7 +765,10 @@ impl<'a> Parser<'a> {
                     }
                     Some(tok) => {
                         return Err((
-                            format!("expected field name after '.', found `{}`", tok.kind.describe()),
+                            format!(
+                                "expected field name after '.', found `{}`",
+                                tok.kind.describe()
+                            ),
                             tok.span,
                         ))
                     }
@@ -875,9 +887,9 @@ impl<'a> Parser<'a> {
                     span: sp,
                 });
             } else {
-                let key_tok = self.next().ok_or_else(|| {
-                    ("expected object key or '}'".to_string(), self.eof_span())
-                })?;
+                let key_tok = self
+                    .next()
+                    .ok_or_else(|| ("expected object key or '}'".to_string(), self.eof_span()))?;
                 let (key, key_is_ident) = match key_tok.kind {
                     TokKind::Ident(s) => (s, true),
                     TokKind::Str(s) => (s, false),
@@ -934,7 +946,10 @@ impl<'a> Parser<'a> {
                 }) => s,
                 Some(tok) => {
                     return Err((
-                        format!("expected loop variable after `for`, found `{}`", tok.kind.describe()),
+                        format!(
+                            "expected loop variable after `for`, found `{}`",
+                            tok.kind.describe()
+                        ),
                         tok.span,
                     ))
                 }
@@ -949,7 +964,10 @@ impl<'a> Parser<'a> {
                     }) => Some(s),
                     Some(tok) => {
                         return Err((
-                            format!("expected index variable name after ',', found `{}`", tok.kind.describe()),
+                            format!(
+                                "expected index variable name after ',', found `{}`",
+                                tok.kind.describe()
+                            ),
                             tok.span,
                         ))
                     }
@@ -1046,11 +1064,8 @@ fn format_expr(expr: &Expr, indent: usize) -> String {
             if filter.args.is_empty() {
                 format!("{base} | {}", filter.name)
             } else {
-                let args: Vec<String> = filter
-                    .args
-                    .iter()
-                    .map(|a| format_expr(a, indent))
-                    .collect();
+                let args: Vec<String> =
+                    filter.args.iter().map(|a| format_expr(a, indent)).collect();
                 format!("{base} | {}({})", filter.name, args.join(", "))
             }
         }
@@ -1077,7 +1092,10 @@ fn format_expr(expr: &Expr, indent: usize) -> String {
                         } else {
                             serde_json::to_string(key).unwrap_or_else(|_| format!("\"{key}\""))
                         };
-                        lines.push(format!("{inner_pad}{k}: {}", format_expr(value, indent + 1)));
+                        lines.push(format!(
+                            "{inner_pad}{k}: {}",
+                            format_expr(value, indent + 1)
+                        ));
                     }
                     ObjectEntry::DynamicField { key, value, .. } => {
                         lines.push(format!(

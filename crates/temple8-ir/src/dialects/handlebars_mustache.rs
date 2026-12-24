@@ -1,6 +1,6 @@
 use crate::ast::{BinaryOp, Expr, FilterCall, Literal, Node, PathSegment, TemplateIr, UnaryOp};
 use crate::expr::parse_expr;
-use temple8_core::{Dialect, Diagnostic, Span};
+use temple8_core::{Diagnostic, Dialect, Span};
 
 struct HbsChunk {
     is_tag: bool,
@@ -451,7 +451,10 @@ fn emit_hbs_nodes(nodes: &[Node], target: Dialect, out: &mut String, diags: &mut
             Node::Let { name, expr, span } => {
                 diags.push(Diagnostic::warning(
                     "T8-PORT-LET",
-                    format!("'let {name}' binding has no direct equivalent in {}; emitted as comment", target.as_str()),
+                    format!(
+                        "'let {name}' binding has no direct equivalent in {}; emitted as comment",
+                        target.as_str()
+                    ),
                     Some(*span),
                 ));
                 out.push_str(&format!(

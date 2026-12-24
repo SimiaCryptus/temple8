@@ -1,0 +1,82 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-unknown-linux-gnu
+            os: ubuntu-latest
+            ext: tar.gz
+          - target: aarch64-unknown-linux-gnu
+            os: ubuntu-24.04-arm
+            ext: tar.gz
+          - target: aarch64-apple-darwin
+            os: macos-latest
+            ext: tar.gz
+          - target: x86_64-apple-darwin
+            os: macos-latest
+            ext: tar.gz
+          - target: x86_64-pc-windows-msvc
+            os: windows-latest
+            ext: zip
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}, wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - run: npm ci
+      - run: node scripts/build-wasm.mjs
+      - run: npm run build:server
+      - name: Build native CLI with embedded UI
+        shell: bash
+        env:
+          TEMPLE8_DIST_DIR: ${{ github.workspace }}/dist-server
+        run: cargo build --release --locked --target ${{ matrix.target }} -p temple8-cli
+      - name: Package release archive
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME:-dev}"
+          OUT="temple8-${TAG}-${{ matrix.target }}.${{ matrix.ext }}"
+          if [[ "${{ matrix.ext }}" == "zip" ]]; then
+            7z a "$OUT" "./target/${{ matrix.target }}/release/temple8.exe"
+          else
+            tar -czf "$OUT" -C "./target/${{ matrix.target }}/release" temple8
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.target }}
+          path: temple8-*
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist-artifacts
+          merge-multiple: true
+      - run: |
+          cd dist-artifacts
+          sha256sum temple8-* > SHA256SUMS.txt
+          cp ../install.sh ./install.sh
+          cp ../docs/onboarding.md ./onboarding.md
+          cp ../docs/cli.md ./cli.md
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist-artifacts/*

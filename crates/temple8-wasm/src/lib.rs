@@ -23,13 +23,15 @@ pub extern "C" fn temple8_alloc(len: usize) -> *mut u8 {
     unsafe { alloc(layout) }
 }
 
+/// # Safety
+/// `ptr` must have been allocated by `temple8_alloc` with the same `len`.
 #[no_mangle]
-pub extern "C" fn temple8_dealloc(ptr: *mut u8, len: usize) {
+pub unsafe extern "C" fn temple8_dealloc(ptr: *mut u8, len: usize) {
     if ptr.is_null() || len == 0 {
         return;
     }
     let layout = Layout::from_size_align(len, 1).expect("valid layout");
-    unsafe { dealloc(ptr, layout) };
+    dealloc(ptr, layout);
 }
 
 #[no_mangle]

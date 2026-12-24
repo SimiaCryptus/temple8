@@ -335,10 +335,18 @@ fn eval_expr(expr: &Expr, scopes: &mut Vec<Map<String, Value>>) -> Value {
             match op {
                 BinaryOp::Eq => Value::Bool(l == r || val_to_string(&l) == val_to_string(&r)),
                 BinaryOp::Ne => Value::Bool(l != r && val_to_string(&l) != val_to_string(&r)),
-                BinaryOp::Lt => Value::Bool(val_to_f64(&l).unwrap_or(0.0) < val_to_f64(&r).unwrap_or(0.0)),
-                BinaryOp::Le => Value::Bool(val_to_f64(&l).unwrap_or(0.0) <= val_to_f64(&r).unwrap_or(0.0)),
-                BinaryOp::Gt => Value::Bool(val_to_f64(&l).unwrap_or(0.0) > val_to_f64(&r).unwrap_or(0.0)),
-                BinaryOp::Ge => Value::Bool(val_to_f64(&l).unwrap_or(0.0) >= val_to_f64(&r).unwrap_or(0.0)),
+                BinaryOp::Lt => {
+                    Value::Bool(val_to_f64(&l).unwrap_or(0.0) < val_to_f64(&r).unwrap_or(0.0))
+                }
+                BinaryOp::Le => {
+                    Value::Bool(val_to_f64(&l).unwrap_or(0.0) <= val_to_f64(&r).unwrap_or(0.0))
+                }
+                BinaryOp::Gt => {
+                    Value::Bool(val_to_f64(&l).unwrap_or(0.0) > val_to_f64(&r).unwrap_or(0.0))
+                }
+                BinaryOp::Ge => {
+                    Value::Bool(val_to_f64(&l).unwrap_or(0.0) >= val_to_f64(&r).unwrap_or(0.0))
+                }
                 BinaryOp::And => Value::Bool(is_truthy(&l) && is_truthy(&r)),
                 BinaryOp::Or => Value::Bool(is_truthy(&l) || is_truthy(&r)),
                 BinaryOp::Add => {
@@ -348,8 +356,12 @@ fn eval_expr(expr: &Expr, scopes: &mut Vec<Map<String, Value>>) -> Value {
                         num_value(val_to_f64(&l).unwrap_or(0.0) + val_to_f64(&r).unwrap_or(0.0))
                     }
                 }
-                BinaryOp::Sub => num_value(val_to_f64(&l).unwrap_or(0.0) - val_to_f64(&r).unwrap_or(0.0)),
-                BinaryOp::Mul => num_value(val_to_f64(&l).unwrap_or(0.0) * val_to_f64(&r).unwrap_or(0.0)),
+                BinaryOp::Sub => {
+                    num_value(val_to_f64(&l).unwrap_or(0.0) - val_to_f64(&r).unwrap_or(0.0))
+                }
+                BinaryOp::Mul => {
+                    num_value(val_to_f64(&l).unwrap_or(0.0) * val_to_f64(&r).unwrap_or(0.0))
+                }
                 BinaryOp::Div => {
                     let d = val_to_f64(&r).unwrap_or(0.0);
                     if d == 0.0 {

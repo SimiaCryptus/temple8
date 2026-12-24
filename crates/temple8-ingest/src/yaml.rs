@@ -32,12 +32,11 @@ impl DataSourcePlugin for YamlPlugin {
         }
 
         // Check for multi-document YAML stream
-        let docs: Vec<Value> = serde_saphyr::from_multiple(trimmed).map_err(|e| {
-            IngestError::Parse {
+        let docs: Vec<Value> =
+            serde_saphyr::from_multiple(trimmed).map_err(|e| IngestError::Parse {
                 format: "yaml".into(),
                 message: e.to_string(),
-            }
-        })?;
+            })?;
 
         let value = match docs.len() {
             0 => Value::Null,

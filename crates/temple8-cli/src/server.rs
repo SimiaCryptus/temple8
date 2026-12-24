@@ -92,7 +92,11 @@ async fn api_ingest(Json(req): Json<IngestPayload>) -> Response {
     let reg = InputRegistry::with_builtins();
     match reg.ingest_str(&req.content, req.source_label.as_deref(), &req.options) {
         Ok(ds) => Json(ds).into_response(),
-        Err(e) => (StatusCode::BAD_REQUEST, Json(json!({ "error": e.to_string() }))).into_response(),
+        Err(e) => (
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "error": e.to_string() })),
+        )
+            .into_response(),
     }
 }
 
@@ -107,7 +111,11 @@ async fn api_ingest_sqlite(Json(req): Json<SqlitePayload>) -> Response {
     let path = PathBuf::from(&req.db_path);
     match ingest_sqlite_query(&path, &req.query, req.name.as_deref()) {
         Ok(ds) => Json(ds).into_response(),
-        Err(e) => (StatusCode::BAD_REQUEST, Json(json!({ "error": e.to_string() }))).into_response(),
+        Err(e) => (
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "error": e.to_string() })),
+        )
+            .into_response(),
     }
 }
 
@@ -166,7 +174,11 @@ async fn api_render(Json(mut req): Json<RenderPayload>) -> Response {
     }
     match render_report(&req.template, &req.context, &req.options) {
         Ok(res) => Json(res).into_response(),
-        Err(e) => (StatusCode::BAD_REQUEST, Json(json!({ "error": e.to_string() }))).into_response(),
+        Err(e) => (
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "error": e.to_string() })),
+        )
+            .into_response(),
     }
 }
 
@@ -214,9 +226,9 @@ async fn serve_embedded_ui(uri: Uri) -> Response {
         return ([(header::CONTENT_TYPE, mime)], bytes).into_response();
     }
     (
-        StatusCode::OK,
+        StatusCode::SERVICE_UNAVAILABLE,
         [(header::CONTENT_TYPE, "text/plain; charset=utf-8")],
-        "Temple8 local API is running. Run `npm run build:server && cargo build` to embed the Web UI.",
+        "Temple8 local API is running, but the embedded Web UI is not built. Run `npm run build:server && cargo build` to embed it.",
     )
         .into_response()
 }

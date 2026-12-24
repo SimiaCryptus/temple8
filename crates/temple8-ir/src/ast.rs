@@ -1,5 +1,5 @@
 use serde::{Deserialize, Serialize};
-use temple8_core::{Dialect, Diagnostic, Span};
+use temple8_core::{Diagnostic, Dialect, Span};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct TemplateIr {

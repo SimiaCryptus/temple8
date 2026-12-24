@@ -4,7 +4,7 @@ pub mod outputs;
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use temple8_core::{DataContext, Dialect, Diagnostic, OutputFormat};
+use temple8_core::{DataContext, Diagnostic, Dialect, OutputFormat};
 use thiserror::Error;
 
 #[derive(Debug, Error)]

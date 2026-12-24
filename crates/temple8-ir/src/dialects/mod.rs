@@ -4,7 +4,7 @@ mod transform;
 
 use crate::ast::TemplateIr;
 use serde::{Deserialize, Serialize};
-use temple8_core::{Dialect, Diagnostic};
+use temple8_core::{Diagnostic, Dialect};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TranspileResult {

@@ -97,6 +97,10 @@ fn guess_mime(path: &str) -> &'static str {
         "image/png"
     } else if lower.ends_with(".wasm") {
         "application/wasm"
+    } else if lower.ends_with(".md") {
+        "text/markdown; charset=utf-8"
+    } else if lower.ends_with(".sh") {
+        "text/x-shellscript; charset=utf-8"
     } else if lower.ends_with(".woff2") {
         "font/woff2"
     } else if lower.ends_with(".ttf") {

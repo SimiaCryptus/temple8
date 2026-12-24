@@ -21,7 +21,11 @@ pub fn ingest_sqlite_query(
         .prepare(trimmed)
         .map_err(|e| IngestError::Sql(format!("prepare failed: {e}")))?;
 
-    let col_names: Vec<String> = stmt.column_names().into_iter().map(str::to_string).collect();
+    let col_names: Vec<String> = stmt
+        .column_names()
+        .into_iter()
+        .map(str::to_string)
+        .collect();
     let mut rows_out = Vec::new();
     let mut rows = stmt
         .query([])

@@ -1,8 +1,8 @@
 use crate::filter_ops::{apply_filter, val_to_f64, val_to_string};
 use crate::RenderError;
 use handlebars::{
-    Context, Handlebars, Helper, HelperDef, HelperResult, Output, RenderContext, RenderError as HbsErr,
-    ScopedJson,
+    Context, Handlebars, Helper, HelperDef, HelperResult, Output, RenderContext,
+    RenderError as HbsErr, ScopedJson,
 };
 use serde_json::Value;
 use temple8_core::Dialect;

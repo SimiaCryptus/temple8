@@ -366,11 +366,8 @@ fn check_expr(
                         }
                     }
                     PathSegment::Index(_) => {
-                        if let Some(items) = cur.items {
-                            cur = *items;
-                        } else {
-                            return None;
-                        }
+                        let items = cur.items?;
+                        cur = *items;
                     }
                 }
             }

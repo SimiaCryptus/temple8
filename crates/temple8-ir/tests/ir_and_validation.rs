@@ -97,9 +97,16 @@ let top = sales | where("revenue", ">=", 100) | sort_by("revenue") | reverse;
 }
 "#;
     let ir = parse_dialect(good, Dialect::Transform);
-    assert!(ir.diagnostics.is_empty(), "unexpected parse diagnostics: {:?}", ir.diagnostics);
+    assert!(
+        ir.diagnostics.is_empty(),
+        "unexpected parse diagnostics: {:?}",
+        ir.diagnostics
+    );
     let diags = validate_template_against_schema(&ir, &schema);
-    let errs: Vec<_> = diags.iter().filter(|d| d.severity == Severity::Error).collect();
+    let errs: Vec<_> = diags
+        .iter()
+        .filter(|d| d.severity == Severity::Error)
+        .collect();
     assert!(errs.is_empty(), "unexpected validation errors: {errs:?}");
 
     // Unknown field inside list comprehension is caught with typo suggestion
@@ -110,10 +117,19 @@ let top = sales | where("revenue", ">=", 100) | sort_by("revenue") | reverse;
         .iter()
         .find(|d| d.code == "T8-SCHEMA-UNDEF-FIELD")
         .expect("expected undef field error");
-    assert!(err.suggestion.as_deref().is_some_and(|s| s.contains("revenue")));
+    assert!(err
+        .suggestion
+        .as_deref()
+        .is_some_and(|s| s.contains("revenue")));
 
     // Offline synthesizer generates valid Transform DSL for JSON and CSV
-    for fmt in [OutputFormat::Json, OutputFormat::Yaml, OutputFormat::Csv, OutputFormat::Ndjson, OutputFormat::Toml] {
+    for fmt in [
+        OutputFormat::Json,
+        OutputFormat::Yaml,
+        OutputFormat::Csv,
+        OutputFormat::Ndjson,
+        OutputFormat::Toml,
+    ] {
         let synth = synthesize_starter_template(&schema, Dialect::Transform, fmt);
         let synth_ir = parse_dialect(&synth, Dialect::Transform);
         assert!(

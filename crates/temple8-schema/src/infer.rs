@@ -94,7 +94,10 @@ impl SchemaNode {
     }
 
     pub fn property(&self, name: &str) -> Option<&SchemaNode> {
-        self.properties.iter().find(|(k, _)| k == name).map(|(_, v)| v)
+        self.properties
+            .iter()
+            .find(|(k, _)| k == name)
+            .map(|(_, v)| v)
     }
 
     pub fn property_names(&self) -> Vec<&str> {
@@ -129,7 +132,10 @@ impl SchemaNode {
         }
 
         if let Some(fmt) = self.profile.semantic_format {
-            obj.insert("format".to_string(), Value::String(fmt.as_str().to_string()));
+            obj.insert(
+                "format".to_string(),
+                Value::String(fmt.as_str().to_string()),
+            );
         }
 
         if !self.properties.is_empty() {
@@ -255,7 +261,9 @@ impl NodeAcc {
                     self.all_items_flat_objects = !arr.is_empty();
                     self.saw_array_items = true;
                 }
-                let items_acc = self.items.get_or_insert_with(|| Box::new(NodeAcc::default()));
+                let items_acc = self
+                    .items
+                    .get_or_insert_with(|| Box::new(NodeAcc::default()));
                 for item in arr {
                     if let Value::Object(map) = item {
                         if map.values().any(|v| v.is_object() || v.is_array()) {
@@ -311,17 +319,18 @@ impl NodeAcc {
             None
         };
 
-        let mut top_values: Vec<TopValue> = if !self.str_counts.is_empty() && !self.str_overflow && self.str_counts.len() <= 24 {
-            let mut pairs: Vec<(String, usize)> = self.str_counts.into_iter().collect();
-            pairs.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
-            pairs
-                .into_iter()
-                .take(8)
-                .map(|(value, count)| TopValue { value, count })
-                .collect()
-        } else {
-            Vec::new()
-        };
+        let mut top_values: Vec<TopValue> =
+            if !self.str_counts.is_empty() && !self.str_overflow && self.str_counts.len() <= 24 {
+                let mut pairs: Vec<(String, usize)> = self.str_counts.into_iter().collect();
+                pairs.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+                pairs
+                    .into_iter()
+                    .take(8)
+                    .map(|(value, count)| TopValue { value, count })
+                    .collect()
+            } else {
+                Vec::new()
+            };
         if top_values.len() == self.count && self.count > 4 {
             // All unique identifiers — not categorical
             top_values.clear();
@@ -392,7 +401,10 @@ pub fn infer_context_schema(ctx: &DataContext) -> SchemaReport {
     for ds in &ctx.datasets {
         match &ds.value {
             Value::Array(arr) => {
-                sample_rows.insert(ds.name.clone(), Value::Array(arr.iter().take(3).cloned().collect()));
+                sample_rows.insert(
+                    ds.name.clone(),
+                    Value::Array(arr.iter().take(3).cloned().collect()),
+                );
             }
             other => {
                 sample_rows.insert(ds.name.clone(), other.clone());

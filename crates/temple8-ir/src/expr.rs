@@ -164,7 +164,11 @@ fn tokenize(input: &str) -> Result<Vec<Tok>, String> {
                     let c2 = bytes[i] as char;
                     if c2.is_ascii_digit() {
                         i += 1;
-                    } else if c2 == '.' && !is_float && i + 1 < bytes.len() && (bytes[i + 1] as char).is_ascii_digit() {
+                    } else if c2 == '.'
+                        && !is_float
+                        && i + 1 < bytes.len()
+                        && (bytes[i + 1] as char).is_ascii_digit()
+                    {
                         is_float = true;
                         i += 1;
                     } else {
@@ -352,7 +356,9 @@ impl ExprParser {
     }
 
     fn parse_unary(&mut self) -> Result<Expr, String> {
-        if matches!(self.peek(), Some(Tok::Bang)) || matches!(self.peek(), Some(Tok::Ident(s)) if s == "not") {
+        if matches!(self.peek(), Some(Tok::Bang))
+            || matches!(self.peek(), Some(Tok::Ident(s)) if s == "not")
+        {
             self.next();
             let operand = self.parse_unary()?;
             return Ok(Expr::Unary {
@@ -410,7 +416,9 @@ impl ExprParser {
                                     segments.push(PathSegment::Index(idx as usize))
                                 }
                                 other => {
-                                    return Err(format!("expected field name after '.', got {other:?}"))
+                                    return Err(format!(
+                                        "expected field name after '.', got {other:?}"
+                                    ))
                                 }
                             }
                         } else if matches!(self.peek(), Some(Tok::LBracket)) {
@@ -421,7 +429,9 @@ impl ExprParser {
                                 }
                                 Some(Tok::Str(field)) => segments.push(PathSegment::Field(field)),
                                 other => {
-                                    return Err(format!("expected index/key inside '[]', got {other:?}"))
+                                    return Err(format!(
+                                        "expected index/key inside '[]', got {other:?}"
+                                    ))
                                 }
                             }
                             if !matches!(self.next(), Some(Tok::RBracket)) {

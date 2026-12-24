@@ -8,10 +8,7 @@ pub fn apply_filter(name: &str, input: &Value, args: &[Value]) -> Value {
         "title" => Value::String(to_title_case(&val_to_string(input))),
         "trim" => Value::String(val_to_string(input).trim().to_string()),
         "truncate" => {
-            let max_len = args
-                .first()
-                .and_then(|v| v.as_u64())
-                .unwrap_or(80) as usize;
+            let max_len = args.first().and_then(|v| v.as_u64()).unwrap_or(80) as usize;
             let s = val_to_string(input);
             if s.chars().count() <= max_len {
                 Value::String(s)
@@ -27,7 +24,9 @@ pub fn apply_filter(name: &str, input: &Value, args: &[Value]) -> Value {
                 _ => false,
             };
             if is_empty {
-                args.first().cloned().unwrap_or(Value::String(String::new()))
+                args.first()
+                    .cloned()
+                    .unwrap_or(Value::String(String::new()))
             } else {
                 input.clone()
             }
@@ -49,10 +48,7 @@ pub fn apply_filter(name: &str, input: &Value, args: &[Value]) -> Value {
             Value::String(format_number_commas(f, decimals))
         }
         "currency" => {
-            let symbol = args
-                .first()
-                .and_then(|v| v.as_str())
-                .unwrap_or("$");
+            let symbol = args.first().and_then(|v| v.as_str()).unwrap_or("$");
             let f = val_to_f64(input).unwrap_or(0.0);
             if f < 0.0 {
                 Value::String(format!("-{symbol}{}", format_number_commas(-f, 2)))
@@ -157,9 +153,9 @@ pub fn apply_filter(name: &str, input: &Value, args: &[Value]) -> Value {
                 .unwrap_or(Value::Null)
         }
         "json" => Value::String(serde_json::to_string(input).unwrap_or_else(|_| "null".into())),
-        "json_pretty" => Value::String(
-            serde_json::to_string_pretty(input).unwrap_or_else(|_| "null".into()),
-        ),
+        "json_pretty" => {
+            Value::String(serde_json::to_string_pretty(input).unwrap_or_else(|_| "null".into()))
+        }
         "where" => filter_where(input, args),
         "pluck" => {
             let field = args.first().and_then(|v| v.as_str()).unwrap_or("");
@@ -210,10 +206,7 @@ pub fn apply_filter(name: &str, input: &Value, args: &[Value]) -> Value {
                     let mut buckets: std::collections::HashMap<String, Vec<Value>> =
                         std::collections::HashMap::new();
                     for item in a {
-                        let key = item
-                            .get(field)
-                            .map(val_to_string)
-                            .unwrap_or_default();
+                        let key = item.get(field).map(val_to_string).unwrap_or_default();
                         if !buckets.contains_key(&key) {
                             keys.push(key.clone());
                         }
@@ -428,7 +421,7 @@ fn omit_fields(
 ) -> serde_json::Map<String, Value> {
     let mut out = serde_json::Map::new();
     for (k, v) in m {
-        if !fields.iter().any(|f| *f == k.as_str()) {
+        if !fields.contains(&k.as_str()) {
             out.insert(k.clone(), v.clone());
         }
     }

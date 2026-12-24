@@ -116,7 +116,10 @@ impl InputRegistry {
         if trimmed.contains("<table") || trimmed.contains("<TABLE") {
             return self.resolve_plugin(Some("html-table"), None, content);
         }
-        if trimmed.lines().next().is_some_and(|l| l.contains(',') || l.contains('\t'))
+        if trimmed
+            .lines()
+            .next()
+            .is_some_and(|l| l.contains(',') || l.contains('\t'))
             && !trimmed.lines().next().is_some_and(|l| l.contains(": "))
         {
             return self.resolve_plugin(Some("csv"), None, content);
@@ -142,11 +145,7 @@ impl InputRegistry {
                 )
             })?;
         let mut ds = plugin.ingest_str(content, source_label, options)?;
-        let binding_name = options
-            .name
-            .as_deref()
-            .or(source_label)
-            .unwrap_or(&ds.name);
+        let binding_name = options.name.as_deref().or(source_label).unwrap_or(&ds.name);
         ds.name = sanitize_identifier(binding_name);
         Ok(ds)
     }
@@ -168,9 +167,8 @@ pub fn sniff_scalar(raw: &str, raw_strings: bool) -> serde_json::Value {
         _ => {}
     }
     // Preserve leading-zero numeric codes like "00421" as strings
-    let looks_like_leading_zero_code = trimmed.len() > 1
-        && trimmed.starts_with('0')
-        && trimmed.as_bytes()[1].is_ascii_digit();
+    let looks_like_leading_zero_code =
+        trimmed.len() > 1 && trimmed.starts_with('0') && trimmed.as_bytes()[1].is_ascii_digit();
     if !looks_like_leading_zero_code {
         if let Ok(i) = trimmed.parse::<i64>() {
             return serde_json::Value::from(i);

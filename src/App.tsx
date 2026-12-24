@@ -2,16 +2,21 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
   ArrowLeftRight,
+  BookOpen,
+  Download,
   ExternalLink,
   HelpCircle,
   Save,
+  Terminal,
   Upload,
 } from "lucide-react";
 import { AboutModal } from "./components/AboutModal";
 import { AgentDrawer } from "./components/AgentDrawer";
+import { CliAgentModal } from "./components/CliAgentModal";
 import { DataAndSchemaPanel } from "./components/DataAndSchemaPanel";
 import { PreviewPane } from "./components/PreviewPane";
 import { TemplateEditor } from "./components/TemplateEditor";
+import { createLogger } from "./logger";
 import { WindowsMenuButton, WorkspaceDesk, useWorkspace } from "./workspace/Workspace";
 import { LocalRustTemple8Client } from "./engine/localClient";
 import { SAMPLE_PRESETS } from "./engine/samples";
@@ -31,6 +36,12 @@ import {
 } from "./types";
 
 const THEMES = ["dark", "light", "synthwave", "nordic", "solarized"] as const;
+const log = createLogger("app");
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt(): Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+}
 
 export function App() {
   const [engine, setEngine] = useState<Temple8Engine | null>(null);
@@ -58,9 +69,42 @@ export function App() {
     }
   });
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [cliOpen, setCliOpen] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
 
   const insertSnippetRef = useRef<(snippet: string) => void>(() => {});
+  const docsMenuRef = useRef<HTMLDetailsElement | null>(null);
   const workspace = useWorkspace();
+
+  // PWA install prompt & Docs menu outside-click / Escape handling
+  useEffect(() => {
+    const onBeforeInstall = (e: Event) => {
+      e.preventDefault();
+      setInstallPrompt(e as BeforeInstallPromptEvent);
+    };
+    const onAppInstalled = () => setInstallPrompt(null);
+    const onDocClick = (e: MouseEvent) => {
+      const menu = docsMenuRef.current;
+      if (menu?.open && e.target instanceof Node && !menu.contains(e.target)) {
+        menu.open = false;
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && docsMenuRef.current?.open) {
+        docsMenuRef.current.open = false;
+      }
+    };
+    window.addEventListener("beforeinstallprompt", onBeforeInstall);
+    window.addEventListener("appinstalled", onAppInstalled);
+    document.addEventListener("click", onDocClick);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", onBeforeInstall);
+      window.removeEventListener("appinstalled", onAppInstalled);
+      document.removeEventListener("click", onDocClick);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
 
   // Apply theme
   useEffect(() => {
@@ -122,7 +166,7 @@ export function App() {
           });
           loaded.push(ds);
         } catch (e) {
-          console.error("Sample ingest failed:", e);
+          log.error("Sample ingest failed", e);
         }
       }
       if (!cancelled) {
@@ -146,7 +190,7 @@ export function App() {
       .then((rep) => {
         if (!cancelled) setSchema(rep);
       })
-      .catch((e) => console.error("Infer failed:", e));
+      .catch((e) => log.error("Schema inference failed", e));
     return () => {
       cancelled = true;
     };
@@ -442,6 +486,103 @@ export function App() {
 
           <WindowsMenuButton controller={workspace} />
 
+          <button
+            type="button"
+            onClick={() => setCliOpen(true)}
+            aria-haspopup="dialog"
+            title="Native CLI, HTTP/SSE API & AI agent onboarding"
+            className="flex items-center gap-1 px-2 py-1 rounded border cursor-pointer"
+            style={{
+              borderColor: "var(--color-border)",
+              background: "var(--color-surface-2)",
+            }}
+          >
+            <Terminal className="w-3.5 h-3.5" style={{ color: "var(--color-success)" }} />
+            <span>CLI / Agent</span>
+          </button>
+
+          <details ref={docsMenuRef} className="docs-menu">
+            <summary
+              title="Agent onboarding, CLI, model, format & security docs (HTML & raw Markdown)"
+              className="flex items-center gap-1 px-2 py-1 rounded border cursor-pointer"
+              style={{
+                borderColor: "var(--color-border)",
+                background: "var(--color-surface-2)",
+              }}
+            >
+              <BookOpen className="w-3.5 h-3.5" style={{ color: "var(--color-brand)" }} />
+              <span>Docs</span>
+            </summary>
+            <nav className="docs-dropdown" aria-label="Documentation">
+              <a href="./onboarding.html" target="_blank" rel="noopener noreferrer">
+                Agent Onboarding
+              </a>
+              <a href="./cli.html" target="_blank" rel="noopener noreferrer">
+                CLI &amp; HTTP API
+              </a>
+              <a href="./model.html" target="_blank" rel="noopener noreferrer">
+                Model &amp; Algorithm
+              </a>
+              <a href="./format.html" target="_blank" rel="noopener noreferrer">
+                Formats &amp; 42 Filters
+              </a>
+              <a href="./architecture.html" target="_blank" rel="noopener noreferrer">
+                Architecture
+              </a>
+              <a href="./security.html" target="_blank" rel="noopener noreferrer">
+                Security &amp; Privacy
+              </a>
+              <hr />
+              <a
+                href="./onboarding.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="docs-raw-link"
+              >
+                Raw onboarding.md ↗
+              </a>
+              <a
+                href="./cli.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="docs-raw-link"
+              >
+                Raw cli.md ↗
+              </a>
+              <a
+                href="./format.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="docs-raw-link"
+              >
+                Raw format.md ↗
+              </a>
+              <a href="./install.sh" download="install.sh" className="docs-raw-link">
+                Download install.sh ⬇
+              </a>
+            </nav>
+          </details>
+
+          {installPrompt && (
+            <button
+              type="button"
+              onClick={() => {
+                void installPrompt.prompt();
+                void installPrompt.userChoice.finally(() => setInstallPrompt(null));
+              }}
+              title="Install Temple8 Studio as an offline app"
+              className="flex items-center gap-1 px-2 py-1 rounded border cursor-pointer"
+              style={{
+                borderColor: "var(--color-brand)",
+                color: "var(--color-brand)",
+                background: "var(--color-surface-2)",
+              }}
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Install</span>
+            </button>
+          )}
+
           <span
             className="px-2 py-1 rounded text-[11px]"
             style={{
@@ -588,6 +729,14 @@ export function App() {
             </div>
           ),
         }}
+      />
+
+      <CliAgentModal
+        open={cliOpen}
+        onClose={() => setCliOpen(false)}
+        dialect={dialect}
+        outputFormat={outputFormat}
+        primaryDatasetName={datasets[0]?.name}
       />
 
       <AboutModal

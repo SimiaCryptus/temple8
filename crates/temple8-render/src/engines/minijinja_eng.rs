@@ -34,10 +34,12 @@ pub fn render(template: &str, binding: &Value) -> Result<String, RenderError> {
             dialect: Dialect::Jinja,
             message: e.to_string(),
         })?;
-    let tmpl = env.get_template("report").map_err(|e| RenderError::Engine {
-        dialect: Dialect::Jinja,
-        message: e.to_string(),
-    })?;
+    let tmpl = env
+        .get_template("report")
+        .map_err(|e| RenderError::Engine {
+            dialect: Dialect::Jinja,
+            message: e.to_string(),
+        })?;
     tmpl.render(binding).map_err(|e| RenderError::Engine {
         dialect: Dialect::Jinja,
         message: e.to_string(),

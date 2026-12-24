@@ -28,32 +28,58 @@ interface Temple8WasmExports {
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
+function buildWasmImports(): WebAssembly.Imports {
+  const noopProxy = new Proxy<Record<string, (...args: unknown[]) => unknown>>(
+    {},
+    {
+      get() {
+        return () => 0;
+      },
+    },
+  );
+  return {
+    __wbindgen_placeholder__: noopProxy,
+    __wbindgen_externref_xform__: noopProxy,
+  };
+}
+
 export class WasmTemple8Client implements Temple8Engine {
   readonly mode = "wasm-pwa" as const;
   private exportsPromise: Promise<Temple8WasmExports>;
 
-  constructor(wasmUrl = "./temple8.wasm") {
-    this.exportsPromise = this.load(wasmUrl);
+  constructor(wasmUrlOrPromise: string | Promise<Temple8WasmExports> = "./temple8.wasm") {
+    this.exportsPromise =
+      typeof wasmUrlOrPromise === "string"
+        ? WasmTemple8Client.loadExports(wasmUrlOrPromise)
+        : wasmUrlOrPromise;
   }
 
-  private async load(wasmUrl: string): Promise<Temple8WasmExports> {
+  /** Node.js / Vitest / Worker loader from raw WASM bytes for parity tests. */
+  static fromBytes(bytes: BufferSource): WasmTemple8Client {
+    const promise = WebAssembly.instantiate(bytes, buildWasmImports()).then(
+      ({ instance }) => instance.exports as unknown as Temple8WasmExports,
+    );
+    return new WasmTemple8Client(promise);
+  }
+
+  private static async loadExports(wasmUrl: string): Promise<Temple8WasmExports> {
     const resp = await fetch(wasmUrl);
     if (!resp.ok) {
       throw new Error(`Failed to fetch ${wasmUrl}: HTTP ${resp.status}`);
     }
-    const bytes = await resp.arrayBuffer();
-    const noopProxy = new Proxy<Record<string, (...args: unknown[]) => unknown>>(
-      {},
-      {
-        get() {
-          return () => 0;
-        },
-      },
-    );
-    const { instance } = await WebAssembly.instantiate(bytes, {
-      __wbindgen_placeholder__: noopProxy,
-      __wbindgen_externref_xform__: noopProxy,
-    });
+    const imports = buildWasmImports();
+    let instance: WebAssembly.Instance;
+    if (typeof WebAssembly.instantiateStreaming === "function") {
+      try {
+        ({ instance } = await WebAssembly.instantiateStreaming(resp.clone(), imports));
+      } catch {
+        const bytes = await resp.arrayBuffer();
+        ({ instance } = await WebAssembly.instantiate(bytes, imports));
+      }
+    } else {
+      const bytes = await resp.arrayBuffer();
+      ({ instance } = await WebAssembly.instantiate(bytes, imports));
+    }
     return instance.exports as unknown as Temple8WasmExports;
   }
 
