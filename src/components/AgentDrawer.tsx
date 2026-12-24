@@ -110,9 +110,8 @@ export function AgentDrawer({
 
   return (
     <div
-      className="border-t p-2.5 text-xs space-y-2"
+      className="h-full overflow-auto p-2.5 text-xs space-y-2 min-w-0 min-h-0"
       style={{
-        borderColor: "var(--color-border)",
         background: "var(--color-surface-1)",
       }}
     >

@@ -61,6 +61,8 @@ export function PreviewPane({
 }: PreviewPaneProps) {
   const [tab, setTab] = useState<"rendered" | "raw">("rendered");
   const [copied, setCopied] = useState(false);
+  const renderedTabRef = useRef<HTMLButtonElement | null>(null);
+  const rawTabRef = useRef<HTMLButtonElement | null>(null);
   const mdContainerRef = useRef<HTMLDivElement | null>(null);
   const mdViewRef = useRef<{ update: (s: string) => Promise<void>; destroy: () => void } | null>(
     null,
@@ -157,20 +159,46 @@ export function PreviewPane({
     URL.revokeObjectURL(url);
   };
 
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    const order: readonly ("rendered" | "raw")[] = ["rendered", "raw"];
+    const idx = order.indexOf(tab);
+    let nextIdx = idx;
+    if (e.key === "ArrowRight") nextIdx = (idx + 1) % order.length;
+    else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + order.length) % order.length;
+    else if (e.key === "Home") nextIdx = 0;
+    else if (e.key === "End") nextIdx = order.length - 1;
+    else return;
+    e.preventDefault();
+    const next = order[nextIdx];
+    setTab(next);
+    (next === "rendered" ? renderedTabRef : rawTabRef).current?.focus();
+  };
+
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full min-w-0 min-h-0">
       <div
-        className="flex items-center justify-between px-3 py-2 border-b text-xs"
+        className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b text-xs shrink-0"
         style={{
           borderColor: "var(--color-border)",
           background: "var(--color-surface-1)",
         }}
       >
-        <div className="flex items-center gap-1">
+        <div
+          className="flex items-center gap-1 overflow-x-auto"
+          role="tablist"
+          aria-label="Preview mode"
+        >
           <button
+            ref={renderedTabRef}
+            id="preview-tab-rendered"
             type="button"
+            role="tab"
+            aria-selected={tab === "rendered"}
+            aria-controls="preview-tabpanel"
+            tabIndex={tab === "rendered" ? 0 : -1}
             onClick={() => setTab("rendered")}
-            className="flex items-center gap-1 px-2.5 py-1 rounded cursor-pointer"
+            onKeyDown={handleTabKeyDown}
+            className="flex items-center gap-1 px-2.5 py-1 rounded cursor-pointer whitespace-nowrap"
             style={{
               background: tab === "rendered" ? "var(--color-brand)" : "transparent",
               color: tab === "rendered" ? "var(--color-on-accent)" : "var(--color-text-muted)",
@@ -180,9 +208,16 @@ export function PreviewPane({
             Rendered ({outputFormat})
           </button>
           <button
+            ref={rawTabRef}
+            id="preview-tab-raw"
             type="button"
+            role="tab"
+            aria-selected={tab === "raw"}
+            aria-controls="preview-tabpanel"
+            tabIndex={tab === "raw" ? 0 : -1}
             onClick={() => setTab("raw")}
-            className="flex items-center gap-1 px-2.5 py-1 rounded cursor-pointer"
+            onKeyDown={handleTabKeyDown}
+            className="flex items-center gap-1 px-2.5 py-1 rounded cursor-pointer whitespace-nowrap"
             style={{
               background: tab === "raw" ? "var(--color-brand)" : "transparent",
               color: tab === "raw" ? "var(--color-on-accent)" : "var(--color-text-muted)",
@@ -220,7 +255,13 @@ export function PreviewPane({
         </div>
       </div>
 
-      <div className="flex-1 overflow-auto p-4" style={{ background: "var(--color-canvas)" }}>
+      <div
+        id="preview-tabpanel"
+        role="tabpanel"
+        aria-labelledby={tab === "rendered" ? "preview-tab-rendered" : "preview-tab-raw"}
+        className="flex-1 min-w-0 min-h-0 overflow-auto p-4"
+        style={{ background: "var(--color-canvas)" }}
+      >
         {renderError ? (
           <div
             className="p-3 rounded border text-xs font-mono whitespace-pre-wrap"

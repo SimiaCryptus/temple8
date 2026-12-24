@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   ChevronDown,
   ChevronRight,
@@ -39,6 +39,24 @@ export function DataAndSchemaPanel({
   const [sqlDbPath, setSqlDbPath] = useState("");
   const [sqlQuery, setSqlQuery] = useState("SELECT * FROM sqlite_master LIMIT 20");
   const [addErr, setAddErr] = useState<string | null>(null);
+  const pasteTabRef = useRef<HTMLButtonElement | null>(null);
+  const sqliteTabRef = useRef<HTMLButtonElement | null>(null);
+
+  const handleAddModeKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (!canRunNativeSql) return;
+    const modes: readonly ("paste" | "sqlite")[] = ["paste", "sqlite"];
+    const idx = modes.indexOf(addMode);
+    let nextIdx = idx;
+    if (e.key === "ArrowRight") nextIdx = (idx + 1) % modes.length;
+    else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + modes.length) % modes.length;
+    else if (e.key === "Home") nextIdx = 0;
+    else if (e.key === "End") nextIdx = modes.length - 1;
+    else return;
+    e.preventDefault();
+    const next = modes[nextIdx];
+    setAddMode(next);
+    (next === "paste" ? pasteTabRef : sqliteTabRef).current?.focus();
+  };
 
   const handleFiles = async (files: FileList | null) => {
     if (!files) return;
@@ -84,9 +102,8 @@ export function DataAndSchemaPanel({
 
   return (
     <div
-      className="flex flex-col h-full border-r overflow-hidden"
+      className="flex flex-col h-full min-w-0 min-h-0 overflow-hidden"
       style={{
-        borderColor: "var(--color-border)",
         background: "var(--color-surface-1)",
       }}
     >
@@ -139,10 +156,17 @@ export function DataAndSchemaPanel({
             background: "var(--color-surface-2)",
           }}
         >
-          <div className="flex gap-1">
+          <div className="flex gap-1" role="tablist" aria-label="Ingestion source mode">
             <button
+              ref={pasteTabRef}
+              id="add-source-tab-paste"
               type="button"
+              role="tab"
+              aria-selected={addMode === "paste"}
+              aria-controls="add-source-tabpanel"
+              tabIndex={addMode === "paste" ? 0 : -1}
               onClick={() => setAddMode("paste")}
+              onKeyDown={handleAddModeKeyDown}
               className="px-2 py-0.5 rounded cursor-pointer"
               style={{
                 background: addMode === "paste" ? "var(--color-brand)" : "transparent",
@@ -153,8 +177,15 @@ export function DataAndSchemaPanel({
             </button>
             {canRunNativeSql && (
               <button
+                ref={sqliteTabRef}
+                id="add-source-tab-sqlite"
                 type="button"
+                role="tab"
+                aria-selected={addMode === "sqlite"}
+                aria-controls="add-source-tabpanel"
+                tabIndex={addMode === "sqlite" ? 0 : -1}
                 onClick={() => setAddMode("sqlite")}
+                onKeyDown={handleAddModeKeyDown}
                 className="px-2 py-0.5 rounded cursor-pointer"
                 style={{
                   background: addMode === "sqlite" ? "var(--color-brand)" : "transparent",
@@ -167,6 +198,14 @@ export function DataAndSchemaPanel({
             )}
           </div>
 
+          <div
+            id="add-source-tabpanel"
+            role="tabpanel"
+            aria-labelledby={
+              addMode === "sqlite" ? "add-source-tab-sqlite" : "add-source-tab-paste"
+            }
+            className="space-y-2"
+          >
           <div className="flex gap-1.5">
             <input
               value={pasteName}
@@ -221,6 +260,7 @@ export function DataAndSchemaPanel({
               style={{ borderColor: "var(--color-border)" }}
             />
           )}
+          </div>
 
           {addErr && (
             <div style={{ color: "var(--color-danger)" }}>{addErr}</div>

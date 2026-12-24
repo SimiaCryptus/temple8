@@ -12,6 +12,7 @@ import { AgentDrawer } from "./components/AgentDrawer";
 import { DataAndSchemaPanel } from "./components/DataAndSchemaPanel";
 import { PreviewPane } from "./components/PreviewPane";
 import { TemplateEditor } from "./components/TemplateEditor";
+import { WindowsMenuButton, WorkspaceDesk, useWorkspace } from "./workspace/Workspace";
 import { LocalRustTemple8Client } from "./engine/localClient";
 import { SAMPLE_PRESETS } from "./engine/samples";
 import { WasmTemple8Client } from "./engine/wasmClient";
@@ -49,17 +50,26 @@ export function App() {
   const [renderResult, setRenderResult] = useState<RenderResult | null>(null);
   const [renderError, setRenderError] = useState<string | null>(null);
 
-  const [theme, setTheme] = useState<string>(
-    () => localStorage.getItem("temple8:theme") || "dark",
-  );
+  const [theme, setTheme] = useState<string>(() => {
+    try {
+      return localStorage.getItem("temple8:theme") || "dark";
+    } catch {
+      return "dark";
+    }
+  });
   const [aboutOpen, setAboutOpen] = useState(false);
 
   const insertSnippetRef = useRef<(snippet: string) => void>(() => {});
+  const workspace = useWorkspace();
 
   // Apply theme
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("temple8:theme", theme);
+    try {
+      localStorage.setItem("temple8:theme", theme);
+    } catch {
+      // ignore storage errors
+    }
   }, [theme]);
 
   // Boot dual-mode engine (Server mode -> LocalRustClient, PWA -> probe local host else WasmClient)
@@ -293,16 +303,16 @@ export function App() {
   const warnCount = diagnostics.filter((d) => d.severity === "warning").length;
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden">
+    <div className="app-shell">
       {/* Top Navigation Bar */}
       <header
-        className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b text-xs shrink-0"
+        className="topbar flex flex-wrap items-center justify-between gap-2 py-2 border-b text-xs shrink-0"
         style={{
           borderColor: "var(--color-border)",
           background: "var(--color-surface-1)",
         }}
       >
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           <img src="./favicon.svg" alt="Temple8" className="w-6 h-6" />
           <span className="font-bold text-sm tracking-tight">Temple8</span>
           <a
@@ -361,7 +371,7 @@ export function App() {
           </label>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {/* Dialect Swap */}
           <label className="flex items-center gap-1">
             <ArrowLeftRight className="w-3.5 h-3.5" style={{ color: "var(--color-brand)" }} />
@@ -430,6 +440,8 @@ export function App() {
             ))}
           </select>
 
+          <WindowsMenuButton controller={workspace} />
+
           <span
             className="px-2 py-1 rounded text-[11px]"
             style={{
@@ -455,43 +467,12 @@ export function App() {
         </div>
       </header>
 
-      {/* Main 3-Pane Studio */}
-      <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0 overflow-hidden">
-        {/* Left: Data Sources + Schema Explorer */}
-        <section className="lg:col-span-3 min-h-0 overflow-hidden">
-          <DataAndSchemaPanel
-            datasets={datasets}
-            schema={schema}
-            dialect={dialect}
-            canRunNativeSql={Boolean(engine?.ingestSqlite)}
-            onAddRawSource={handleAddRawSource}
-            onAddSqliteQuery={handleAddSqliteQuery}
-            onRemoveDataset={(name) =>
-              setDatasets((prev) => prev.filter((d) => d.name !== name))
-            }
-            onInsertSnippet={(s) => insertSnippetRef.current(s)}
-          />
-        </section>
-
-        {/* Center: Monaco Editor + Diagnostics + Agent Drawer */}
-        <section
-          className="lg:col-span-5 flex flex-col min-h-0 border-r overflow-hidden"
-          style={{ borderColor: "var(--color-border)" }}
-        >
-          <div
-            className="flex items-center justify-between px-3 py-1.5 border-b text-xs"
-            style={{
-              borderColor: "var(--color-border)",
-              background: "var(--color-surface-1)",
-            }}
-          >
-            <input
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className="font-semibold bg-transparent border-none outline-none flex-1 mr-2"
-              aria-label="Report title"
-            />
-            <div className="flex items-center gap-2 text-[11px]">
+      {/* Tier 3 Multi-Panel Dockable Workspace */}
+      <WorkspaceDesk
+        controller={workspace}
+        panelBadges={{
+          editor: (
+            <>
               <span
                 style={{
                   color: errorCount > 0 ? "var(--color-danger)" : "var(--color-success)",
@@ -506,51 +487,92 @@ export function App() {
               >
                 {warnCount} warnings
               </span>
-            </div>
-          </div>
-
-          {portabilityNotes.length > 0 && (
-            <div
-              className="px-3 py-1.5 border-b text-[11px] flex items-center justify-between gap-2"
-              style={{
-                borderColor: "var(--color-warning)",
-                background: "var(--color-surface-2)",
-                color: "var(--color-warning)",
-              }}
-            >
-              <span className="flex items-center gap-1.5 truncate">
-                <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                Dialect swap note: {portabilityNotes[0].message}
-                {portabilityNotes.length > 1
-                  ? ` (+${portabilityNotes.length - 1} more)`
-                  : ""}
-              </span>
-              <button
-                type="button"
-                onClick={() => setPortabilityNotes([])}
-                className="underline cursor-pointer shrink-0"
-              >
-                Dismiss
-              </button>
-            </div>
-          )}
-
-          <div className="flex-1 min-h-0">
-            <TemplateEditor
-              value={template}
-              onChange={setTemplate}
-              dialect={dialect}
-              theme={theme}
-              diagnostics={diagnostics}
+            </>
+          ),
+        }}
+        panels={{
+          data: (
+            <DataAndSchemaPanel
+              datasets={datasets}
               schema={schema}
-              filters={filters}
-              onRegisterInsert={(fn) => {
-                insertSnippetRef.current = fn;
-              }}
+              dialect={dialect}
+              canRunNativeSql={Boolean(engine?.ingestSqlite)}
+              onAddRawSource={handleAddRawSource}
+              onAddSqliteQuery={handleAddSqliteQuery}
+              onRemoveDataset={(name) =>
+                setDatasets((prev) => prev.filter((d) => d.name !== name))
+              }
+              onInsertSnippet={(s) => insertSnippetRef.current(s)}
             />
-          </div>
+          ),
+          editor: (
+            <div className="flex flex-col flex-1 min-w-0 min-h-0 overflow-hidden">
+              <div
+                className="flex items-center justify-between px-3 py-1.5 border-b text-xs shrink-0"
+                style={{
+                  borderColor: "var(--color-border)",
+                  background: "var(--color-surface-1)",
+                }}
+              >
+                <input
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  className="font-semibold bg-transparent border-none outline-none flex-1 min-w-0 mr-2"
+                  aria-label="Report title"
+                />
+              </div>
 
-          {engine && (
+              {portabilityNotes.length > 0 && (
+                <div
+                  className="px-3 py-1.5 border-b text-[11px] flex items-center justify-between gap-2 shrink-0"
+                  style={{
+                    borderColor: "var(--color-warning)",
+                    background: "var(--color-surface-2)",
+                    color: "var(--color-warning)",
+                  }}
+                >
+                  <span className="flex items-center gap-1.5 truncate">
+                    <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                    Dialect swap note: {portabilityNotes[0].message}
+                    {portabilityNotes.length > 1
+                      ? ` (+${portabilityNotes.length - 1} more)`
+                      : ""}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setPortabilityNotes([])}
+                    className="underline cursor-pointer shrink-0"
+                  >
+                    Dismiss
+                  </button>
+                </div>
+              )}
+
+              <div className="flex-1 min-w-0 min-h-0">
+                <TemplateEditor
+                  value={template}
+                  onChange={setTemplate}
+                  dialect={dialect}
+                  theme={theme}
+                  diagnostics={diagnostics}
+                  schema={schema}
+                  filters={filters}
+                  onRegisterInsert={(fn) => {
+                    insertSnippetRef.current = fn;
+                  }}
+                />
+              </div>
+            </div>
+          ),
+          preview: (
+            <PreviewPane
+              result={renderResult}
+              renderError={renderError}
+              outputFormat={outputFormat}
+              title={title}
+            />
+          ),
+          agent: engine ? (
             <AgentDrawer
               engine={engine}
               providers={providers}
@@ -560,19 +582,13 @@ export function App() {
               currentTemplate={template}
               onApplyTemplate={(next) => setTemplate(next)}
             />
-          )}
-        </section>
-
-        {/* Right: Live Markdown2 / HTML Preview */}
-        <section className="lg:col-span-4 min-h-0 overflow-hidden">
-          <PreviewPane
-            result={renderResult}
-            renderError={renderError}
-            outputFormat={outputFormat}
-            title={title}
-          />
-        </section>
-      </main>
+          ) : (
+            <div className="p-3 text-xs" style={{ color: "var(--color-text-muted)" }}>
+              Initializing Temple8 engine...
+            </div>
+          ),
+        }}
+      />
 
       <AboutModal
         open={aboutOpen}
