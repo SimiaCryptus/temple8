@@ -1,22 +1,22 @@
 WEBVTT
 
 1
-00:00:03.343 --> 00:00:11.263
+00:00:03.430 --> 00:00:11.350
 Temple8 decouples your report from any single template language using its portable intermediate representation, t8ir.
 
 2
-00:00:11.737 --> 00:00:21.737
+00:00:11.817 --> 00:00:21.817
 Watch as we switch the dialect from Jinja2 to Handlebars. Temple8 transpiles the template live and re-renders the exact same Markdown2 report.
 
 3
-00:00:22.728 --> 00:00:28.488
+00:00:22.906 --> 00:00:28.666
 Switching to Liquid updates filters and loops automatically while preserving identical output.
 
 4
-00:00:29.499 --> 00:00:38.939
+00:00:29.754 --> 00:00:39.194
 If a target dialect like Mustache does not support filters, Temple8 surfaces an explicit portability warning instead of silently dropping logic.
 
 5
-00:00:39.949 --> 00:00:48.269
+00:00:40.279 --> 00:00:48.599
 Finally, switch between rendered Markdown2, Raw Source, standalone HTML preview, and color themes at any time.
 

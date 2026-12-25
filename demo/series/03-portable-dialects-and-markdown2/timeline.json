@@ -3,8 +3,8 @@
   "slug": "03-portable-dialects-and-markdown2",
   "title": "Episode 3 — Portable Template Dialects & Live Outputs",
   "projectName": "Temple8",
-  "generatedAt": "2026-12-21T20:39:44.163Z",
-  "clockOriginEpochMs": 1797885525974,
+  "generatedAt": "2026-12-25T14:34:03.711Z",
+  "clockOriginEpochMs": 1798209183599,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 53560,
-    "rawVideoDurationMs": 53040
+    "durationMs": 53960,
+    "rawVideoDurationMs": 53440
   },
   "segments": {
     "introSplash": {
-      "startMs": 3,
-      "endMs": 2470,
-      "durationMs": 2467,
+      "startMs": 2,
+      "endMs": 2468,
+      "durationMs": 2466,
       "label": "Portable Template IR & Outputs"
     },
     "gameplay": {
-      "startMs": 2470,
-      "endMs": 49237,
-      "durationMs": 46767,
+      "startMs": 2468,
+      "endMs": 49649,
+      "durationMs": 47181,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 49237,
-      "endMs": 53102,
-      "durationMs": 3865,
+      "startMs": 49649,
+      "endMs": 53542,
+      "durationMs": 3893,
       "label": "Explore Temple8 · Agentic Data Report Studio"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: Live Jinja2 -> Handlebars -> Liquid -> Mustache swapping and output modes",
         "status": "passed",
         "startMs": 0,
-        "endMs": 53103,
-        "durationMs": 53161
+        "endMs": 53543,
+        "durationMs": 53629
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Portable Template IR & Outputs",
-      "startMs": 3,
-      "endMs": 2470,
+      "startMs": 2,
+      "endMs": 2468,
       "box": {
         "x": 168.4,
         "y": 313.7,
@@ -65,17 +65,21 @@
         "badge": "Episode 3",
         "title": "Portable Template IR & Outputs",
         "subtitle": "Swap between Jinja2, Handlebars, Liquid, and Mustache at will with live Markdown2 and HTML previews.",
-        "commands": ["Jinja2 ⇄ Handlebars ⇄ Liquid", "Portability Warnings", "Markdown2 & HTML"],
+        "commands": [
+          "Jinja2 ⇄ Handlebars ⇄ Liquid",
+          "Portability Warnings",
+          "Markdown2 & HTML"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2467
+      "durationMs": 2466
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3343,
-      "endMs": 11263,
+      "startMs": 3430,
+      "endMs": 11350,
       "durationMs": 7920,
       "data": {
         "cueIndex": 1,
@@ -88,8 +92,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 11737,
-      "endMs": 21737,
+      "startMs": 11817,
+      "endMs": 21817,
       "durationMs": 10000,
       "data": {
         "cueIndex": 2,
@@ -102,21 +106,21 @@
     {
       "kind": "select",
       "label": "Template dialect",
-      "startMs": 11737,
-      "endMs": 12829,
+      "startMs": 11817,
+      "endMs": 12930,
       "point": {
-        "x": 896,
-        "y": 21.5,
-        "normX": 0.6222,
-        "normY": 0.0215
+        "x": 113.5,
+        "y": 56.5,
+        "normX": 0.0788,
+        "normY": 0.0565
       },
       "box": {
-        "x": 812.5,
-        "y": 8,
+        "x": 30,
+        "y": 43,
         "width": 167,
         "height": 27,
-        "normX": 0.5642,
-        "normY": 0.008,
+        "normX": 0.0208,
+        "normY": 0.043,
         "normWidth": 0.116,
         "normHeight": 0.027
       },
@@ -130,21 +134,21 @@
         "value": "handlebars"
       },
       "id": 4,
-      "durationMs": 1092
+      "durationMs": 1113
     },
     {
       "kind": "marker",
       "label": "dialect-handlebars",
-      "startMs": 22199,
-      "endMs": 22199,
+      "startMs": 22289,
+      "endMs": 22289,
       "id": 5,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "dialect-handlebars",
-      "startMs": 22209,
-      "endMs": 22728,
+      "startMs": 22304,
+      "endMs": 22906,
       "data": {
         "slug": "dialect-handlebars",
         "narrative": "Live Jinja2-to-Handlebars transpilation with identical Markdown2 output.",
@@ -152,13 +156,13 @@
         "index": 1
       },
       "id": 6,
-      "durationMs": 519
+      "durationMs": 602
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 22728,
-      "endMs": 28488,
+      "startMs": 22906,
+      "endMs": 28666,
       "durationMs": 5760,
       "data": {
         "cueIndex": 3,
@@ -171,21 +175,21 @@
     {
       "kind": "select",
       "label": "Template dialect",
-      "startMs": 22728,
-      "endMs": 23800,
+      "startMs": 22906,
+      "endMs": 24034,
       "point": {
-        "x": 896,
-        "y": 21.5,
-        "normX": 0.6222,
-        "normY": 0.0215
+        "x": 113.5,
+        "y": 56.5,
+        "normX": 0.0788,
+        "normY": 0.0565
       },
       "box": {
-        "x": 812.5,
-        "y": 8,
+        "x": 30,
+        "y": 43,
         "width": 167,
         "height": 27,
-        "normX": 0.5642,
-        "normY": 0.008,
+        "normX": 0.0208,
+        "normY": 0.043,
         "normWidth": 0.116,
         "normHeight": 0.027
       },
@@ -199,21 +203,21 @@
         "value": "liquid"
       },
       "id": 8,
-      "durationMs": 1072
+      "durationMs": 1128
     },
     {
       "kind": "marker",
       "label": "dialect-liquid",
-      "startMs": 28953,
-      "endMs": 28953,
+      "startMs": 29131,
+      "endMs": 29131,
       "id": 9,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "dialect-liquid",
-      "startMs": 28962,
-      "endMs": 29499,
+      "startMs": 29142,
+      "endMs": 29754,
       "data": {
         "slug": "dialect-liquid",
         "narrative": "Transpiled to Liquid syntax while preserving all portable filter outputs.",
@@ -221,13 +225,13 @@
         "index": 2
       },
       "id": 10,
-      "durationMs": 537
+      "durationMs": 612
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 29499,
-      "endMs": 38939,
+      "startMs": 29754,
+      "endMs": 39194,
       "durationMs": 9440,
       "data": {
         "cueIndex": 4,
@@ -240,21 +244,21 @@
     {
       "kind": "select",
       "label": "Template dialect",
-      "startMs": 29499,
-      "endMs": 30576,
+      "startMs": 29754,
+      "endMs": 30891,
       "point": {
-        "x": 896,
-        "y": 21.5,
-        "normX": 0.6222,
-        "normY": 0.0215
+        "x": 113.5,
+        "y": 56.5,
+        "normX": 0.0788,
+        "normY": 0.0565
       },
       "box": {
-        "x": 812.5,
-        "y": 8,
+        "x": 30,
+        "y": 43,
         "width": 167,
         "height": 27,
-        "normX": 0.5642,
-        "normY": 0.008,
+        "normX": 0.0208,
+        "normY": 0.043,
         "normWidth": 0.116,
         "normHeight": 0.027
       },
@@ -268,21 +272,21 @@
         "value": "mustache"
       },
       "id": 12,
-      "durationMs": 1077
+      "durationMs": 1137
     },
     {
       "kind": "marker",
       "label": "dialect-mustache-warning",
-      "startMs": 39408,
-      "endMs": 39408,
+      "startMs": 39661,
+      "endMs": 39661,
       "id": 13,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "dialect-mustache-warning",
-      "startMs": 39416,
-      "endMs": 39949,
+      "startMs": 39677,
+      "endMs": 40279,
       "data": {
         "slug": "dialect-mustache-warning",
         "narrative": "Explicit Portability Report banner flagging Mustache filter limitations.",
@@ -290,13 +294,13 @@
         "index": 3
       },
       "id": 14,
-      "durationMs": 533
+      "durationMs": 602
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 39949,
-      "endMs": 48269,
+      "startMs": 40279,
+      "endMs": 48599,
       "durationMs": 8320,
       "data": {
         "cueIndex": 5,
@@ -309,21 +313,21 @@
     {
       "kind": "select",
       "label": "Template dialect",
-      "startMs": 39949,
-      "endMs": 41026,
+      "startMs": 40279,
+      "endMs": 41409,
       "point": {
-        "x": 896,
-        "y": 21.5,
-        "normX": 0.6222,
-        "normY": 0.0215
+        "x": 113.5,
+        "y": 56.5,
+        "normX": 0.0788,
+        "normY": 0.0565
       },
       "box": {
-        "x": 812.5,
-        "y": 8,
+        "x": 30,
+        "y": 43,
         "width": 167,
         "height": 27,
-        "normX": 0.5642,
-        "normY": 0.008,
+        "normX": 0.0208,
+        "normY": 0.043,
         "normWidth": 0.116,
         "normHeight": 0.027
       },
@@ -337,59 +341,61 @@
         "value": "jinja"
       },
       "id": 16,
-      "durationMs": 1077
+      "durationMs": 1130
     },
     {
       "kind": "click",
-      "label": "Raw Source",
-      "startMs": 41688,
-      "endMs": 42098,
+      "label": "preview-tab-raw",
+      "startMs": 42141,
+      "endMs": 42586,
       "point": {
-        "x": 1200.5,
-        "y": 65,
-        "normX": 0.8337,
-        "normY": 0.065
+        "x": 1255.5,
+        "y": 142,
+        "normX": 0.8719,
+        "normY": 0.142
       },
       "box": {
-        "x": 1147.6,
-        "y": 53,
+        "x": 1202.6,
+        "y": 130,
         "width": 105.8,
         "height": 24,
-        "normX": 0.797,
-        "normY": 0.053,
+        "normX": 0.8351,
+        "normY": 0.13,
         "normWidth": 0.0734,
         "normHeight": 0.024
       },
       "target": {
         "tag": "button",
-        "className": "flex items-center gap-1 px-2.5 py-1 rounded cursor-pointer",
+        "id": "preview-tab-raw",
+        "className": "flex items-center gap-1 px-2.5 py-1 rounded cursor-pointer whitespace-nowrap",
+        "role": "tab",
         "text": "Raw Source"
       },
       "data": {
         "button": "left",
-        "glideStartMs": 41027
+        "glideStartMs": 41410
       },
       "id": 17,
-      "durationMs": 410
+      "durationMs": 445
     },
     {
       "kind": "select",
       "label": "Color theme",
-      "startMs": 42098,
-      "endMs": 43187,
+      "startMs": 42586,
+      "endMs": 43767,
       "point": {
-        "x": 1187.5,
-        "y": 21.5,
-        "normX": 0.8246,
-        "normY": 0.0215
+        "x": 405,
+        "y": 56.5,
+        "normX": 0.2813,
+        "normY": 0.0565
       },
       "box": {
-        "x": 1114.5,
-        "y": 8,
+        "x": 332,
+        "y": 43,
         "width": 146,
         "height": 27,
-        "normX": 0.7739,
-        "normY": 0.008,
+        "normX": 0.2306,
+        "normY": 0.043,
         "normWidth": 0.1014,
         "normHeight": 0.027
       },
@@ -403,21 +409,21 @@
         "value": "synthwave"
       },
       "id": 18,
-      "durationMs": 1089
+      "durationMs": 1181
     },
     {
       "kind": "marker",
       "label": "raw-source-synthwave",
-      "startMs": 48732,
-      "endMs": 48732,
+      "startMs": 49061,
+      "endMs": 49061,
       "id": 19,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "raw-source-synthwave",
-      "startMs": 48740,
-      "endMs": 49231,
+      "startMs": 49072,
+      "endMs": 49637,
       "data": {
         "slug": "raw-source-synthwave",
         "narrative": "Raw Markdown2 source view with Synthwave ThemeCAD palette.",
@@ -425,13 +431,13 @@
         "index": 4
       },
       "id": 20,
-      "durationMs": 491
+      "durationMs": 565
     },
     {
       "kind": "splash_outro",
       "label": "Explore Temple8 · Agentic Data Report Studio",
-      "startMs": 49237,
-      "endMs": 53102,
+      "startMs": 49649,
+      "endMs": 53542,
       "box": {
         "x": 168.4,
         "y": 203.7,
@@ -459,7 +465,7 @@
         }
       },
       "id": 21,
-      "durationMs": 3865
+      "durationMs": 3893
     }
   ]
 }

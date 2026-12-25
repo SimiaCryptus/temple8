@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "projectName": "Temple8",
-  "generatedAt": "2026-12-21T20:40:45.948Z",
+  "generatedAt": "2026-12-25T14:34:56.117Z",
   "episodes": [
     {
       "slug": "01-cli-and-launch",
       "title": "Episode 1 — CLI Pipeline & Local Studio Launch",
-      "duration": "62.6s",
-      "durationSec": 62.6,
+      "duration": "63.3s",
+      "durationSec": 63.32,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,
@@ -20,8 +20,8 @@
     {
       "slug": "02-data-ingestion-and-schema",
       "title": "Episode 2 — Pluggable Data Ingestion & Schema Explorer",
-      "duration": "53.0s",
-      "durationSec": 53,
+      "duration": "53.5s",
+      "durationSec": 53.48,
       "provider": "elevenlabs",
       "cueCount": 4,
       "hasVideo": true,
@@ -34,8 +34,8 @@
     {
       "slug": "03-portable-dialects-and-markdown2",
       "title": "Episode 3 — Portable Template Dialects & Live Outputs",
-      "duration": "53.6s",
-      "durationSec": 53.56,
+      "duration": "54.0s",
+      "durationSec": 53.96,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,
@@ -48,8 +48,8 @@
     {
       "slug": "04-offline-synthesis-and-export",
       "title": "Episode 4 — Offline Auto-Starter, HTML Output & Diagnostics",
-      "duration": "47.3s",
-      "durationSec": 47.28,
+      "duration": "47.4s",
+      "durationSec": 47.36,
       "provider": "elevenlabs",
       "cueCount": 4,
       "hasVideo": true,

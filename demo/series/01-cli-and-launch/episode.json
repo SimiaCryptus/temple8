@@ -3,7 +3,7 @@
   "slug": "01-cli-and-launch",
   "title": "Episode 1 — CLI Pipeline & Local Studio Launch",
   "projectName": "Temple8",
-  "generatedAt": "2026-12-21T20:37:24.079Z",
+  "generatedAt": "2026-12-25T14:32:04.249Z",
   "theme": "dark",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 62.6,
+    "durationSec": 63.32,
     "cueCount": 5
   },
   "timelineRelPath": "timeline.json",
@@ -59,7 +59,7 @@
         },
         {
           "kind": "command",
-          "text": "temple8 serve --port 34643"
+          "text": "temple8 serve --port 42305"
         },
         {
           "kind": "screenshot",
@@ -74,7 +74,7 @@
           "alt": "Embedded Temple8 Web Studio running directly from the local Rust binary."
         }
       ],
-      "durationMs": 62412
+      "durationMs": 62982
     }
   ]
 }

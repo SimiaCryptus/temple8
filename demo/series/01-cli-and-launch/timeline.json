@@ -3,8 +3,8 @@
   "slug": "01-cli-and-launch",
   "title": "Episode 1 — CLI Pipeline & Local Studio Launch",
   "projectName": "Temple8",
-  "generatedAt": "2026-12-21T20:37:24.077Z",
-  "clockOriginEpochMs": 1797885375985,
+  "generatedAt": "2026-12-25T14:32:04.247Z",
+  "clockOriginEpochMs": 1798209053014,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 62600,
-    "rawVideoDurationMs": 62080
+    "durationMs": 63320,
+    "rawVideoDurationMs": 62800
   },
   "segments": {
     "introSplash": {
-      "startMs": 110,
-      "endMs": 2642,
-      "durationMs": 2532,
+      "startMs": 126,
+      "endMs": 2651,
+      "durationMs": 2525,
       "label": "CLI Pipeline & Local Launch"
     },
     "gameplay": {
-      "startMs": 2642,
-      "endMs": 58203,
-      "durationMs": 55561,
+      "startMs": 2651,
+      "endMs": 58676,
+      "durationMs": 56025,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 58203,
-      "endMs": 62064,
-      "durationMs": 3861,
+      "startMs": 58676,
+      "endMs": 62633,
+      "durationMs": 3957,
       "label": "Explore Temple8 · Agentic Data Report Studio"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: CLI infer, synthesize, render, convert, and local serve handoff",
         "status": "passed",
         "startMs": 0,
-        "endMs": 62319,
-        "durationMs": 62412
+        "endMs": 62885,
+        "durationMs": 62982
       }
     ]
   },
@@ -49,33 +49,37 @@
     {
       "kind": "splash_intro",
       "label": "CLI Pipeline & Local Launch",
-      "startMs": 110,
-      "endMs": 2642,
+      "startMs": 126,
+      "endMs": 2651,
       "box": {
-        "x": 168.4,
-        "y": 313.7,
-        "width": 1103.2,
-        "height": 408.5,
-        "normX": 0.1169,
-        "normY": 0.3137,
-        "normWidth": 0.7661,
-        "normHeight": 0.4085
+        "x": 166.1,
+        "y": 308,
+        "width": 1107.8,
+        "height": 410.2,
+        "normX": 0.1154,
+        "normY": 0.308,
+        "normWidth": 0.7693,
+        "normHeight": 0.4102
       },
       "data": {
         "badge": "Episode 1",
         "title": "CLI Pipeline & Local Launch",
         "subtitle": "Infer schemas, synthesize templates, render strictly, swap dialects, and launch the embedded Rust studio.",
-        "commands": ["temple8 infer", "temple8 render --strict", "temple8 serve"],
+        "commands": [
+          "temple8 infer",
+          "temple8 render --strict",
+          "temple8 serve"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2532
+      "durationMs": 2525
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3105,
-      "endMs": 13985,
+      "startMs": 3128,
+      "endMs": 14008,
       "durationMs": 10880,
       "data": {
         "cueIndex": 1,
@@ -88,16 +92,16 @@
     {
       "kind": "marker",
       "label": "cli-help",
-      "startMs": 14438,
-      "endMs": 14438,
+      "startMs": 14462,
+      "endMs": 14462,
       "id": 3,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "cli-help",
-      "startMs": 14446,
-      "endMs": 14877,
+      "startMs": 14474,
+      "endMs": 14916,
       "data": {
         "slug": "cli-help",
         "narrative": "Temple8 CLI version and subcommands.",
@@ -105,13 +109,13 @@
         "index": 1
       },
       "id": 4,
-      "durationMs": 431
+      "durationMs": 442
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 14877,
-      "endMs": 26557,
+      "startMs": 14916,
+      "endMs": 26596,
       "durationMs": 11680,
       "data": {
         "cueIndex": 2,
@@ -124,16 +128,16 @@
     {
       "kind": "marker",
       "label": "cli-infer",
-      "startMs": 27011,
-      "endMs": 27011,
+      "startMs": 27051,
+      "endMs": 27051,
       "id": 6,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "cli-infer",
-      "startMs": 27017,
-      "endMs": 27509,
+      "startMs": 27057,
+      "endMs": 27563,
       "data": {
         "slug": "cli-infer",
         "narrative": "Inferred JSON Schema and statistical profile rendered in the terminal.",
@@ -141,13 +145,13 @@
         "index": 2
       },
       "id": 7,
-      "durationMs": 492
+      "durationMs": 506
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 27509,
-      "endMs": 37989,
+      "startMs": 27563,
+      "endMs": 38043,
       "durationMs": 10480,
       "data": {
         "cueIndex": 3,
@@ -160,16 +164,16 @@
     {
       "kind": "marker",
       "label": "cli-convert",
-      "startMs": 38442,
-      "endMs": 38442,
+      "startMs": 38497,
+      "endMs": 38497,
       "id": 9,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "cli-convert",
-      "startMs": 38446,
-      "endMs": 38925,
+      "startMs": 38499,
+      "endMs": 39041,
       "data": {
         "slug": "cli-convert",
         "narrative": "Offline starter template synthesis and Jinja2-to-Handlebars conversion via t8ir.",
@@ -177,13 +181,13 @@
         "index": 3
       },
       "id": 10,
-      "durationMs": 479
+      "durationMs": 542
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 38925,
-      "endMs": 45965,
+      "startMs": 39041,
+      "endMs": 46081,
       "durationMs": 7040,
       "data": {
         "cueIndex": 4,
@@ -196,16 +200,16 @@
     {
       "kind": "marker",
       "label": "cli-serve",
-      "startMs": 46418,
-      "endMs": 46418,
+      "startMs": 46536,
+      "endMs": 46536,
       "id": 12,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "cli-serve",
-      "startMs": 46422,
-      "endMs": 46909,
+      "startMs": 46539,
+      "endMs": 47014,
       "data": {
         "slug": "cli-serve",
         "narrative": "Starting the local Temple8 Rust server with embedded Web UI.",
@@ -213,13 +217,13 @@
         "index": 4
       },
       "id": 13,
-      "durationMs": 487
+      "durationMs": 475
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 47811,
-      "endMs": 57171,
+      "startMs": 47951,
+      "endMs": 57311,
       "durationMs": 9360,
       "data": {
         "cueIndex": 5,
@@ -232,16 +236,16 @@
     {
       "kind": "marker",
       "label": "studio-handoff",
-      "startMs": 57648,
-      "endMs": 57648,
+      "startMs": 57788,
+      "endMs": 57788,
       "id": 15,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "studio-handoff",
-      "startMs": 57657,
-      "endMs": 58188,
+      "startMs": 57814,
+      "endMs": 58643,
       "data": {
         "slug": "studio-handoff",
         "narrative": "Embedded Temple8 Web Studio running directly from the local Rust binary.",
@@ -249,13 +253,13 @@
         "index": 5
       },
       "id": 16,
-      "durationMs": 531
+      "durationMs": 829
     },
     {
       "kind": "splash_outro",
       "label": "Explore Temple8 · Agentic Data Report Studio",
-      "startMs": 58203,
-      "endMs": 62064,
+      "startMs": 58676,
+      "endMs": 62633,
       "box": {
         "x": 168.4,
         "y": 203.7,
@@ -283,7 +287,7 @@
         }
       },
       "id": 17,
-      "durationMs": 3861
+      "durationMs": 3957
     }
   ]
 }

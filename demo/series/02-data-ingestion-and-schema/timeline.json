@@ -3,8 +3,8 @@
   "slug": "02-data-ingestion-and-schema",
   "title": "Episode 2 — Pluggable Data Ingestion & Schema Explorer",
   "projectName": "Temple8",
-  "generatedAt": "2026-12-21T20:38:33.112Z",
-  "clockOriginEpochMs": 1797885455483,
+  "generatedAt": "2026-12-25T14:33:03.471Z",
+  "clockOriginEpochMs": 1798209124380,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 53000,
-    "rawVideoDurationMs": 52480
+    "durationMs": 53480,
+    "rawVideoDurationMs": 52960
   },
   "segments": {
     "introSplash": {
-      "startMs": 5,
-      "endMs": 2471,
-      "durationMs": 2466,
+      "startMs": 9,
+      "endMs": 2495,
+      "durationMs": 2486,
       "label": "Data Ingestion & Schema Explorer"
     },
     "gameplay": {
-      "startMs": 2471,
-      "endMs": 48709,
-      "durationMs": 46238,
+      "startMs": 2495,
+      "endMs": 49160,
+      "durationMs": 46665,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 48709,
-      "endMs": 52572,
-      "durationMs": 3863,
+      "startMs": 49160,
+      "endMs": 53029,
+      "durationMs": 3869,
       "label": "Explore Temple8 · Agentic Data Report Studio"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Multi-source ingestion, HTML table extraction, and Schema Explorer",
         "status": "passed",
         "startMs": 0,
-        "endMs": 52573,
-        "durationMs": 52630
+        "endMs": 53031,
+        "durationMs": 53103
       }
     ]
   },
@@ -49,33 +49,37 @@
     {
       "kind": "splash_intro",
       "label": "Data Ingestion & Schema Explorer",
-      "startMs": 5,
-      "endMs": 2471,
+      "startMs": 9,
+      "endMs": 2495,
       "box": {
-        "x": 167.2,
-        "y": 310.8,
-        "width": 1105.6,
-        "height": 409.4,
-        "normX": 0.1161,
-        "normY": 0.3108,
-        "normWidth": 0.7678,
-        "normHeight": 0.4094
+        "x": 168.4,
+        "y": 313.7,
+        "width": 1103.2,
+        "height": 408.5,
+        "normX": 0.1169,
+        "normY": 0.3137,
+        "normWidth": 0.7661,
+        "normHeight": 0.4085
       },
       "data": {
         "badge": "Episode 2",
         "title": "Data Ingestion & Schema Explorer",
         "subtitle": "Combine CSV, YAML, JSON, TOML, and HTML tables into one unified schema-aware report context.",
-        "commands": ["Standalone WASM PWA", "HTML <table> Extractor", "JSON Schema Draft 2020-12"],
+        "commands": [
+          "Standalone WASM PWA",
+          "HTML <table> Extractor",
+          "JSON Schema Draft 2020-12"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2466
+      "durationMs": 2486
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3260,
-      "endMs": 15580,
+      "startMs": 3482,
+      "endMs": 15802,
       "durationMs": 12320,
       "data": {
         "cueIndex": 1,
@@ -88,16 +92,16 @@
     {
       "kind": "marker",
       "label": "initial-studio",
-      "startMs": 16050,
-      "endMs": 16050,
+      "startMs": 16284,
+      "endMs": 16284,
       "id": 3,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "initial-studio",
-      "startMs": 16060,
-      "endMs": 16585,
+      "startMs": 16300,
+      "endMs": 16955,
       "data": {
         "slug": "initial-studio",
         "narrative": "Standalone WASM studio loaded with multi-source CSV + YAML datasets and live Markdown2 preview.",
@@ -105,13 +109,13 @@
         "index": 1
       },
       "id": 4,
-      "durationMs": 525
+      "durationMs": 655
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 16585,
-      "endMs": 26425,
+      "startMs": 16955,
+      "endMs": 26795,
       "durationMs": 9840,
       "data": {
         "cueIndex": 2,
@@ -124,21 +128,21 @@
     {
       "kind": "click",
       "label": "Add",
-      "startMs": 17263,
-      "endMs": 17688,
+      "startMs": 17758,
+      "endMs": 18243,
       "point": {
-        "x": 319.4,
-        "y": 63,
-        "normX": 0.2218,
-        "normY": 0.063
+        "x": 255.4,
+        "y": 141,
+        "normX": 0.1773,
+        "normY": 0.141
       },
       "box": {
-        "x": 291.8,
-        "y": 53,
+        "x": 227.8,
+        "y": 131,
         "width": 55.3,
         "height": 20,
-        "normX": 0.2026,
-        "normY": 0.053,
+        "normX": 0.1582,
+        "normY": 0.131,
         "normWidth": 0.0384,
         "normHeight": 0.02
       },
@@ -149,16 +153,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 16586
+        "glideStartMs": 16956
       },
       "id": 6,
-      "durationMs": 425
+      "durationMs": 485
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 26889,
-      "endMs": 36809,
+      "startMs": 27269,
+      "endMs": 37189,
       "durationMs": 9920,
       "data": {
         "cueIndex": 3,
@@ -171,21 +175,21 @@
     {
       "kind": "click",
       "label": "click",
-      "startMs": 27583,
-      "endMs": 27778,
+      "startMs": 27987,
+      "endMs": 28194,
       "point": {
-        "x": 115,
-        "y": 134.5,
-        "normX": 0.0799,
-        "normY": 0.1345
+        "x": 122,
+        "y": 212.5,
+        "normX": 0.0847,
+        "normY": 0.2125
       },
       "box": {
-        "x": 10,
-        "y": 121,
+        "x": 17,
+        "y": 199,
         "width": 210,
         "height": 27,
-        "normX": 0.0069,
-        "normY": 0.121,
+        "normX": 0.0118,
+        "normY": 0.199,
         "normWidth": 0.1458,
         "normHeight": 0.027
       },
@@ -195,29 +199,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26920
+        "glideStartMs": 27295
       },
       "id": 8,
-      "durationMs": 195
+      "durationMs": 207
     },
     {
       "kind": "type",
       "label": "fill",
-      "startMs": 27778,
-      "endMs": 28114,
+      "startMs": 28194,
+      "endMs": 28549,
       "point": {
-        "x": 115,
-        "y": 134.5,
-        "normX": 0.0799,
-        "normY": 0.1345
+        "x": 122,
+        "y": 212.5,
+        "normX": 0.0847,
+        "normY": 0.2125
       },
       "box": {
-        "x": 10,
-        "y": 121,
+        "x": 17,
+        "y": 199,
         "width": 210,
         "height": 27,
-        "normX": 0.0069,
-        "normY": 0.121,
+        "normX": 0.0118,
+        "normY": 0.199,
         "normWidth": 0.1458,
         "normHeight": 0.027
       },
@@ -229,26 +233,26 @@
         "text": "region_notes"
       },
       "id": 9,
-      "durationMs": 336
+      "durationMs": 355
     },
     {
       "kind": "select",
       "label": "select",
-      "startMs": 28114,
-      "endMs": 29222,
+      "startMs": 28549,
+      "endMs": 29734,
       "point": {
-        "x": 289,
-        "y": 134.5,
-        "normX": 0.2007,
-        "normY": 0.1345
+        "x": 296,
+        "y": 212.5,
+        "normX": 0.2056,
+        "normY": 0.2125
       },
       "box": {
-        "x": 226,
-        "y": 121,
+        "x": 233,
+        "y": 199,
         "width": 126,
         "height": 27,
-        "normX": 0.1569,
-        "normY": 0.121,
+        "normX": 0.1618,
+        "normY": 0.199,
         "normWidth": 0.0875,
         "normHeight": 0.027
       },
@@ -261,27 +265,27 @@
         "value": "html-table"
       },
       "id": 10,
-      "durationMs": 1108
+      "durationMs": 1185
     },
     {
       "kind": "click",
       "label": "click",
-      "startMs": 29927,
-      "endMs": 30121,
+      "startMs": 30572,
+      "endMs": 30770,
       "point": {
-        "x": 179.5,
-        "y": 193,
-        "normX": 0.1247,
-        "normY": 0.193
+        "x": 140,
+        "y": 271,
+        "normX": 0.0972,
+        "normY": 0.271
       },
       "box": {
-        "x": 10,
-        "y": 156,
-        "width": 339,
+        "x": -47,
+        "y": 234,
+        "width": 268,
         "height": 74,
-        "normX": 0.0069,
-        "normY": 0.156,
-        "normWidth": 0.2354,
+        "normX": -0.0326,
+        "normY": 0.234,
+        "normWidth": 0.1861,
         "normHeight": 0.074
       },
       "target": {
@@ -290,30 +294,30 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 29249
+        "glideStartMs": 29777
       },
       "id": 11,
-      "durationMs": 194
+      "durationMs": 198
     },
     {
       "kind": "type",
       "label": "fill",
-      "startMs": 30122,
-      "endMs": 30462,
+      "startMs": 30770,
+      "endMs": 31107,
       "point": {
-        "x": 179.5,
-        "y": 193,
-        "normX": 0.1247,
-        "normY": 0.193
+        "x": 87,
+        "y": 271,
+        "normX": 0.0604,
+        "normY": 0.271
       },
       "box": {
-        "x": 10,
-        "y": 156,
-        "width": 339,
+        "x": -47,
+        "y": 234,
+        "width": 268,
         "height": 74,
-        "normX": 0.0069,
-        "normY": 0.156,
-        "normWidth": 0.2354,
+        "normX": -0.0326,
+        "normY": 0.234,
+        "normWidth": 0.1861,
         "normHeight": 0.074
       },
       "target": {
@@ -324,26 +328,26 @@
         "text": "<table><tr><th>region</th><th>highlight</th></tr><tr><td>North America</td><td>Record renewal rate</td></tr></table>"
       },
       "id": 12,
-      "durationMs": 340
+      "durationMs": 337
     },
     {
       "kind": "click",
       "label": "Ingest",
-      "startMs": 31141,
-      "endMs": 31566,
+      "startMs": 31887,
+      "endMs": 32362,
       "point": {
-        "x": 321.2,
-        "y": 255,
-        "normX": 0.2231,
-        "normY": 0.255
+        "x": 246.2,
+        "y": 333,
+        "normX": 0.171,
+        "normY": 0.333
       },
       "box": {
-        "x": 293.5,
-        "y": 242,
+        "x": 218.5,
+        "y": 320,
         "width": 55.5,
         "height": 26,
-        "normX": 0.2038,
-        "normY": 0.242,
+        "normX": 0.1517,
+        "normY": 0.32,
         "normWidth": 0.0386,
         "normHeight": 0.026
       },
@@ -354,24 +358,24 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 30463
+        "glideStartMs": 31107
       },
       "id": 13,
-      "durationMs": 425
+      "durationMs": 475
     },
     {
       "kind": "marker",
       "label": "html-table-ingested",
-      "startMs": 37276,
-      "endMs": 37276,
+      "startMs": 37652,
+      "endMs": 37652,
       "id": 14,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "html-table-ingested",
-      "startMs": 37286,
-      "endMs": 37822,
+      "startMs": 37669,
+      "endMs": 38270,
       "data": {
         "slug": "html-table-ingested",
         "narrative": "HTML table parsed into a third named dataset and added to the Inferred Schema Explorer.",
@@ -379,13 +383,13 @@
         "index": 2
       },
       "id": 15,
-      "durationMs": 536
+      "durationMs": 601
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 37822,
-      "endMs": 47742,
+      "startMs": 38270,
+      "endMs": 48190,
       "durationMs": 9920,
       "data": {
         "cueIndex": 4,
@@ -398,20 +402,20 @@
     {
       "kind": "select",
       "label": "Load sample preset",
-      "startMs": 37822,
-      "endMs": 38926,
+      "startMs": 38270,
+      "endMs": 39471,
       "point": {
-        "x": 396.3,
+        "x": 390.3,
         "y": 21.5,
-        "normX": 0.2752,
+        "normX": 0.271,
         "normY": 0.0215
       },
       "box": {
-        "x": 228.8,
+        "x": 222.8,
         "y": 8,
         "width": 335,
         "height": 27,
-        "normX": 0.1589,
+        "normX": 0.1547,
         "normY": 0.008,
         "normWidth": 0.2326,
         "normHeight": 0.027
@@ -426,21 +430,21 @@
         "value": "service-slo"
       },
       "id": 17,
-      "durationMs": 1104
+      "durationMs": 1201
     },
     {
       "kind": "marker",
       "label": "service-slo-preset",
-      "startMs": 48208,
-      "endMs": 48208,
+      "startMs": 48655,
+      "endMs": 48655,
       "id": 18,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "service-slo-preset",
-      "startMs": 48223,
-      "endMs": 48704,
+      "startMs": 48665,
+      "endMs": 49154,
       "data": {
         "slug": "service-slo-preset",
         "narrative": "Production Service SLO HTML table preset rendered live in Markdown2.",
@@ -448,13 +452,13 @@
         "index": 3
       },
       "id": 19,
-      "durationMs": 481
+      "durationMs": 489
     },
     {
       "kind": "splash_outro",
       "label": "Explore Temple8 · Agentic Data Report Studio",
-      "startMs": 48709,
-      "endMs": 52572,
+      "startMs": 49160,
+      "endMs": 53029,
       "box": {
         "x": 168.4,
         "y": 203.7,
@@ -482,7 +486,7 @@
         }
       },
       "id": 20,
-      "durationMs": 3863
+      "durationMs": 3869
     }
   ]
 }

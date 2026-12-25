@@ -73,7 +73,7 @@ defineEpisode(
 
     await narrator.speakDuring(page, NARRATION.outputs, async () => {
       await demoSelect(page, page.getByLabel("Template dialect"), "jinja", { paced });
-      await demoClick(page, page.getByRole("button", { name: /Raw Source/i }), { paced });
+      await demoClick(page, page.getByRole("tab", { name: /Raw Source/i }), { paced });
       await demoSelect(page, page.getByLabel("Color theme"), "synthwave", { paced });
     });
     timeline.mark("raw-source-synthwave");

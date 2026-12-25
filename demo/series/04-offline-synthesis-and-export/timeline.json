@@ -3,8 +3,8 @@
   "slug": "04-offline-synthesis-and-export",
   "title": "Episode 4 — Offline Auto-Starter, HTML Output & Diagnostics",
   "projectName": "Temple8",
-  "generatedAt": "2026-12-21T20:40:45.750Z",
-  "clockOriginEpochMs": 1797885594205,
+  "generatedAt": "2026-12-25T14:34:55.923Z",
+  "clockOriginEpochMs": 1798209243820,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 47280,
-    "rawVideoDurationMs": 46760
+    "durationMs": 47360,
+    "rawVideoDurationMs": 46840
   },
   "segments": {
     "introSplash": {
       "startMs": 3,
-      "endMs": 2465,
-      "durationMs": 2462,
+      "endMs": 2463,
+      "durationMs": 2460,
       "label": "Offline Synthesis & HTML Export"
     },
     "gameplay": {
-      "startMs": 2465,
-      "endMs": 42962,
-      "durationMs": 40497,
+      "startMs": 2463,
+      "endMs": 43053,
+      "durationMs": 40590,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 42962,
-      "endMs": 46829,
-      "durationMs": 3867,
+      "startMs": 43053,
+      "endMs": 46919,
+      "durationMs": 3866,
       "label": "Explore Temple8 · Agentic Data Report Studio"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 4: Offline template synthesis, HTML preview, and About diagnostics",
         "status": "passed",
         "startMs": 0,
-        "endMs": 46831,
-        "durationMs": 46887
+        "endMs": 46921,
+        "durationMs": 46988
       }
     ]
   },
@@ -50,7 +50,7 @@
       "kind": "splash_intro",
       "label": "Offline Synthesis & HTML Export",
       "startMs": 3,
-      "endMs": 2465,
+      "endMs": 2463,
       "box": {
         "x": 168.4,
         "y": 313.7,
@@ -65,17 +65,21 @@
         "badge": "Episode 4",
         "title": "Offline Synthesis & HTML Export",
         "subtitle": "Generate verified starter templates with zero API keys, preview sandboxed HTML, and inspect diagnostics.",
-        "commands": ["Auto-Starter (Offline)", "Sandboxed HTML Preview", "Save .t8proj.json"],
+        "commands": [
+          "Auto-Starter (Offline)",
+          "Sandboxed HTML Preview",
+          "Save .t8proj.json"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2462
+      "durationMs": 2460
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3240,
-      "endMs": 13880,
+      "startMs": 3203,
+      "endMs": 13843,
       "durationMs": 10640,
       "data": {
         "cueIndex": 1,
@@ -88,21 +92,21 @@
     {
       "kind": "select",
       "label": "Output format",
-      "startMs": 3241,
-      "endMs": 4573,
+      "startMs": 3203,
+      "endMs": 4716,
       "point": {
-        "x": 1047,
-        "y": 21.5,
-        "normX": 0.7271,
-        "normY": 0.0215
+        "x": 264.5,
+        "y": 56.5,
+        "normX": 0.1837,
+        "normY": 0.0565
       },
       "box": {
-        "x": 987.5,
-        "y": 8,
+        "x": 205,
+        "y": 43,
         "width": 119,
         "height": 27,
-        "normX": 0.6857,
-        "normY": 0.008,
+        "normX": 0.1424,
+        "normY": 0.043,
         "normWidth": 0.0826,
         "normHeight": 0.027
       },
@@ -116,13 +120,13 @@
         "value": "html"
       },
       "id": 3,
-      "durationMs": 1332
+      "durationMs": 1513
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 14346,
-      "endMs": 23866,
+      "startMs": 14305,
+      "endMs": 23825,
       "durationMs": 9520,
       "data": {
         "cueIndex": 2,
@@ -135,21 +139,21 @@
     {
       "kind": "click",
       "label": "Auto-Starter (Offline)",
-      "startMs": 15021,
-      "endMs": 15439,
+      "startMs": 15004,
+      "endMs": 15435,
       "point": {
-        "x": 872.1,
-        "y": 939,
-        "normX": 0.6056,
-        "normY": 0.939
+        "x": 920.1,
+        "y": 869,
+        "normX": 0.6389,
+        "normY": 0.869
       },
       "box": {
-        "x": 795.2,
-        "y": 926,
+        "x": 843.2,
+        "y": 856,
         "width": 153.8,
         "height": 26,
-        "normX": 0.5522,
-        "normY": 0.926,
+        "normX": 0.5855,
+        "normY": 0.856,
         "normWidth": 0.1068,
         "normHeight": 0.026
       },
@@ -160,16 +164,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 14346
+        "glideStartMs": 14305
       },
       "id": 5,
-      "durationMs": 418
+      "durationMs": 431
     },
     {
       "kind": "screenshot",
       "label": "offline-proposal",
-      "startMs": 15466,
-      "endMs": 15974,
+      "startMs": 15464,
+      "endMs": 15982,
       "data": {
         "slug": "offline-proposal",
         "narrative": "Offline Auto-Starter proposal ready to apply into Monaco.",
@@ -177,26 +181,26 @@
         "index": 1
       },
       "id": 6,
-      "durationMs": 508
+      "durationMs": 518
     },
     {
       "kind": "click",
       "label": "Apply Template",
-      "startMs": 16656,
-      "endMs": 17095,
+      "startMs": 16645,
+      "endMs": 17089,
       "point": {
-        "x": 847.3,
-        "y": 969,
-        "normX": 0.5884,
-        "normY": 0.969
+        "x": 895.3,
+        "y": 980.7,
+        "normX": 0.6217,
+        "normY": 0.9807
       },
       "box": {
-        "x": 784.6,
-        "y": 957,
+        "x": 832.6,
+        "y": 971.7,
         "width": 125.4,
         "height": 24,
-        "normX": 0.5448,
-        "normY": 0.957,
+        "normX": 0.5782,
+        "normY": 0.9717,
         "normWidth": 0.0871,
         "normHeight": 0.024
       },
@@ -207,24 +211,24 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 15974
+        "glideStartMs": 15982
       },
       "id": 7,
-      "durationMs": 439
+      "durationMs": 444
     },
     {
       "kind": "marker",
       "label": "html-synthesized",
-      "startMs": 24336,
-      "endMs": 24336,
+      "startMs": 24290,
+      "endMs": 24290,
       "id": 8,
       "durationMs": 0
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 24336,
-      "endMs": 32736,
+      "startMs": 24291,
+      "endMs": 32691,
       "durationMs": 8400,
       "data": {
         "cueIndex": 3,
@@ -237,8 +241,8 @@
     {
       "kind": "screenshot",
       "label": "html-preview",
-      "startMs": 33236,
-      "endMs": 33751,
+      "startMs": 33193,
+      "endMs": 33712,
       "data": {
         "slug": "html-preview",
         "narrative": "Synthesized HTML report rendered inside the sandboxed preview iframe.",
@@ -246,13 +250,13 @@
         "index": 2
       },
       "id": 10,
-      "durationMs": 515
+      "durationMs": 519
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 33751,
-      "endMs": 40871,
+      "startMs": 33712,
+      "endMs": 40832,
       "durationMs": 7120,
       "data": {
         "cueIndex": 4,
@@ -265,21 +269,21 @@
     {
       "kind": "click",
       "label": "About Temple8",
-      "startMs": 34450,
-      "endMs": 34878,
+      "startMs": 34412,
+      "endMs": 34861,
       "point": {
-        "x": 1415,
-        "y": 21.5,
-        "normX": 0.9826,
-        "normY": 0.0215
+        "x": 909.4,
+        "y": 56.5,
+        "normX": 0.6315,
+        "normY": 0.0565
       },
       "box": {
-        "x": 1402,
-        "y": 8.5,
+        "x": 896.4,
+        "y": 43.5,
         "width": 26,
         "height": 26,
-        "normX": 0.9736,
-        "normY": 0.0085,
+        "normX": 0.6225,
+        "normY": 0.0435,
         "normWidth": 0.0181,
         "normHeight": 0.026
       },
@@ -290,24 +294,24 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 33752
+        "glideStartMs": 33712
       },
       "id": 12,
-      "durationMs": 428
+      "durationMs": 449
     },
     {
       "kind": "marker",
       "label": "about-modal",
-      "startMs": 41336,
-      "endMs": 41336,
+      "startMs": 41302,
+      "endMs": 41302,
       "id": 13,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "about-modal",
-      "startMs": 41346,
-      "endMs": 41847,
+      "startMs": 41316,
+      "endMs": 41866,
       "data": {
         "slug": "about-modal",
         "narrative": "Standard Cognotik About dialog with privacy notice and Copy Diagnostics.",
@@ -315,26 +319,26 @@
         "index": 3
       },
       "id": 14,
-      "durationMs": 501
+      "durationMs": 550
     },
     {
       "kind": "click",
       "label": "Close About dialog",
-      "startMs": 42530,
-      "endMs": 42951,
+      "startMs": 42602,
+      "endMs": 43040,
       "point": {
-        "x": 911,
-        "y": 386.5,
-        "normX": 0.6326,
-        "normY": 0.3865
+        "x": 943,
+        "y": 311.8,
+        "normX": 0.6549,
+        "normY": 0.3118
       },
       "box": {
-        "x": 899,
-        "y": 374.5,
+        "x": 931,
+        "y": 299.8,
         "width": 24,
         "height": 24,
-        "normX": 0.6243,
-        "normY": 0.3745,
+        "normX": 0.6465,
+        "normY": 0.2998,
         "normWidth": 0.0167,
         "normHeight": 0.024
       },
@@ -345,16 +349,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 41848
+        "glideStartMs": 41866
       },
       "id": 15,
-      "durationMs": 421
+      "durationMs": 438
     },
     {
       "kind": "splash_outro",
       "label": "Explore Temple8 · Agentic Data Report Studio",
-      "startMs": 42962,
-      "endMs": 46829,
+      "startMs": 43053,
+      "endMs": 46919,
       "box": {
         "x": 168.4,
         "y": 203.7,
@@ -382,7 +386,7 @@
         }
       },
       "id": 16,
-      "durationMs": 3867
+      "durationMs": 3866
     }
   ]
 }
