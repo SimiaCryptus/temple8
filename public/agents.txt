@@ -1,0 +1,27 @@
+# Temple8 — Agent Guide
+
+> Local-first, single-binary Rust CLI + WebAssembly PWA for turning structured data (JSON, NDJSON, YAML, CSV, TSV, HTML tables, TOML, SQLite) into deterministic Markdown2, HTML, plain text, or structured data using a portable template IR (Jinja2, Handlebars, Liquid, Mustache) and typed Data Transformation DSL (`t8x`).
+
+## Agent Onboarding
+
+- [Agent & Human Onboarding Guide (Markdown)](https://temple8.cognotik.com/onboarding.md): CLI install, ingestion/transform/render workflows, portable template IR, and agent verification loop.
+- [Agent & Human Onboarding Guide (HTML)](https://temple8.cognotik.com/onboarding.html): Rendered HTML version of the onboarding guide.
+
+## Agent Entry Points
+
+- [Native CLI Installer](https://temple8.cognotik.com/install.sh): Install `temple8` (`curl -fsSL https://temple8.cognotik.com/install.sh | sh`).
+- [Temple8 Studio](https://temple8.cognotik.com/): Interactive offline WASM-powered data transformation and template studio.
+
+## Documentation
+
+- [CLI & HTTP/SSE API Reference](https://temple8.cognotik.com/cli.md): Command-line subcommands, flags, and local HTTP/SSE API ([HTML](https://temple8.cognotik.com/cli.html)).
+- [Formats, Dialects & Filters](https://temple8.cognotik.com/format.md): Input/output formats, template dialects, and portable filters ([HTML](https://temple8.cognotik.com/format.html)).
+- [Domain Model & Algorithm](https://temple8.cognotik.com/model.md): Schema inference, typed records, and `t8x` transformation semantics ([HTML](https://temple8.cognotik.com/model.html)).
+- [Architecture](https://temple8.cognotik.com/architecture.md): Rust workspace, WASM runtime, and rendering pipeline ([HTML](https://temple8.cognotik.com/architecture.html)).
+- [Security & Privacy Model](https://temple8.cognotik.com/security.md): Fail-closed sandboxing and local-first privacy guarantees ([HTML](https://temple8.cognotik.com/security.html)).
+
+## Related
+
+- [llms.txt](https://temple8.cognotik.com/llms.txt): Site discovery index for LLMs.
+- [Tool Overview](https://tools.cognotik.com/temple8/): Standalone overview, demos, and showcase video on Cognotik Tools.
+- [Source Repository](https://github.com/Simiacryptus/temple8): Open-source repository for Temple8.

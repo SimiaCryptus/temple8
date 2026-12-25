@@ -1,0 +1,25 @@
+# Temple8
+
+> Local-first, agent-assisted data report and transformation studio: pluggable ingestion (CSV, YAML, JSON, HTML tables, SQLite), JSON Schema inference, portable template IR (Jinja2, Handlebars, Liquid, Mustache), typed Data Transformation DSL (`t8x`), optional GenAI co-authoring, and live Markdown2/HTML/JSON/YAML/CSV/NDJSON/TOML rendering.
+
+## Main Pages
+
+- [Temple8 Studio](https://temple8.cognotik.com/): Interactive WASM-powered local-first data transformation and template studio.
+- [CLI Installer](https://temple8.cognotik.com/install.sh): Shell installer for the native `temple8` CLI.
+- [Tool Overview](https://tools.cognotik.com/temple8/): Standalone overview and showcase video on Cognotik Tools.
+- [Demo Series](https://tools.cognotik.com/temple8/demos/): Narrated Playwright walkthrough episodes.
+- [Showcase Video](https://tools.cognotik.com/temple8/video/): Full narrated showcase video.
+
+## Documentation
+
+- [Onboarding Guide](https://temple8.cognotik.com/onboarding.md): Getting started with Temple8 ingestion, templates, and transformations.
+- [CLI Reference](https://temple8.cognotik.com/cli.md): Command-line usage, subcommands, and pipeline options.
+- [Data Model](https://temple8.cognotik.com/model.md): Schema inference, typed records, and `t8x` transformation model.
+- [Format Specification](https://temple8.cognotik.com/format.md): Supported input/output formats and template IR.
+- [Architecture](https://temple8.cognotik.com/architecture.md): Rust core, WASM runtime, and rendering architecture.
+- [Security Model](https://temple8.cognotik.com/security.md): Sandboxing and fail-closed template evaluation.
+
+## Related
+
+- [Cognotik Tools Hub](https://tools.cognotik.com/): Directory of all Cognotik open-source browser tools.
+- [Source Repository](https://github.com/Simiacryptus/temple8): Open-source repository for Temple8.
